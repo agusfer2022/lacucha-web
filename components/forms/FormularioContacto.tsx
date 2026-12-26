@@ -78,7 +78,7 @@ export function FormularioContacto() {
     <div ref={aviso} tabIndex={-1} role="status" className="outline-none">
       <h2 className="t-l">Tu mensaje está listo. Falta que lo envíes.</h2>
       <p className="t-lead mt-4">
-        {listo.tipo === 'whatsapp' ? 'Te abrimos WhatsApp con el texto cargado. Tocá enviar y la sede te responde por ahí.'
+        {listo.tipo === 'whatsapp' ? 'Abrí WhatsApp con el texto ya cargado, tocá enviar y te respondemos por ahí.'
           : listo.copiado ? 'Lo copiamos y te abrimos el chat de Instagram. Pegalo y tocá enviar.'
           : 'Copiá este texto y mandalo por el chat de Instagram.'}
       </p>

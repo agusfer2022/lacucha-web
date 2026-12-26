@@ -12,3 +12,9 @@ npm run qa       # con el sitio corriendo: rutas, links, overflow y errores en 6
 - `npm run qa` necesita Playwright instalado.
 
 Ver `PROJECT_AUDIT.md`, `CONTENT_INVENTORY.md` y `DESIGN_DIRECTION.md`.
+
+## Publicar
+
+En Vercel: importar el proyecto (detecta Next.js solo). Para una versión de revisión, agregar `NEXT_PUBLIC_MOSTRAR_PENDIENTES=1`; sin esa variable se publica la versión final, sin marcas amarillas.
+
+`node preview/build.mjs`, después de `npm run build`, arma una copia de revisión en un solo archivo HTML.
