@@ -1,0 +1,333 @@
+import { fotos } from '@/data/images';
+import { site } from '@/data/site';
+import type { Disciplina, Sede } from '@/data/types';
+import { getBeneficios, getDisciplina, getDisciplinas, getEpisodios, getEventos, getProfes, getSede, getSedes, getVideosCortos } from '@/lib/content';
+import { canal, mensajePrueba } from '@/lib/contacto';
+import { sedeJsonLd } from '@/lib/seo';
+import { Boton, Cabecera, Corte, Enlace, Foto, JsonLd, Pendiente } from '@/components/ui';
+import { CierreCta, Episodios, Comunidad, CuchameIntro, DosSedes, Equipo, EventosIntro, FichaProfe, FilaEvento, Galeria, Horarios, PanelesDisciplinas, Preguntas, SinEventos } from '@/components/sections';
+import { DirectorioBeneficios } from '@/components/sections/DirectorioBeneficios';
+import { FormularioContacto } from '@/components/forms/FormularioContacto';
+import { Mapa } from '@/components/media/Mapa';
+
+const getRubros = () => [...new Set(getBeneficios().map((b) => b.categoria))];
+
+/* ═════════ Inicio ═════════ */
+export function Inicio() {
+  return (
+    <div className="home">
+      <section className="hero tinta">
+        <div className="hero-foto"><Corte img={fotos.hero} sizes="(min-width: 48rem) 74vw, 100vw" prioridad abre={false} /></div>
+        <div className="caja hero-pie">
+          <h1 className="t-poster" aria-label={site.lema}>
+            <span aria-hidden>Se&nbsp;</span><span aria-hidden>mejora</span><i aria-hidden /><span aria-hidden>o se&nbsp;</span><span aria-hidden>mejora</span>
+          </h1>
+          <div className="hero-fila">
+            <p className="t-lead">Un espacio para entrenar, descubrir de qué sos capaz y formar parte de algo más grande.</p>
+            <div className="botones"><Boton href="/contacto">Quiero entrenar</Boton><Boton href="/nosotros" tono="linea">Conocé La Cucha</Boton></div>
+          </div>
+        </div>
+      </section>
+
+      <section className="sec blanco">
+        <div className="caja manifiesto">
+          <h2 className="t-xl">No se trata solamente de entrenar.</h2>
+          <Corte img={fotos.comunidad} sizes="(min-width: 64rem) 40vw, 100vw" />
+          <div className="texto">
+            <p className="t-lead">Nacimos en el garage de una casa. Por eso sabemos lo que significa mejorar.</p>
+            <p>Crecimos en Florida y después abrimos una segunda casa en Villa Urquiza. Lo que no cambió es el objetivo: que tengas ganas de entrenar, en un lugar cómodo y entre gente amiga.</p>
+            <p>Si ponías excusas para no entrenar, acá entrenar va a ser la excusa.</p>
+            <p><Enlace href="/nosotros">Leé nuestra historia</Enlace></p>
+          </div>
+        </div>
+      </section>
+
+      <section className="tinta pt-[var(--aire)]">
+        <div className="caja titulo-fila">
+          <h2 className="t-xl">Cuatro formas de entrenar.</h2>
+          <Enlace href="/entrenamiento">Compará las disciplinas</Enlace>
+        </div>
+        <PanelesDisciplinas />
+      </section>
+
+      <section aria-label="Sedes"><h2 className="sr-only">Nuestras dos sedes</h2><DosSedes /></section>
+      <Comunidad titulo="No venís solamente a entrenar." bajada="Venís a encontrarte con gente que te pregunta cómo te fue, que festeja tu primera dominada y que te guarda un lugar en la ronda." />
+      <Equipo />
+      <CuchameIntro />
+      <EventosIntro />
+
+      <section className="tinta sec"><div className="caja">
+        <div className="titulo-fila"><h2 className="t-xl max-w-5xl">Ser parte de La Cucha tiene sus beneficios.</h2></div>
+        <p className="t-lead mb-10 max-w-2xl">{getBeneficios().length} marcas y profesionales con descuentos para quienes entrenan acá.</p>
+        <ul className="rubros t-poster" aria-label="Rubros">{getRubros().map((r, i, l) => <li key={r}>{r}{i < l.length - 1 && ','}</li>)}</ul>
+        <div className="mt-10"><Boton href="/beneficios" tono="blanco">Descubrí todos los beneficios</Boton></div>
+      </div></section>
+      <CierreCta />
+    </div>
+  );
+}
+
+/* ═════════ Nosotros ═════════ */
+export function Nosotros() {
+  return (
+    <>
+      <Cabecera larga titulo="Entrenar va a ser la excusa" bajada="Somos un espacio de calistenia y fuerza. Nuestro principal objetivo es que tengas ganas de entrenar." />
+      <section className="tinta"><Foto img={fotos.salon} className="h-[60vw] max-h-[46rem]" prioridad /></section>
+      <section className="sec blanco"><div className="caja">
+        <div className="manifiesto">
+          <h2 className="t-xl">Todo empezó en un garage.</h2>
+          <Corte img={fotos.origen} sizes="(min-width: 64rem) 40vw, 100vw" />
+          <div className="texto">
+            <p className="t-lead">Antes de tener dirección, La Cucha fue el garage de una casa.</p>
+            <p>De ahí nos quedó una manera de entrenar: flexible, según las metas de cada uno, en un ambiente cómodo y amistoso.</p>
+            <p>La comunidad creció primero en el barrio de Florida. Cuando quedó chico, llegó la sede de Villa Urquiza. Avisale a tu perro que hay lugar.</p>
+            <Pendiente>Fechas y anécdotas del origen: a completar con Martín</Pendiente>
+          </div>
+        </div>
+        <ul className="garage">
+          <li><h3 className="t-l">Un garage</h3><p>El origen. Poco equipo, mucha constancia.</p></li>
+          <li><h3 className="t-l">Florida</h3><p>El barrio donde la comunidad se hizo grande.</p></li>
+          <li><h3 className="t-l">Villa Urquiza</h3><p>La segunda sede, y la llegada a la Ciudad.</p></li>
+        </ul>
+      </div></section>
+      <section className="pared sec"><div className="caja dos">
+        <h2 className="t-xl">En qué creemos.</h2>
+        <ul className="lista t-lead">
+          <li><strong>La constancia le gana a la motivación.</strong> Venir un día sin ganas también cuenta.</li>
+          <li><strong>Tu progreso se compara con vos.</strong> Con quien eras hace un mes, con nadie más.</li>
+          <li><strong>Moverse se aprende.</strong> Preguntá, probá y equivocate tranquilo.</li>
+          <li><strong>Disfrutarlo es parte del plan.</strong> Lo que te gusta, lo sostenés.</li>
+        </ul>
+      </div></section>
+      <Comunidad titulo="Así se ve un día cualquiera." bajada="Fierros, anillas, charla entre series y alguien que siempre te pide una más." />
+      <Equipo />
+      <CierreCta />
+    </>
+  );
+}
+
+/* ═════════ Entrenamiento ═════════ */
+export function Entrenamiento() {
+  return (
+    <>
+      <Cabecera larga titulo="Empezá desde donde estás" bajada="Entrenamiento semipersonalizado, con seguimiento constante y un enfoque según tus gustos y objetivos. Si nunca entrenaste, este también es tu lugar." />
+      <section className="tinta"><h2 className="sr-only">Disciplinas</h2><PanelesDisciplinas /></section>
+      <section className="sec blanco"><div className="caja dos">
+        <h2 className="t-xl">¿Cuál va con vos?</h2>
+        <ul className="lista">
+          {getDisciplinas().map((d) => (
+            <li key={d.id} className="grid gap-1 lg:grid-cols-2 lg:gap-8 lg:items-center">
+              <div><h3 className="t-m">{d.bajada}</h3><p>{d.niveles}</p></div>
+              <div><Enlace href={`/entrenamiento/${d.id}`}>{d.nombre}</Enlace></div>
+            </li>
+          ))}
+        </ul>
+      </div></section>
+      <CierreCta />
+    </>
+  );
+}
+
+export function DisciplinaVista({ d }: { d: Disciplina }) {
+  const profes = getProfes({ disciplina: d.id });
+  return (
+    <>
+      <Cabecera larga titulo={d.nombre} bajada={d.resumen}><Foto img={d.imagen} prioridad className="aspect-[16/10]" sizes="(min-width: 64rem) 58vw, 100vw" /></Cabecera>
+      <section className="sec blanco"><div className="caja dos">
+        <h2 className="t-xl">{d.bajada}.</h2>
+        <div className="texto"><p className="t-lead">{d.queEs}</p><p><strong>Cómo se entrena. </strong>{d.enfoque}</p><p><strong>Para quién. </strong>{d.niveles}</p><p><Boton href={`/contacto?disciplina=${d.id}`}>Probá una clase</Boton></p></div>
+      </div></section>
+      <section className="pared sec"><div className="caja dos dos-par">
+        <div><h2 className="t-l mb-6">Qué buscamos</h2><ul className="lista t-lead">{d.objetivos.map((x) => <li key={x}>{x}</li>)}</ul></div>
+        <div><h2 className="t-l mb-6">Qué te llevás</h2><ul className="lista t-lead">{d.beneficios.map((x) => <li key={x}>{x}</li>)}</ul></div>
+      </div></section>
+      <section className="sec blanco"><div className="caja">
+        <Galeria lista={d.galeria} />
+        {profes.length > 0 && <div className="mt-16"><h2 className="t-l mb-8">Con quién entrenás</h2><div className="profes">{profes.map((p) => <FichaProfe key={p.id} p={p} />)}</div></div>}
+        <div className="mt-16"><h2 className="t-l mb-5">También podés probar</h2><ul className="flex flex-wrap gap-x-8">{getDisciplinas().filter((x) => x.id !== d.id).map((x) => <li key={x.id}><Enlace href={`/entrenamiento/${x.id}`}>{x.nombre}</Enlace></li>)}</ul></div>
+      </div></section>
+      <CierreCta />
+    </>
+  );
+}
+
+/* ═════════ Sedes ═════════ */
+export function Sedes() {
+  return (
+    <>
+      <Cabecera titulo="Dos sedes, una cucha" larga bajada="Elegí la que te queda más cerca. La forma de entrenar es la misma en las dos." />
+      <h2 className="sr-only">Nuestras sedes</h2>
+      <DosSedes />
+      <CierreCta />
+    </>
+  );
+}
+
+export function SedeVista({ s }: { s: Sede }) {
+  const c = canal(s, mensajePrueba(s));
+  const profes = getProfes({ sede: s.id });
+  const otra = getSedes().find((x) => x.id !== s.id)!;
+  const equipamiento = [fotos.salon, fotos.equipamiento, fotos.anillas];
+  return (
+    <>
+      <JsonLd data={sedeJsonLd(s)} />
+      <Cabecera fondo={s.id === 'florida' ? 'tinta' : 'pared'} titulo={s.nombre} bajada={s.intro} />
+      <Foto img={s.fotos[0] ?? { alt: `La entrada o el salón de ${s.nombre}`, tono: s.id === 'florida' ? 'rojo' : 'ladrillo' }} prioridad className="h-[48vw] max-h-[42rem]" />
+      <section className="sec blanco"><div className="caja dos">
+        <div className="grid content-start gap-8">
+          <h2 className="t-l">Visitanos</h2>
+          <dl className="grid gap-6 t-lead">
+            <div><dt className="font-bold">Dirección</dt><dd>{s.direccion}, {s.localidad}{s.localidad === s.nombre && `, ${s.region}`}</dd></div>
+            <div><dt className="font-bold">Horarios</dt><dd><Horarios sede={s} /></dd></div>
+          </dl>
+          <div className="botones">
+            <Boton href={`/contacto?sede=${s.id}`}>Reservá tu clase de prueba</Boton>
+            <Boton href={c.url} tono="linea">{c.tipo === 'whatsapp' ? 'WhatsApp' : 'Instagram'}</Boton>
+          </div>
+        </div>
+        <Mapa sede={s} />
+      </div></section>
+      <section className="tinta sec"><div className="caja">
+        <div className="titulo-fila"><h2 className="t-xl">Lo que vas a usar.</h2><Pendiente>Equipamiento por sede a confirmar</Pendiente></div>
+        <Galeria lista={s.fotos.length > 3 ? s.fotos.slice(1) : equipamiento} />
+        <p className="t-lead mt-8 max-w-3xl">Barras, mancuernas, kettlebells y todo lo necesario para entrenar con tu propio peso.</p>
+      </div></section>
+      <section className="blanco sec"><div className="caja dos">
+        <div><h2 className="t-xl">Qué podés entrenar.</h2><p className="mt-4"><Pendiente de={s.disciplinasEstado}>Disciplinas por sede a confirmar</Pendiente></p></div>
+        <ul className="lista">{s.disciplinas.map((id) => { const d = getDisciplina(id)!; return <li key={id} className="grid gap-1 lg:grid-cols-2 lg:gap-8"><Enlace href={`/entrenamiento/${id}`}>{d.nombre}</Enlace><p>{d.resumen}</p></li>; })}</ul>
+      </div></section>
+      {profes.length > 0 && <section className="blanco pb-[var(--aire)]"><div className="caja"><h2 className="t-xl mb-10">Los profes de {s.nombre}.</h2><div className="profes">{profes.map((p) => <FichaProfe key={p.id} p={p} />)}</div></div></section>}
+      <section className="blanco pb-[var(--aire)]"><div className="caja dos">
+        <h2 className="t-xl">Antes de venir.</h2>
+        <Preguntas lista={[
+          { p: '¿Tengo que tener experiencia?', r: 'No. Podés empezar desde cero: cada ejercicio tiene una versión para tu nivel.' },
+          { p: '¿Cómo coordino la clase de prueba?', r: 'Completá el formulario o escribinos. Vemos juntos el día y el horario.' },
+          { p: '¿Cómo se entrena?', r: 'En grupos semipersonalizados: tenés tu planificación y un profe que te sigue de cerca.' },
+          { p: '¿Cómo llego?', r: `Estamos en ${s.direccion}, ${s.localidad}. Desde esta página podés abrir la ubicación en Google Maps.` },
+          { p: '¿Qué pasa si tengo una lesión?', r: 'Contanos antes de empezar y consultá con tu médico. Con esa información el profe adapta el trabajo.' },
+          { p: '¿Y si me queda mejor la otra sede?', r: <>También estamos en {otra.nombre}: {otra.direccion}.</> },
+        ]} />
+      </div></section>
+      <CierreCta />
+    </>
+  );
+}
+
+/* ═════════ Profes ═════════ */
+export function Profes() {
+  const lista = getProfes();
+  return (
+    <>
+      <Cabecera larga titulo="Los que están todos los días" bajada="Saben cuándo pedirte una más y cuándo decirte que pares." />
+      <section className="sec blanco"><div className="caja">
+        {lista.length > 0 ? <div className="profes">{lista.map((p) => <FichaProfe key={p.id} p={p} />)}</div>
+          : <div className="dos"><h2 className="t-xl">Vení a conocerlos.</h2><div className="texto"><p className="t-lead">Estamos armando la presentación de cada profe. Mientras tanto, la mejor forma de conocerlos es en una clase.</p><Boton href="/contacto">Reservá tu clase de prueba</Boton></div></div>}
+      </div></section>
+      <CierreCta />
+    </>
+  );
+}
+
+/* ═════════ Cuchame ═════════ */
+export function Cuchame() {
+  const eps = getEpisodios();
+  const videos = getVideosCortos();
+  const invitados = eps.filter((e) => e.invitado);
+  return (
+    <>
+      <header className="rojo cab overflow-hidden">
+        <h1 className="caja"><span className="t-poster cuchame-titulo block" style={{ animation: 'none' }}>Cuchame</span></h1>
+        <p className="caja t-l mt-8 lg:mt-12"><span className="block max-w-4xl">Escuchá, mirá y conocé otra parte de La Cucha.</span></p>
+      </header>
+      <section className="sec tinta" id="episodios"><div className="caja">
+        <div className="titulo-fila"><h2 className="t-xl">El podcast.</h2><Boton href={site.youtube} tono="blanco">Suscribite en YouTube</Boton></div>
+        {eps.length > 0 ? <Episodios lista={eps} /> : <p className="t-lead max-w-2xl">Estamos subiendo los episodios a esta página. Mientras tanto, los encontrás en Instagram.</p>}
+      </div></section>
+      <section className="sec blanco" id="reels"><div className="caja">
+        <h2 className="t-xl mb-10">Reels y videos.</h2>
+        {videos.length > 0 ? <div className="reels">{videos.map((v) => (
+          <a className="reel tinta" key={v.id} href={v.url} target="_blank" rel="noopener">{v.miniatura && <span className="absolute inset-0 -z-10"><Foto img={v.miniatura} className="h-full" sizes="25vw" /></span>}<span><strong className="block">{v.titulo}</strong>{v.categoria}</span></a>
+        ))}</div> : <>
+          <div className="reels">{(['pared', 'tinta', 'rojo', 'cemento'] as const).map((tono, i) => <Foto key={tono} className="reel" img={{ tono, alt: ['Reel de técnica', 'Reel de comunidad', 'Recorte de Cuchame', 'Reel de un evento'][i] }} />)}</div>
+          <div className="mt-8"><Boton href={`${site.instagram.url}reels/`} tono="tinta">Ver los Reels en Instagram</Boton></div>
+        </>}
+      </div></section>
+      {invitados.length > 0 && <section className="tinta sec" id="invitados"><div className="caja dos">
+        <h2 className="t-xl">Pasaron por acá.</h2>
+        <ul className="lista">{invitados.map((e) => <li key={e.id}><h3 className="t-l"><a className="hover:underline" href={`#${e.id}`}>{e.invitado}</a></h3><p>{e.temas.join(', ')}</p></li>)}</ul>
+      </div></section>}
+      <CierreCta />
+    </>
+  );
+}
+
+/* ═════════ Eventos ═════════ */
+export function Eventos() {
+  const { proximos, pasados } = getEventos();
+  return (
+    <>
+      <Cabecera titulo="Eventos y talleres" larga bajada="Workshops, clínicas, clases especiales y encuentros para aprender algo nuevo o simplemente juntarse." />
+      <section className="sec blanco"><div className="caja">
+        {proximos.length ? <><h2 className="t-xl mb-10">Lo que se viene.</h2>{proximos.map((e) => <FilaEvento key={e.id} e={e} />)}</> : <SinEventos />}
+      </div></section>
+      {pasados.length > 0 && <section className="tinta sec"><div className="caja"><h2 className="t-xl mb-10">Ya pasó.</h2>{pasados.map((e) => <FilaEvento key={e.id} e={e} pasado />)}</div></section>}
+      <section className="pared sec"><div className="caja dos">
+        <h2 className="t-xl">¿Querés dar un taller?</h2>
+        <div className="texto"><p className="t-lead">Si tenés algo para enseñar y te gustaría hacerlo en La Cucha, contanos tu propuesta.</p><p><Boton href="/contacto?motivo=eventos" tono="tinta">Proponé una actividad</Boton></p></div>
+      </div></section>
+    </>
+  );
+}
+
+/* ═════════ Beneficios ═════════ */
+export function Beneficios() {
+  const lista = getBeneficios();
+  return (
+    <>
+      <Cabecera titulo="Beneficios" bajada="Programa de descuentos para socios y socias. Mostrá tu planificación o usá el cupón, según la marca." />
+      <section className="sec blanco"><div className="caja">
+        {lista.length ? <DirectorioBeneficios lista={lista} /> : <div className="dos">
+          <h2 className="t-xl">Estamos actualizando el listado.</h2>
+          <div className="texto"><p className="t-lead">Preferimos mostrarte sólo beneficios vigentes. Si ya entrenás con nosotros, preguntá en tu sede cuáles están activos.</p>
+            <p><Pendiente>Falta importar las marcas de lacuchateam.com/beneficios</Pendiente></p>
+            <Boton href="/contacto?motivo=consulta" tono="tinta">Consultanos</Boton></div>
+        </div>}
+      </div></section>
+      <section className="pared sec"><div className="caja">
+        <h2 className="t-xl max-w-6xl">¿Tenés una marca o servicio? Sumate a la comunidad.</h2>
+        <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,36rem)_auto] lg:justify-between lg:items-end"><p className="t-lead">Ofrecé un beneficio a la gente que entrena en nuestras dos sedes. Contanos qué hacés y lo vemos juntos.</p><div><Boton href="/contacto?motivo=marca" tono="tinta">Proponé un beneficio</Boton></div></div>
+      </div></section>
+    </>
+  );
+}
+
+/* ═════════ Contacto ═════════ */
+export function Contacto() {
+  return (
+    <>
+      <Cabecera titulo="Vení a probar" bajada="Contanos quién sos y a qué sede querés venir. Coordinamos el resto por chat." />
+      <section className="sec blanco"><div className="caja grid gap-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] lg:gap-20">
+        <FormularioContacto />
+        <aside className="grid content-start gap-10">
+          <h2 className="t-l">O escribinos directo</h2>
+          {getSedes().map((s) => { const c = canal(s, mensajePrueba(s)); return (
+            <div key={s.id}>
+              <h3 className="t-m">{s.nombre}</h3><p>{s.direccion}<br />{s.localidad === s.nombre ? s.region : s.localidad}</p>
+              <div className="flex flex-wrap items-center gap-x-6">
+                {c.tipo === 'whatsapp' && <Enlace href={c.url}>WhatsApp</Enlace>}
+                <Enlace href={`/sedes/${s.id}`}>Horarios y mapa</Enlace>
+                              </div>
+            </div>); })}
+          <div><h3 className="t-m">Instagram</h3><Enlace href={site.instagram.url}>@{site.instagram.usuario}</Enlace></div>
+          <div><h3 className="t-m">Mail</h3><a className="link" href={`mailto:${site.email}`}>{site.email}</a></div>
+        </aside>
+      </div></section>
+    </>
+  );
+}
+
+export function NoEncontrada() {
+  return <Cabecera larga titulo="Acá no hay nada para entrenar" bajada={<>La página que buscás no existe o cambió de lugar. <br /><br /><Boton href="/">Volver al inicio</Boton></>} />;
+}
+
+export { getDisciplina, getSede };

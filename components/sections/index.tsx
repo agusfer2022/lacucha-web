@@ -1,0 +1,232 @@
+import Link from 'next/link';
+import type { ReactNode } from 'react';
+import type { Disciplina, Episodio, Evento, Imagen, Profe, Sede } from '@/data/types';
+import { fotos } from '@/data/images';
+import { site } from '@/data/site';
+import { getDisciplinas, getEpisodios, getEventos, getProfes, getSede, getSedes } from '@/lib/content';
+import { Boton, Enlace, Foto, Pendiente } from '@/components/ui';
+import { Plus } from '@/components/ui/iconos';
+import { Tira } from '@/components/media/Tira';
+import { VideoYouTube } from '@/components/media/VideoYouTube';
+
+/* ───────── Disciplinas ───────── */
+export function PanelesDisciplinas({ lista = getDisciplinas() }: { lista?: Disciplina[] }) {
+  return (
+    <div className="paneles">
+      {lista.map((d) => (
+        <article className="panel" key={d.id}>
+          <Foto img={{ ...d.imagen, alt: '' }} sizes="(min-width: 64rem) 45vw, 100vw" />
+          <div className="panel-txt">
+            <h3 className="t-l"><Link href={`/entrenamiento/${d.id}`}>{d.nombre}</Link></h3>
+            <div className="panel-mas">
+              <p>{d.resumen}</p>
+              <p className="t-chico font-semibold">{d.niveles}</p>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  );
+}
+
+/* ───────── Sedes ───────── */
+export const Horarios = ({ sede }: { sede: Sede }) => (
+  <>
+    {sede.horarios.map((h) => <span className="block" key={h.dias}>{h.dias}, {h.abre} a {h.cierra}</span>)}
+    <Pendiente de={sede.horariosEstado}>Horario a confirmar</Pendiente>
+  </>
+);
+
+export function DosSedes() {
+  return (
+    <div className="sedes">
+      {getSedes().map((s, i) => (
+        <article className={`sede ${i % 2 ? 'tinta' : 'pared'}`} key={s.id}>
+          <div>
+            <h3 className="t-poster">{s.nombre}</h3>
+            <p className="t-lead mt-5 max-w-md">{s.intro}</p>
+          </div>
+          <dl>
+            <div><dt>Dónde</dt><dd>{s.direccion}<br />{s.localidad === s.nombre ? s.region : s.localidad}</dd></div>
+            <div><dt>Cuándo</dt><dd><Horarios sede={s} /></dd></div>
+          </dl>
+          <div className="botones">
+            <Boton href={`/contacto?sede=${s.id}`}>Entrená en {s.nombre}</Boton>
+            <Boton href={`/sedes/${s.id}`} tono="linea">Conocé la sede</Boton>
+          </div>
+        </article>
+      ))}
+    </div>
+  );
+}
+
+/* ───────── Comunidad ───────── */
+const piezas: { img: Imagen; ancho: string }[] = [
+  { img: fotos.grupo, ancho: '4/3' },
+  { img: fotos.correccion, ancho: '4/5' },
+  { img: fotos.risa, ancho: '1/1' },
+  { img: fotos.comunidad, ancho: '4/3' },
+  { img: fotos.anillas, ancho: '4/5' },
+  { img: fotos.salon, ancho: '4/3' },
+];
+
+export function Comunidad({ titulo, bajada }: { titulo: string; bajada: ReactNode }) {
+  return (
+    <section className="sec blanco">
+      <Tira etiqueta="Fotos de La Cucha" encabezado={<div><h2 className="t-xl">{titulo}</h2><p className="t-lead mt-6 max-w-2xl">{bajada}</p></div>}>
+        {piezas.map((p) => (
+          <li key={p.img.alt} style={{ aspectRatio: p.ancho }}><Foto img={p.img} sizes="(min-width: 64rem) 40vw, 85vw" /></li>
+        ))}
+      </Tira>
+    </section>
+  );
+}
+
+/* ───────── Profes ───────── */
+export function FichaProfe({ p }: { p: Profe }) {
+  return (
+    <article className="profe">
+      {p.retrato && <Foto img={p.retrato} sizes="(min-width: 64rem) 30vw, 100vw">
+        {p.apodo && <div className="etiqueta" style={{ left: 0, bottom: 0 }}><b style={{ fontSize: '1.125rem', padding: '.4rem .9rem' }}>{p.apodo}</b></div>}
+      </Foto>}
+      <h3 className="t-m mt-4">{p.nombre}</h3>
+      {p.rol && <p>{p.rol}</p>}
+      {p.especialidades.length > 0 && <p className="t-chico mt-1">{p.especialidades.join(', ')}</p>}
+      {p.formacion.length > 0 && <ul className="t-chico mt-2">{p.formacion.map((f) => <li key={f}>{f}</li>)}</ul>}
+      {p.filosofia && <p className="mt-3">{p.filosofia}</p>}
+      {p.sedes.length > 0 && <p className="t-chico mt-2 font-semibold">{p.sedes.map((s) => getSede(s)?.nombre).join(' y ')}</p>}
+      <p className="mt-2"><Pendiente de={p}>¿Sigue en el equipo?</Pendiente>{p.estado === 'verificado' && !p.rol && <Pendiente>Falta rol, formación y sede</Pendiente>}</p>
+      {p.instagram && <Enlace href={`https://www.instagram.com/${p.instagram}/`}>Instagram de {p.apodo ?? p.nombre}</Enlace>}
+    </article>
+  );
+}
+
+export function Equipo() {
+  return (
+    <section className="tinta equipo">
+      <Foto img={fotos.equipo} />
+      <div className="caja equipo-txt">
+        <div>
+          <h2 className="t-xl">Alguien te mira entrenar.</h2>
+          <p className="t-lead mt-4 max-w-2xl">Entrenás con tu planificación, en grupos semipersonalizados y con seguimiento constante de un profe.</p>
+        </div>
+        <div className="mt-6 lg:mt-0"><Boton href="/profes" tono="blanco">Conocé al equipo</Boton></div>
+      </div>
+    </section>
+  );
+}
+
+/* ───────── Cuchame ───────── */
+const tonos = ['pared', 'ladrillo', 'cemento', 'rojo'];
+
+export function Episodios({ lista = getEpisodios() }: { lista?: Episodio[] }) {
+  return (
+    <ul className="episodios">
+      {lista.map((e, i) => (
+        <li key={e.id} id={e.id} className="episodio">
+          {e.youtubeId && <VideoYouTube id={e.youtubeId} titulo={`${e.titulo}, con ${e.invitado}`} numero={e.numero} tono={tonos[i % tonos.length]} />}
+          <div className={i ? 'mt-4' : ''}>
+            <h3 className={i ? 't-m' : 't-l'}>{e.invitado ?? e.titulo}</h3>
+            {e.invitado && <p className={i ? '' : 't-lead mt-2'}>{e.titulo}</p>}
+            {e.descripcion && <p className="mt-2">{e.descripcion}</p>}
+            {e.duracion && <p className="t-chico mt-1">{[e.fecha && fechaLarga(e.fecha), duracion(e.duracion)].filter(Boolean).join(', ')}</p>}
+            {e.youtubeId && <Enlace href={`https://www.youtube.com/watch?v=${e.youtubeId}`}>Ver en YouTube</Enlace>}
+            <Pendiente de={e} />
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+const duracion = (d: string) => { const p = d.split(':').map(Number); return p.length === 3 ? `${p[0]} h ${p[1]} min` : `${p[0]} min`; };
+
+export function CuchameIntro() {
+  return (
+    <section className="rojo sec overflow-hidden">
+      <p className="caja t-poster cuchame-titulo" aria-hidden>Cuchame</p>
+      <div className="caja mt-10 lg:mt-16">
+        <div className="titulo-fila">
+          <h2 className="t-l max-w-4xl"><span className="sr-only">Cuchame. </span>Una comunidad que también se cuenta.</h2>
+          <Boton href="/cuchame" tono="tinta">Explorá Cuchame</Boton>
+        </div>
+        <Episodios lista={getEpisodios().slice(0, 4)} />
+      </div>
+    </section>
+  );
+}
+
+/* ───────── Eventos ───────── */
+const TZ = 'America/Argentina/Buenos_Aires';
+const fechaLarga = (iso: string) => new Date(iso.length === 10 ? `${iso}T12:00:00-03:00` : iso).toLocaleDateString('es-AR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: TZ });
+const cupos = { disponibles: 'Hay lugar', ultimos: 'Últimos lugares', agotados: 'Completo' };
+
+export function FilaEvento({ e, pasado = false }: { e: Evento; pasado?: boolean }) {
+  const f = new Date(e.fecha);
+  return (
+    <article className="evento">
+      <p><span className="t-poster evento-dia block">{f.toLocaleDateString('es-AR', { day: '2-digit', timeZone: TZ })}</span><time dateTime={e.fecha} className="font-semibold">{fechaLarga(e.fecha)}</time></p>
+      <div>
+        <h3 className="t-l">{e.titulo}</h3>
+        <p className="mt-1 font-semibold">{[e.tipo, e.sede ? getSede(e.sede)?.nombre : e.lugar, e.aCargoDe && `con ${e.aCargoDe}`].filter(Boolean).join(', ')}</p>
+        <p className="mt-3 max-w-2xl">{e.descripcion}</p>
+        <Pendiente de={e} />
+      </div>
+      {!pasado && (e.inscripcion && e.cupos !== 'agotados' ? <div><Boton href={e.inscripcion}>Anotate</Boton><p className="t-chico mt-2">{cupos[e.cupos]}</p></div> : <p className="font-semibold">{cupos[e.cupos]}</p>)}
+    </article>
+  );
+}
+
+export function SinEventos({ conBoton = false }: { conBoton?: boolean }) {
+  return (
+    <div className="agenda">
+      <div>
+        <h2 className="t-xl">La próxima se está armando.</h2>
+        <p className="t-lead mt-6 max-w-2xl">Ahora no hay fechas abiertas. Las nuevas se anuncian primero en Instagram.</p>
+        <div className="botones mt-8">
+          {conBoton && <Boton href="/eventos" tono="tinta">Ver actividades</Boton>}
+          <Boton href={site.instagram.url} tono={conBoton ? 'linea' : 'tinta'}>Seguí a @{site.instagram.usuario}</Boton>
+        </div>
+      </div>
+      <ul className="tipos t-l">{['Workshops', 'Clínicas', 'Clases especiales', 'Encuentros'].map((t) => <li key={t}>{t}</li>)}</ul>
+    </div>
+  );
+}
+
+export function EventosIntro() {
+  const { proximos } = getEventos();
+  return (
+    <section className="blanco sec"><div className="caja">
+      {proximos.length === 0 ? <SinEventos conBoton /> : <>
+        <div className="titulo-fila"><h2 className="t-xl">Lo que se viene.</h2><Boton href="/eventos" tono="tinta">Ver actividades</Boton></div>
+        {proximos.slice(0, 3).map((e) => <FilaEvento key={e.id} e={e} />)}
+      </>}
+    </div></section>
+  );
+}
+
+/* ───────── Cierre y preguntas ───────── */
+export function CierreCta() {
+  return (
+    <section className="pared sec">
+      <div className="caja">
+        <h2 className="t-poster entra" style={{ fontSize: 'clamp(2.35rem, 8.6vw, 9rem)' }}>Tu próxima mejor versión empieza acá.</h2>
+        <div className="mt-10 grid gap-8 lg:mt-14 lg:grid-cols-[minmax(0,32rem)_auto] lg:items-end lg:justify-between">
+          <p className="t-lead">Vení a probar una clase. Elegí la sede que te queda mejor y coordinamos día y horario.</p>
+          <div className="botones">
+            <Boton href="/contacto" tono="tinta">Reservá tu clase de prueba</Boton>
+            {getSedes().map((s) => <Boton key={s.id} href={`/contacto?sede=${s.id}`} tono="linea">{s.nombre}</Boton>)}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export const Preguntas = ({ lista }: { lista: { p: string; r: ReactNode }[] }) => (
+  <div>{lista.map((x) => <details key={x.p}><summary>{x.p}<Plus size={24} aria-hidden /></summary><p>{x.r}</p></details>)}</div>
+);
+
+export const Galeria = ({ lista }: { lista: Imagen[] }) => (
+  <div className="galeria">{lista.slice(0, 3).map((g) => <Foto key={g.alt} img={g} sizes="(min-width: 64rem) 60vw, 100vw" />)}</div>
+);

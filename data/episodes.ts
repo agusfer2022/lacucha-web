@@ -1,0 +1,18 @@
+import type { Episodio, VideoCorto } from './types';
+
+const base = { estado: 'verificado', fuente: 'Canal de YouTube de La Cucha Team, 26/12/2026.' } as const;
+
+/** Del más nuevo al más viejo. Falta la fecha de publicación de cada uno. */
+export const episodios: Episodio[] = [
+  { ...base, id: 'cuchame-8', numero: 8, titulo: 'Producción y cultura', invitado: 'Pablo Antonietti (Panto)', temas: ['Producción', 'Cultura'], youtubeId: '4hyU32kKweg', duracion: '1:14:20' },
+  { ...base, id: 'cuchame-7', numero: 7, titulo: 'Creatividad y expresión', invitado: 'Moro', temas: ['Creatividad', 'Expresión'], youtubeId: 'O9RDwSK6gP8', duracion: '1:01:22' },
+  { ...base, id: 'cuchame-6', numero: 6, titulo: 'Música, edición nocturna', invitado: 'Paco Leiva', temas: ['Música'], youtubeId: 'KfXb0gPywio', duracion: '1:05:58' },
+  { ...base, id: 'cuchame-5', numero: 5, titulo: 'Escritura y comunicación', invitado: 'Verónica Cassia', temas: ['Escritura', 'Comunicación'], youtubeId: '8yRHQDxNWz0', duracion: '57:19' },
+  { ...base, id: 'cuchame-4', numero: 4, titulo: 'Danza y mentalidad', invitado: 'Sofya Gorsd', temas: ['Danza', 'Mentalidad'], youtubeId: 'bhPD35bU1Lo', duracion: '1:20:59' },
+  { ...base, id: 'cuchame-3', numero: 3, titulo: 'Nutrición y sustentabilidad', invitado: 'Guido Danielli', temas: ['Nutrición', 'Sustentabilidad'], youtubeId: 'bUvdvcGk-ZA', duracion: '1:02:54' },
+  { ...base, id: 'cuchame-2', numero: 2, titulo: 'Biotecnología y emprendimiento', invitado: 'Carola Campanelli', temas: ['Biotecnología', 'Emprendimiento'], youtubeId: 'GPkHX5HN1_w', duracion: '41:56' },
+  { ...base, id: 'cuchame-1', numero: 1, titulo: 'Trekking y fotografía', invitado: 'Patricio Albamonte', temas: ['Trekking', 'Fotografía'], youtubeId: 'XvHSLcSiCHQ', duracion: '1:08:51' },
+  { ...base, id: 'cuchame-0', numero: 0, titulo: 'Que lo perfecto no quite lo bueno', invitado: 'Chino y Nacho', temas: ['El comienzo'], youtubeId: 'H94L5Oaw6O0', duracion: '58:46' },
+];
+
+export const videosCortos: VideoCorto[] = [];
