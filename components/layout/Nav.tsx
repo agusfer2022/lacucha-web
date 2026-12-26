@@ -4,16 +4,21 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, LazyMotion, MotionConfig, domAnimation } from 'motion/react';
 import * as m from 'motion/react-m';
-import { Instagram, Menu, X } from '@/components/ui/iconos';
+import { ChevronDown, Instagram } from '@/components/ui/iconos';
 import { Logo } from '@/components/ui/Logo';
 import { nav, site } from '@/data/site';
-import { getSedes } from '@/lib/content';
+
+const ease = [0.2, 0.8, 0.2, 1] as const;
+const lista = { cerrado: {}, abierto: { transition: { staggerChildren: 0.045, delayChildren: 0.16 } } };
+const palabra = { cerrado: { y: '110%' }, abierto: { y: 0, transition: { duration: 0.5, ease } } };
+const nota = { cerrado: { opacity: 0, x: 16 }, abierto: { opacity: 1, x: 0, transition: { duration: 0.4, ease } } };
+const linea = { cerrado: { scaleX: 0 }, abierto: { scaleX: 1, transition: { duration: 0.5, ease } } };
 
 export function Nav() {
   const ruta = usePathname().replace(/(.)\/$/, '$1');
   const [abierto, setAbierto] = useState(false);
   const [bajo, setBajo] = useState(false);
-  const menu = useRef<HTMLDivElement>(null);
+  const cabecera = useRef<HTMLElement>(null);
   const boton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -25,65 +30,96 @@ export function Nav() {
 
   useEffect(() => setAbierto(false), [ruta]);
 
-  // Menú modal: bloquea el scroll, atrapa el foco y cierra con Escape.
+  // Menú: bloquea el scroll, mantiene el foco adentro y cierra con Escape o al pasar a escritorio.
   useEffect(() => {
     if (!abierto) return;
     const volver = boton.current;
     document.body.style.overflow = 'hidden';
-    const focos = () => [...(menu.current?.querySelectorAll<HTMLElement>('a,button') ?? [])];
-    focos()[0]?.focus();
+    const ancho = matchMedia('(min-width: 64rem)');
+    const cerrar = () => setAbierto(false);
     const tecla = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setAbierto(false);
+      if (e.key === 'Escape') cerrar();
       if (e.key !== 'Tab') return;
-      const l = focos();
+      const l = [volver, ...(cabecera.current?.querySelectorAll<HTMLElement>('.menu a') ?? [])];
       const [a, z] = [l[0], l[l.length - 1]];
-      if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
-      else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+      if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z?.focus(); }
+      else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a?.focus(); }
     };
     addEventListener('keydown', tecla);
-    return () => { document.body.style.overflow = ''; removeEventListener('keydown', tecla); volver?.focus(); };
+    ancho.addEventListener('change', cerrar);
+    return () => { document.body.style.overflow = ''; removeEventListener('keydown', tecla); ancho.removeEventListener('change', cerrar); volver?.focus(); };
   }, [abierto]);
 
   const actual = (h: string) => (ruta === h || ruta.startsWith(`${h}/`) ? 'page' as const : undefined);
+  const comunidad = nav.filter((n) => n.comunidad);
+  const enlace = (h: string) => { const n = nav.find((x) => x.href === h)!; return <Link href={n.href} aria-current={actual(n.href)}>{n.label}</Link>; };
 
   return (
     <LazyMotion features={domAnimation} strict>
       <MotionConfig reducedMotion="user">
-        <header className="nav" data-solida={bajo}>
+        <header ref={cabecera} className="nav" data-solida={bajo || abierto}>
           <div className="caja nav-in">
-            <Link href="/" className="nav-logo" aria-label="La Cucha, ir al inicio"><Logo variante="isotipo-blanco" alto={46} decorativo /></Link>
+            <Link href="/" className="nav-logo" onClick={() => setAbierto(false)} aria-label="La Cucha, ir al inicio"><Logo variante="isotipo-blanco" alto={40} decorativo /></Link>
             <nav className="nav-links" aria-label="Principal">
-              {nav.map((n) => <Link key={n.href} href={n.href} aria-current={actual(n.href)}>{n.label}</Link>)}
+              {enlace('/entrenamiento')}
+              {enlace('/sedes')}
+              <Desplegable key={ruta} items={comunidad} actual={actual} />
+              {enlace('/beneficios')}
+              {enlace('/remeras')}
             </nav>
-            <Link className="btn" href="/contacto">Clase de prueba</Link>
-            <button ref={boton} className="nav-abrir" onClick={() => setAbierto(true)} aria-label="Abrir menú" aria-expanded={abierto}><Menu size={30} /></button>
+            <Link className="btn nav-cta" href="/contacto">Clase de prueba</Link>
+            <button ref={boton} className="nav-abrir" onClick={() => setAbierto((x) => !x)} aria-label={abierto ? 'Cerrar menú' : 'Abrir menú'} aria-expanded={abierto} aria-controls="menu"><i /><i /></button>
           </div>
-        </header>
 
-        <AnimatePresence>
-          {abierto && (
-            <m.div ref={menu} className="menu" role="dialog" aria-modal="true" aria-label="Menú"
-              initial={{ clipPath: 'polygon(100% 0, 100% 0, 100% 0, 100% 0)' }}
-              animate={{ clipPath: 'polygon(-120% 0, 100% 0, 100% 220%, 100% 220%)' }}
-              exit={{ clipPath: 'polygon(100% 0, 100% 0, 100% 0, 100% 0)' }}
-              transition={{ duration: 0.5, ease: [0.2, 0.8, 0.2, 1] }}>
-              <div className="menu-arriba">
-                <Link href="/" onClick={() => setAbierto(false)} aria-label="La Cucha, ir al inicio"><Logo variante="isotipo-blanco" alto={46} decorativo /></Link>
-                <button className="nav-abrir" style={{ display: 'grid' }} onClick={() => setAbierto(false)} aria-label="Cerrar menú"><X size={32} /></button>
-              </div>
-              <nav className="menu-links t-poster" aria-label="Menú">
-                {[...nav, { href: '/contacto', label: 'Contacto' }].map((n) => (
-                  <Link key={n.href} href={n.href} aria-current={actual(n.href)} onClick={() => setAbierto(false)}>{n.label}</Link>
-                ))}
-              </nav>
-              <a href={site.instagram.url} target="_blank" rel="noopener" className="inline-flex items-center gap-2 px-[var(--gut)] pb-6 font-semibold"><Instagram size={22} /> @{site.instagram.usuario}</a>
-              <div className="menu-sedes">
-                {getSedes().map((s) => <Link key={s.id} href={`/sedes/${s.id}`} onClick={() => setAbierto(false)}><strong>{s.nombre}</strong>{s.direccion}</Link>)}
-              </div>
-            </m.div>
-          )}
-        </AnimatePresence>
+          <AnimatePresence>
+            {abierto && (
+              <m.div id="menu" className="menu"
+                initial={{ clipPath: 'polygon(100% 0, 100% 0, 100% 0, 100% 0)' }}
+                animate={{ clipPath: 'polygon(-120% 0, 100% 0, 100% 220%, 100% 220%)' }}
+                exit={{ clipPath: 'polygon(100% 0, 100% 0, 100% 0, 100% 0)', transition: { duration: 0.35, ease } }}
+                transition={{ duration: 0.6, ease }}>
+                <nav aria-label="Menú">
+                  <m.ul variants={lista} initial="cerrado" animate="abierto">
+                    {nav.map((n) => (
+                      <m.li key={n.href}>
+                        <Link href={n.href} aria-current={actual(n.href)} onClick={() => setAbierto(false)}>
+                          <span className="menu-nombre"><m.span variants={palabra}>{n.label}</m.span></span>
+                          <m.span className="menu-nota" variants={nota}>{n.nota}</m.span>
+                        </Link>
+                        <m.i variants={linea} />
+                      </m.li>
+                    ))}
+                  </m.ul>
+                </nav>
+                <m.div className="menu-pie" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5, duration: 0.4, ease }}>
+                  <Link className="btn" href="/contacto" onClick={() => setAbierto(false)}>Reservá tu clase de prueba</Link>
+                  <a href={site.instagram.url} target="_blank" rel="noopener"><Instagram size={22} /> @{site.instagram.usuario}</a>
+                </m.div>
+              </m.div>
+            )}
+          </AnimatePresence>
+        </header>
       </MotionConfig>
     </LazyMotion>
+  );
+}
+
+function Desplegable({ items, actual }: { items: typeof nav; actual: (h: string) => 'page' | undefined }) {
+  const [ver, setVer] = useState(false);
+  const mouse = (v: boolean) => (e: React.PointerEvent) => { if (e.pointerType === 'mouse') setVer(v); };
+  return (
+    <div className="desplegable" onPointerEnter={mouse(true)} onPointerLeave={mouse(false)}
+      onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setVer(false); }}
+      onKeyDown={(e) => { if (e.key === 'Escape') { setVer(false); e.currentTarget.querySelector('button')?.focus(); } }}>
+      <button aria-expanded={ver} aria-controls="comunidad" data-actual={items.some((n) => actual(n.href)) || undefined}
+        onClick={(e) => setVer((x) => (e.detail && matchMedia('(hover: hover)').matches ? true : !x))}>Comunidad <ChevronDown size={18} strokeWidth={2.6} aria-hidden /></button>
+      <AnimatePresence>
+        {ver && (
+          <m.div id="comunidad" className="desplegable-panel" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.2, ease }}>
+            <ul>{items.map((n) => <li key={n.href}><Link href={n.href} aria-current={actual(n.href)}><strong>{n.label}</strong><span>{n.nota}</span></Link></li>)}</ul>
+          </m.div>
+        )}
+      </AnimatePresence>
+    </div>
   );
 }

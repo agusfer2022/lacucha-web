@@ -1,11 +1,13 @@
 import { fotos } from '@/data/images';
 import { site } from '@/data/site';
 import type { Disciplina, Sede } from '@/data/types';
-import { getBeneficios, getDisciplina, getDisciplinas, getEpisodios, getEventos, getProfes, getSede, getSedes, getVideosCortos } from '@/lib/content';
+import { getBeneficios, getDisciplina, getDisciplinas, getEpisodios, getEventos, getProfes, getRemeras, getSede, getSedes, getVideosCortos } from '@/lib/content';
 import { canal, mensajePrueba } from '@/lib/contacto';
 import { sedeJsonLd } from '@/lib/seo';
-import { Boton, Cabecera, Corte, Enlace, Foto, JsonLd, Pendiente } from '@/components/ui';
-import { CierreCta, Episodios, Comunidad, CuchameIntro, DosSedes, Equipo, EventosIntro, FichaProfe, FilaEvento, Galeria, Horarios, PanelesDisciplinas, Preguntas, SinEventos } from '@/components/sections';
+import { Banda } from '@/components/ui/Banda';
+import { Encendido } from '@/components/ui/Encendido';
+import { Boton, Cabecera, Corte, Enlace, Foto, JsonLd } from '@/components/ui';
+import { CierreCta, Episodios, Comunidad, CuchameIntro, DosSedes, Equipo, EventosIntro, FichaProfe, FichaRemera, FilaEvento, Galeria, Horarios, PanelesDisciplinas, Preguntas, PrimeraVez, RemerasIntro, SinEventos } from '@/components/sections';
 import { DirectorioBeneficios } from '@/components/sections/DirectorioBeneficios';
 import { FormularioContacto } from '@/components/forms/FormularioContacto';
 import { Mapa } from '@/components/media/Mapa';
@@ -28,6 +30,7 @@ export function Inicio() {
           </div>
         </div>
       </section>
+      <Banda texto={site.lema} />
 
       <section className="sec blanco">
         <div className="caja manifiesto">
@@ -36,11 +39,12 @@ export function Inicio() {
           <div className="texto">
             <p className="t-lead">Nacimos en el garage de una casa. Por eso sabemos lo que significa mejorar.</p>
             <p>Crecimos en Florida y después abrimos una segunda casa en Villa Urquiza. Lo que no cambió es el objetivo: que tengas ganas de entrenar, en un lugar cómodo y entre gente amiga.</p>
-            <p>Si ponías excusas para no entrenar, acá entrenar va a ser la excusa.</p>
             <p><Enlace href="/nosotros">Leé nuestra historia</Enlace></p>
           </div>
         </div>
       </section>
+
+      <section className="blanco pb-[var(--aire)]"><div className="caja"><Encendido texto="Si ponías excusas para no entrenar, acá entrenar va a ser la excusa." /></div></section>
 
       <section className="tinta pt-[var(--aire)]">
         <div className="caja titulo-fila">
@@ -51,6 +55,7 @@ export function Inicio() {
       </section>
 
       <section aria-label="Sedes"><h2 className="sr-only">Nuestras dos sedes</h2><DosSedes /></section>
+      <PrimeraVez />
       <Comunidad titulo="No venís solamente a entrenar." bajada="Venís a encontrarte con gente que te pregunta cómo te fue, que festeja tu primera dominada y que te guarda un lugar en la ronda." />
       <Equipo />
       <CuchameIntro />
@@ -62,6 +67,7 @@ export function Inicio() {
         <ul className="rubros t-poster" aria-label="Rubros">{getRubros().map((r, i, l) => <li key={r}>{r}{i < l.length - 1 && ','}</li>)}</ul>
         <div className="mt-10"><Boton href="/beneficios" tono="blanco">Descubrí todos los beneficios</Boton></div>
       </div></section>
+      <RemerasIntro />
       <CierreCta />
     </div>
   );
@@ -81,7 +87,6 @@ export function Nosotros() {
             <p className="t-lead">Antes de tener dirección, La Cucha fue el garage de una casa.</p>
             <p>De ahí nos quedó una manera de entrenar: flexible, según las metas de cada uno, en un ambiente cómodo y amistoso.</p>
             <p>La comunidad creció primero en el barrio de Florida. Cuando quedó chico, llegó la sede de Villa Urquiza. Avisale a tu perro que hay lugar.</p>
-            <Pendiente>Fechas y anécdotas del origen: a completar con Martín</Pendiente>
           </div>
         </div>
         <ul className="garage">
@@ -172,7 +177,7 @@ export function SedeVista({ s }: { s: Sede }) {
     <>
       <JsonLd data={sedeJsonLd(s)} />
       <Cabecera fondo={s.id === 'florida' ? 'tinta' : 'pared'} titulo={s.nombre} bajada={s.intro} />
-      <Foto img={s.fotos[0] ?? { alt: `La entrada o el salón de ${s.nombre}`, tono: s.id === 'florida' ? 'rojo' : 'ladrillo' }} prioridad className="h-[48vw] max-h-[42rem]" />
+      <Foto img={s.fotos[0] ?? { alt: `La entrada o el salón de ${s.nombre}` }} prioridad className="h-[48vw] max-h-[42rem]" />
       <section className="sec blanco"><div className="caja dos">
         <div className="grid content-start gap-8">
           <h2 className="t-l">Visitanos</h2>
@@ -188,12 +193,12 @@ export function SedeVista({ s }: { s: Sede }) {
         <Mapa sede={s} />
       </div></section>
       <section className="tinta sec"><div className="caja">
-        <div className="titulo-fila"><h2 className="t-xl">Lo que vas a usar.</h2><Pendiente>Equipamiento por sede a confirmar</Pendiente></div>
+        <div className="titulo-fila"><h2 className="t-xl">Lo que vas a usar.</h2></div>
         <Galeria lista={s.fotos.length > 3 ? s.fotos.slice(1) : equipamiento} />
         <p className="t-lead mt-8 max-w-3xl">Barras, mancuernas, kettlebells y todo lo necesario para entrenar con tu propio peso.</p>
       </div></section>
       <section className="blanco sec"><div className="caja dos">
-        <div><h2 className="t-xl">Qué podés entrenar.</h2><p className="mt-4"><Pendiente de={s.disciplinasEstado}>Disciplinas por sede a confirmar</Pendiente></p></div>
+        <div><h2 className="t-xl">Qué podés entrenar.</h2></div>
         <ul className="lista">{s.disciplinas.map((id) => { const d = getDisciplina(id)!; return <li key={id} className="grid gap-1 lg:grid-cols-2 lg:gap-8"><Enlace href={`/entrenamiento/${id}`}>{d.nombre}</Enlace><p>{d.resumen}</p></li>; })}</ul>
       </div></section>
       {profes.length > 0 && <section className="blanco pb-[var(--aire)]"><div className="caja"><h2 className="t-xl mb-10">Los profes de {s.nombre}.</h2><div className="profes">{profes.map((p) => <FichaProfe key={p.id} p={p} />)}</div></div></section>}
@@ -221,7 +226,7 @@ export function Profes() {
       <Cabecera larga titulo="Los que están todos los días" bajada="Saben cuándo pedirte una más y cuándo decirte que pares." />
       <section className="sec blanco"><div className="caja">
         {lista.length > 0 ? <div className="profes">{lista.map((p) => <FichaProfe key={p.id} p={p} />)}</div>
-          : <div className="dos"><h2 className="t-xl">Vení a conocerlos.</h2><div className="texto"><p className="t-lead">Estamos armando la presentación de cada profe. Mientras tanto, la mejor forma de conocerlos es en una clase.</p><Boton href="/contacto">Reservá tu clase de prueba</Boton></div></div>}
+          : <div className="dos dos-par items-center"><Foto img={fotos.correccion} className="aspect-[4/3]" sizes="(min-width: 64rem) 50vw, 100vw" /><div className="texto"><h2 className="t-xl">Vení a conocerlos.</h2><p className="t-lead">Estamos armando la presentación de cada profe. Mientras tanto, la mejor forma de conocerlos es en una clase.</p><Boton href="/contacto">Reservá tu clase de prueba</Boton></div></div>}
       </div></section>
       <CierreCta />
     </>
@@ -248,7 +253,7 @@ export function Cuchame() {
         {videos.length > 0 ? <div className="reels">{videos.map((v) => (
           <a className="reel tinta" key={v.id} href={v.url} target="_blank" rel="noopener">{v.miniatura && <span className="absolute inset-0 -z-10"><Foto img={v.miniatura} className="h-full" sizes="25vw" /></span>}<span><strong className="block">{v.titulo}</strong>{v.categoria}</span></a>
         ))}</div> : <>
-          <div className="reels">{(['pared', 'tinta', 'rojo', 'cemento'] as const).map((tono, i) => <Foto key={tono} className="reel" img={{ tono, alt: ['Reel de técnica', 'Reel de comunidad', 'Recorte de Cuchame', 'Reel de un evento'][i] }} />)}</div>
+          <div className="reels">{['Reel de técnica', 'Reel de comunidad', 'Recorte de Cuchame', 'Reel de un evento'].map((alt) => <Foto key={alt} className="reel" img={{ alt }} />)}</div>
           <div className="mt-8"><Boton href={`${site.instagram.url}reels/`} tono="tinta">Ver los Reels en Instagram</Boton></div>
         </>}
       </div></section>
@@ -289,7 +294,6 @@ export function Beneficios() {
         {lista.length ? <DirectorioBeneficios lista={lista} /> : <div className="dos">
           <h2 className="t-xl">Estamos actualizando el listado.</h2>
           <div className="texto"><p className="t-lead">Preferimos mostrarte sólo beneficios vigentes. Si ya entrenás con nosotros, preguntá en tu sede cuáles están activos.</p>
-            <p><Pendiente>Falta importar las marcas de lacuchateam.com/beneficios</Pendiente></p>
             <Boton href="/contacto?motivo=consulta" tono="tinta">Consultanos</Boton></div>
         </div>}
       </div></section>
@@ -297,6 +301,26 @@ export function Beneficios() {
         <h2 className="t-xl max-w-6xl">¿Tenés una marca o servicio? Sumate a la comunidad.</h2>
         <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,36rem)_auto] lg:justify-between lg:items-end"><p className="t-lead">Ofrecé un beneficio a la gente que entrena en nuestras dos sedes. Contanos qué hacés y lo vemos juntos.</p><div><Boton href="/contacto?motivo=marca" tono="tinta">Proponé un beneficio</Boton></div></div>
       </div></section>
+    </>
+  );
+}
+
+/* ═════════ Remeras ═════════ */
+export function Remeras() {
+  const { actual, anteriores } = getRemeras();
+  const c = canal(getSedes()[0], '¡Hola! Quiero consultar por la remera de La Cucha.');
+  return (
+    <>
+      <Cabecera titulo="Remeras" bajada="La de ahora y las de otros años. Todas transpiradas." />
+      <section className="sec blanco"><div className="caja remera-actual">
+        {actual.map((r) => <FichaRemera key={r.id} r={r} grande />)}
+        <div className="texto"><h2 className="t-xl">La de ahora.</h2><p className="t-lead">Preguntanos por talles y stock.</p><p><Boton href={c.url}>Consultá por la tuya</Boton></p></div>
+      </div></section>
+      <section className="sec gris"><div className="caja">
+        <div className="titulo-fila"><div><h2 className="t-xl">Las de antes.</h2><p className="t-lead mt-6 max-w-2xl">Las de otros años, juntas en un solo lugar.</p></div></div>
+        <ul className="remeras">{anteriores.map((r) => <li key={r.id}><FichaRemera r={r} /></li>)}</ul>
+      </div></section>
+      <CierreCta />
     </>
   );
 }

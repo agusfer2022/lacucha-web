@@ -13,11 +13,9 @@ export type SedeId = 'villa-urquiza' | 'florida';
 export type DisciplinaId = 'acondicionamiento' | 'calistenia' | 'bienestar-y-salud' | 'preparacion-fisica';
 
 export interface Imagen {
-  /** Sin src se muestra un placeholder gráfico */
+  /** Sin src se muestra un placeholder gris */
   src?: string;
   alt: string;
-  /** Color del placeholder */
-  tono?: 'pared' | 'rojo' | 'ladrillo' | 'cemento' | 'tinta';
   /** object-position para controlar el recorte */
   foco?: string;
 }
@@ -139,4 +137,13 @@ export interface Beneficio extends Verificable {
   enlace?: string;
   /** ISO yyyy-mm-dd. Pasada la fecha deja de mostrarse solo. */
   vence?: string;
+}
+
+export interface Remera {
+  id: string;
+  /** La que se consigue hoy. El resto va al archivo. */
+  actual: boolean;
+  anio?: number;
+  nombre?: string;
+  imagen: Imagen;
 }

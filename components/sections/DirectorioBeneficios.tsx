@@ -2,7 +2,7 @@
 import Image from 'next/image';
 import { useMemo, useState } from 'react';
 import type { Beneficio, CategoriaBeneficio } from '@/data/types';
-import { Enlace, Pendiente } from '@/components/ui';
+import { Enlace } from '@/components/ui';
 import { urlWhatsApp } from '@/lib/contacto';
 
 const plano = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
@@ -33,7 +33,6 @@ export function DirectorioBeneficios({ lista }: { lista: Beneficio[] }) {
             {b.descripcion && <p>{b.descripcion}</p>}
             {b.comoUsarlo && <p className="t-chico"><strong>Cómo usarlo: </strong>{b.comoUsarlo}</p>}
             {b.cupon && <p>Cupón: <strong className="select-all">{b.cupon}</strong></p>}
-            <p><Pendiente de={b}>Vigencia a confirmar</Pendiente></p>
             <div className="flex flex-wrap gap-x-5">
               {b.web && <Enlace href={b.web}>Web</Enlace>}
               {b.instagram && <Enlace href={`https://www.instagram.com/${b.instagram}/`}>Instagram</Enlace>}

@@ -1,4 +1,4 @@
-export { Menu, X, Plus, Search, Play, ArrowLeft, ArrowRight, MapPin, MessageCircle } from 'lucide-react';
+export { ChevronDown, Plus, Search, Play, ArrowLeft, ArrowRight, MapPin, MessageCircle } from 'lucide-react';
 
 /** lucide no incluye logos de marcas. */
 export const Instagram = ({ size = 24 }: { size?: number }) => (

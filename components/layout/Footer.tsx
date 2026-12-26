@@ -7,7 +7,7 @@ export function Footer() {
   return (
     <footer className="tinta pie">
       <div className="caja pie-grid">
-        <Link href="/" aria-label="La Cucha, ir al inicio"><Logo variante="emblema-blanco" alto={210} decorativo /></Link>
+        <Link href="/" aria-label="La Cucha, ir al inicio"><Logo variante="isotipo-blanco" alto={64} decorativo /></Link>
         <nav aria-label="Pie de página">
           <ul>{[...nav, { href: '/contacto', label: 'Contacto' }].map((n) => <li key={n.href}><Link href={n.href}>{n.label}</Link></li>)}</ul>
         </nav>

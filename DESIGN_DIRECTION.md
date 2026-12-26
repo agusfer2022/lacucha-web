@@ -4,7 +4,7 @@
 
 ## Logo
 
-No se toca. El componente `Logo` sólo acepta las cinco variantes oficiales y sólo permite definir el alto, así que no se puede deformar ni recolorear. En la barra va el isotipo y en el pie el emblema completo.
+No se toca. El componente `Logo` sólo acepta las cinco variantes oficiales y sólo permite definir el alto, así que no se puede deformar ni recolorear. En la barra y en el pie va el isotipo.
 
 ## Recursos propios
 
@@ -22,8 +22,6 @@ No se toca. El componente `Logo` sólo acepta las cinco variantes oficiales y s�
 | `blanco` | `#FFFFFF` | Lectura |
 | `cemento` | `#DCDAD8` | Líneas |
 
-El amarillo `#FFE14D` existe sólo para la marca interna "A confirmar".
-
 ## Tipografía
 
 Archivo, de la fundición argentina Omnibus-Type, en un único archivo variable. Los titulares usan ancho 110 a 125 y peso 840 a 900; el texto, ancho y peso normales.
@@ -36,10 +34,10 @@ Archivo, de la fundición argentina Omnibus-Type, en un único archivo variable.
 
 ## Mobile
 
-Composición propia: titular en cuatro líneas, disciplinas apiladas con el texto a la vista, menú rojo a pantalla completa con las dos sedes abajo y CTA fijo.
+Composición propia: titular en cuatro líneas, disciplinas apiladas con el texto a la vista, menú negro a pantalla completa, con una nota por sección, y CTA fijo.
 
 ## Fotografía
 
-Hoy no hay fotos: cada espacio usa un placeholder con la diagonal y los colores de la marca.
+Hoy no hay fotos: cada espacio usa un placeholder gris.
 
 Documental y con luz del lugar. Para la próxima producción: plano general de cada sede, manos y magnesio, un profe corrigiendo, el antes y el después de clase.

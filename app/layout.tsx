@@ -4,8 +4,8 @@ import type { ReactNode } from 'react';
 import { BarraMovil } from '@/components/layout/BarraMovil';
 import { Footer } from '@/components/layout/Footer';
 import { Nav } from '@/components/layout/Nav';
+import { Animaciones } from '@/components/ui/Animaciones';
 import { site } from '@/data/site';
-import { mostrarPendientes } from '@/lib/content';
 import './globals.css';
 
 const archivo = localFont({
@@ -21,7 +21,9 @@ export const metadata: Metadata = {
   title: { default: `${site.nombreLargo} | Centro de entrenamiento en Villa Urquiza y Florida`, template: `%s | ${site.nombreLargo}` },
   description: site.descripcion,
   // La versión de revisión no compite con el sitio oficial en buscadores.
-  ...(mostrarPendientes && { robots: { index: false, follow: false } }),
+  ...(process.env.NOINDEX && { robots: { index: false, follow: false } }),
+  // iOS subrayaba las direcciones como si fueran links.
+  formatDetection: { telephone: false, address: false },
   openGraph: { title: `${site.nombreLargo}. ${site.lema}`, description: site.descripcion, siteName: site.nombreLargo, locale: 'es_AR', type: 'website', images: ['/og.png'] },
   twitter: { card: 'summary_large_image' },
 };
@@ -38,6 +40,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <main id="contenido">{children}</main>
         <Footer />
         <BarraMovil />
+        <Animaciones />
       </body>
     </html>
   );

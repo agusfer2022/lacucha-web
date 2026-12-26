@@ -12,6 +12,7 @@
 | Cuchame, episodios 0 a 8 | YouTube | Verificado. Faltan fechas y descripciones |
 | 31 beneficios | Sitio anterior, transcriptos de las imágenes | Condiciones textuales. Vigencia a confirmar |
 | Martín Sampó, Ignacio Trupia, Francisco Lee | Pieza de Instagram de la marca, 2019 | Pendiente: ¿siguen en el equipo? |
+| Remeras | Pedido del equipo | Falta todo: fotos, años y nombres (`data/merch.ts`) |
 | Eventos y Reels | Sin datos | Falta |
 
 ## Logos (`public/logos`)
@@ -20,7 +21,7 @@ Exportados de `LaCucha_090919_Editable.ai` sin modificar los trazos: isotipo neg
 
 ## Fotos
 
-No hay ninguna. Todos los espacios son placeholders gráficos definidos en `data/images.ts`, con el texto de la foto que corresponde.
+No hay ninguna. Todos los espacios son placeholders grises definidos en `data/images.ts`, con el texto de la foto que corresponde.
 
 Para poner una foto: guardarla en `public/images` y agregar `src: '/images/archivo.jpg'` a su entrada. El placeholder desaparece solo.
 

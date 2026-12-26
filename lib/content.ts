@@ -6,13 +6,13 @@ import { beneficios } from '@/data/benefits';
 import { profes } from '@/data/coaches';
 import { episodios, videosCortos } from '@/data/episodes';
 import { eventos } from '@/data/events';
+import { remeras } from '@/data/merch';
 import { sedes } from '@/data/locations';
 import { disciplinas } from '@/data/training';
 import type { DisciplinaId, SedeId, Verificable } from '@/data/types';
 
-export const mostrarPendientes = process.env.NEXT_PUBLIC_MOSTRAR_PENDIENTES === '1';
-
-const publicable = <T extends Verificable>(x: T) => x.estado === 'verificado' || mostrarPendientes;
+/** Lo que no está verificado no se publica. */
+const publicable = <T extends Verificable>(x: T) => x.estado === 'verificado';
 const hoy = () => new Date().toISOString().slice(0, 10);
 
 export const getSedes = () => sedes;
@@ -39,3 +39,8 @@ export const getEventos = () => {
 
 /** Un beneficio vencido nunca se muestra como activo. */
 export const getBeneficios = () => beneficios.filter(publicable).filter((b) => !b.vence || b.vence >= hoy());
+
+export const getRemeras = () => ({
+  actual: remeras.filter((r) => r.actual),
+  anteriores: remeras.filter((r) => !r.actual).sort((a, b) => (b.anio ?? 0) - (a.anio ?? 0)),
+});

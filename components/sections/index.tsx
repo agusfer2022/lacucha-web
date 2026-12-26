@@ -1,10 +1,10 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import type { Disciplina, Episodio, Evento, Imagen, Profe, Sede } from '@/data/types';
+import type { Disciplina, Episodio, Evento, Imagen, Profe, Remera, Sede } from '@/data/types';
 import { fotos } from '@/data/images';
 import { site } from '@/data/site';
-import { getDisciplinas, getEpisodios, getEventos, getProfes, getSede, getSedes } from '@/lib/content';
-import { Boton, Enlace, Foto, Pendiente } from '@/components/ui';
+import { getDisciplinas, getEpisodios, getEventos, getRemeras, getSede, getSedes } from '@/lib/content';
+import { Boton, Enlace, Foto } from '@/components/ui';
 import { Plus } from '@/components/ui/iconos';
 import { Tira } from '@/components/media/Tira';
 import { VideoYouTube } from '@/components/media/VideoYouTube';
@@ -33,7 +33,6 @@ export function PanelesDisciplinas({ lista = getDisciplinas() }: { lista?: Disci
 export const Horarios = ({ sede }: { sede: Sede }) => (
   <>
     {sede.horarios.map((h) => <span className="block" key={h.dias}>{h.dias}, {h.abre} a {h.cierra}</span>)}
-    <Pendiente de={sede.horariosEstado}>Horario a confirmar</Pendiente>
   </>
 );
 
@@ -57,6 +56,22 @@ export function DosSedes() {
         </article>
       ))}
     </div>
+  );
+}
+
+/* ───────── Primera vez ───────── */
+const pasos = [
+  { t: 'Elegí tu sede', d: 'Villa Urquiza o Florida, la que te quede más cerca.' },
+  { t: 'Escribinos', d: 'Completás el formulario y se abre WhatsApp con el mensaje listo.' },
+  { t: 'Vení a probar', d: 'Coordinamos día y horario. No hace falta experiencia.' },
+];
+
+export function PrimeraVez() {
+  return (
+    <section className="gris sec"><div className="caja">
+      <div className="titulo-fila"><h2 className="t-xl">Tu primera vez.</h2><Boton href="/contacto">Reservá tu clase de prueba</Boton></div>
+      <ol className="pasos">{pasos.map((p, i) => <li key={p.t}><span className="t-poster" aria-hidden>{i + 1}</span><h3 className="t-m">{p.t}</h3><p>{p.d}</p></li>)}</ol>
+    </div></section>
   );
 }
 
@@ -95,7 +110,6 @@ export function FichaProfe({ p }: { p: Profe }) {
       {p.formacion.length > 0 && <ul className="t-chico mt-2">{p.formacion.map((f) => <li key={f}>{f}</li>)}</ul>}
       {p.filosofia && <p className="mt-3">{p.filosofia}</p>}
       {p.sedes.length > 0 && <p className="t-chico mt-2 font-semibold">{p.sedes.map((s) => getSede(s)?.nombre).join(' y ')}</p>}
-      <p className="mt-2"><Pendiente de={p}>¿Sigue en el equipo?</Pendiente>{p.estado === 'verificado' && !p.rol && <Pendiente>Falta rol, formación y sede</Pendiente>}</p>
       {p.instagram && <Enlace href={`https://www.instagram.com/${p.instagram}/`}>Instagram de {p.apodo ?? p.nombre}</Enlace>}
     </article>
   );
@@ -117,21 +131,18 @@ export function Equipo() {
 }
 
 /* ───────── Cuchame ───────── */
-const tonos = ['pared', 'ladrillo', 'cemento', 'rojo'];
-
 export function Episodios({ lista = getEpisodios() }: { lista?: Episodio[] }) {
   return (
     <ul className="episodios">
       {lista.map((e, i) => (
         <li key={e.id} id={e.id} className="episodio">
-          {e.youtubeId && <VideoYouTube id={e.youtubeId} titulo={`${e.titulo}, con ${e.invitado}`} numero={e.numero} tono={tonos[i % tonos.length]} />}
+          {e.youtubeId && <VideoYouTube id={e.youtubeId} titulo={`${e.titulo}, con ${e.invitado}`} numero={e.numero} />}
           <div className={i ? 'mt-4' : ''}>
             <h3 className={i ? 't-m' : 't-l'}>{e.invitado ?? e.titulo}</h3>
             {e.invitado && <p className={i ? '' : 't-lead mt-2'}>{e.titulo}</p>}
             {e.descripcion && <p className="mt-2">{e.descripcion}</p>}
             {e.duracion && <p className="t-chico mt-1">{[e.fecha && fechaLarga(e.fecha), duracion(e.duracion)].filter(Boolean).join(', ')}</p>}
             {e.youtubeId && <Enlace href={`https://www.youtube.com/watch?v=${e.youtubeId}`}>Ver en YouTube</Enlace>}
-            <Pendiente de={e} />
           </div>
         </li>
       ))}
@@ -170,7 +181,6 @@ export function FilaEvento({ e, pasado = false }: { e: Evento; pasado?: boolean 
         <h3 className="t-l">{e.titulo}</h3>
         <p className="mt-1 font-semibold">{[e.tipo, e.sede ? getSede(e.sede)?.nombre : e.lugar, e.aCargoDe && `con ${e.aCargoDe}`].filter(Boolean).join(', ')}</p>
         <p className="mt-3 max-w-2xl">{e.descripcion}</p>
-        <Pendiente de={e} />
       </div>
       {!pasado && (e.inscripcion && e.cupos !== 'agotados' ? <div><Boton href={e.inscripcion}>Anotate</Boton><p className="t-chico mt-2">{cupos[e.cupos]}</p></div> : <p className="font-semibold">{cupos[e.cupos]}</p>)}
     </article>
@@ -205,12 +215,35 @@ export function EventosIntro() {
   );
 }
 
+/* ───────── Remeras ───────── */
+export const FichaRemera = ({ r, grande = false }: { r: Remera; grande?: boolean }) => (
+  <figure className="remera">
+    <div className="remera-foto">
+      {r.imagen.src ? <Foto img={r.imagen} className="h-full" sizes={grande ? '(min-width: 64rem) 55vw, 100vw' : '(min-width: 64rem) 25vw, 70vw'} />
+        : <svg viewBox="0 0 200 200" aria-hidden><path d="M72 28 28 48 12 88l28 12 10-14v88h100V86l10 14 28-12-16-40-44-20c-4 12-14 18-28 18S76 40 72 28Z" /></svg>}
+    </div>
+    {(r.anio || r.nombre) && <figcaption>{r.anio && <strong className="t-m">{r.anio}</strong>}{r.nombre && <span>{r.nombre}</span>}</figcaption>}
+  </figure>
+);
+
+export function RemerasIntro() {
+  const { actual, anteriores } = getRemeras();
+  return (
+    <section className="blanco sec">
+      <Tira etiqueta="Remeras de La Cucha" encabezado={<div><h2 className="t-xl">La Cucha se lleva puesta.</h2><p className="t-lead mt-6 max-w-2xl">La remera de ahora y las de otros años.</p></div>}>
+        {[...actual, ...anteriores].map((r) => <li className="tira-remera" key={r.id}><FichaRemera r={r} /></li>)}
+      </Tira>
+      <div className="caja mt-8"><Boton href="/remeras" tono="tinta">Ver las remeras</Boton></div>
+    </section>
+  );
+}
+
 /* ───────── Cierre y preguntas ───────── */
 export function CierreCta() {
   return (
     <section className="pared sec">
       <div className="caja">
-        <h2 className="t-poster entra" style={{ fontSize: 'clamp(2.35rem, 8.6vw, 9rem)' }}>Tu próxima mejor versión empieza acá.</h2>
+        <h2 className="t-poster t-cierre">Tu próxima mejor versión empieza acá.</h2>
         <div className="mt-10 grid gap-8 lg:mt-14 lg:grid-cols-[minmax(0,32rem)_auto] lg:items-end lg:justify-between">
           <p className="t-lead">Vení a probar una clase. Elegí la sede que te queda mejor y coordinamos día y horario.</p>
           <div className="botones">

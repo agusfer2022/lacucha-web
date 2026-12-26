@@ -11,14 +11,16 @@ export const site = {
   instagram: { usuario: 'lacuchateam', url: 'https://www.instagram.com/lacuchateam/', dm: 'https://ig.me/m/lacuchateam' },
 } as const;
 
-export interface ItemNav { href: string; label: string; hijos?: { href: string; label: string }[] }
+/** `nota` explica cada sección en el menú. `comunidad` la agrupa en el desplegable de escritorio. */
+export interface ItemNav { href: string; label: string; nota: string; comunidad?: boolean }
 
 export const nav: ItemNav[] = [
-  { href: '/nosotros', label: 'Nosotros' },
-  { href: '/entrenamiento', label: 'Entrenamiento' },
-  { href: '/sedes', label: 'Sedes' },
-  { href: '/profes', label: 'Profes' },
-  { href: '/cuchame', label: 'Cuchame' },
-  { href: '/eventos', label: 'Eventos' },
-  { href: '/beneficios', label: 'Beneficios' },
+  { href: '/entrenamiento', label: 'Entrenamiento', nota: 'Cuatro disciplinas' },
+  { href: '/sedes', label: 'Sedes', nota: 'Urquiza y Florida' },
+  { href: '/profes', label: 'Profes', nota: 'Quiénes te guían', comunidad: true },
+  { href: '/nosotros', label: 'Nosotros', nota: 'Cómo empezó todo', comunidad: true },
+  { href: '/cuchame', label: 'Cuchame', nota: 'Nuestro podcast', comunidad: true },
+  { href: '/eventos', label: 'Eventos', nota: 'Talleres y encuentros', comunidad: true },
+  { href: '/beneficios', label: 'Beneficios', nota: 'Descuentos para vos' },
+  { href: '/remeras', label: 'Remeras', nota: 'Las de ahora y de antes' },
 ];

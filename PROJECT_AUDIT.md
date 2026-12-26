@@ -58,7 +58,7 @@ Las direcciones viejas que cambien necesitan redirección al pasar el dominio.
 
 ## Qué necesitamos de Martín y equipo
 
-1. Fotos y videos por sede (mínimo 2400 px), con autorización de quienes aparecen. Hoy son todos placeholders y cada uno dice qué foto va.
+1. Fotos y videos por sede (mínimo 2400 px), con autorización de quienes aparecen. Hoy son todos placeholders grises; `data/images.ts` dice qué foto va en cada lugar.
 2. Lista de profes actuales: nombre, rol, formación, sede, Instagram y retrato. Los tres cargados salen de una pieza de 2019 y no se publican hasta confirmarlos.
 3. Confirmar que los 31 beneficios siguen vigentes, y sus vencimientos.
 4. Confirmar si el WhatsApp es el mismo para las dos sedes.
@@ -66,3 +66,4 @@ Las direcciones viejas que cambien necesitan redirección al pasar el dominio.
 6. Reels a destacar.
 7. Próximos eventos y los pasados que quieran archivar.
 8. Fechas y anécdotas del garage.
+9. Fotos, años y nombres de las remeras, y si hoy hay stock.
