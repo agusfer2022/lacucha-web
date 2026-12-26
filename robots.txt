@@ -1,0 +1,4 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://agusfer2022.github.io/lacucha-web/sitemap.xml
