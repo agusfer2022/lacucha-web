@@ -13,6 +13,6 @@ export function Logo({ variante, alto, decorativo = false, className }: { varian
   const [w, h] = variantes[variante];
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={`/logos/${variante}.svg`} alt={decorativo ? '' : 'La Cucha'} width={Math.round((alto * w) / h)} height={alto} className={className} style={{ height: alto, width: 'auto' }} />
+    <img src={`${process.env.NEXT_PUBLIC_BASE ?? ''}/logos/${variante}.svg`} alt={decorativo ? '' : 'La Cucha'} width={Math.round((alto * w) / h)} height={alto} className={className} style={{ height: alto, width: 'auto' }} />
   );
 }

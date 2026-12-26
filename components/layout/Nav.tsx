@@ -10,7 +10,7 @@ import { nav, site } from '@/data/site';
 import { getSedes } from '@/lib/content';
 
 export function Nav() {
-  const ruta = usePathname();
+  const ruta = usePathname().replace(/(.)\/$/, '$1');
   const [abierto, setAbierto] = useState(false);
   const [bajo, setBajo] = useState(false);
   const menu = useRef<HTMLDivElement>(null);

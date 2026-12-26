@@ -8,7 +8,7 @@ const shim = (f) => resolve('preview/shims', f);
 const cambios = [[/^next\/link$/, shim('link.tsx')], [/^next\/image$/, shim('image.tsx')], [/^next\/navigation$/, shim('navigation.ts')], [/\/VideoYouTube$/, shim('video.tsx')], [/\/Mapa$/, shim('mapa.tsx')], [/^@\/lib\/query$/, resolve('preview/ruta.ts')]];
 const r = await build({
   entryPoints: ['preview/app.tsx'], bundle: true, minify: true, write: false, format: 'iife', target: 'es2022', jsx: 'automatic', charset: 'utf8',
-  define: { 'process.env.NODE_ENV': '"production"', 'process.env.NEXT_PUBLIC_MOSTRAR_PENDIENTES': '"1"', 'process.env.NEXT_PUBLIC_SITE_URL': '""' },
+  define: { 'process.env.NODE_ENV': '"production"', 'process.env.NEXT_PUBLIC_MOSTRAR_PENDIENTES': '"1"', 'process.env.NEXT_PUBLIC_BASE': '""', 'process.env.NEXT_PUBLIC_SITE_URL': '""' },
   plugins: [{ name: 'cambios', setup(b) { for (const [filter, path] of cambios) b.onResolve({ filter }, () => ({ path })); } }],
 });
 let js = r.outputFiles[0].text.replaceAll('</script', '<\\/script');

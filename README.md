@@ -18,3 +18,5 @@ Ver `PROJECT_AUDIT.md`, `CONTENT_INVENTORY.md` y `DESIGN_DIRECTION.md`.
 En Vercel: importar el proyecto (detecta Next.js solo). Para una versión de revisión, agregar `NEXT_PUBLIC_MOSTRAR_PENDIENTES=1`; sin esa variable se publica la versión final, sin marcas amarillas.
 
 `node preview/build.mjs`, después de `npm run build`, arma una copia de revisión en un solo archivo HTML.
+
+En GitHub Pages: `GITHUB_PAGES=/nombre-del-repo NEXT_PUBLIC_SITE_URL=https://usuario.github.io/nombre-del-repo npm run build` genera el sitio estático en `out/`, que se sube a la rama `gh-pages` con un archivo vacío `.nojekyll`. Ahí los eventos y vencimientos se actualizan recién al volver a publicar.

@@ -8,7 +8,7 @@ import { canal, mensajePrueba } from '@/lib/contacto';
 
 /** CTA fijo en mobile. Aparece al dejar atrás el hero y se esconde en Contacto. */
 export function BarraMovil() {
-  const ruta = usePathname();
+  const ruta = usePathname().replace(/(.)\/$/, '$1');
   const [visible, setVisible] = useState(false);
   useEffect(() => {
     const f = () => setVisible(window.scrollY > window.innerHeight * 0.7);
