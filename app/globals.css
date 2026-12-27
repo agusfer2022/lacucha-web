@@ -187,15 +187,14 @@
   /* ───────── Disciplinas: paneles que se abren ───────── */
   .paneles { display: grid; gap: 3px; }
   .panel { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-content: end; overflow: hidden; isolation: isolate; }
-  .panel { background: #000; color: #fff; } .panel + .panel { border-left: 0; }
-  .mascota { background: #000; height: 20rem; margin-top: 1.5rem; } .mascota img { object-fit: contain; object-position: 50% 100%; transition: transform .6s var(--ease); }
+  .panel .dibujo { height: 24rem; padding: 2rem var(--gut) 0; }
   .panel-txt { padding: 1.5rem var(--gut); }
   .panel h3 a::after { content: ""; position: absolute; inset: 0; }
   .panel p { margin-top: .6rem; max-width: 30rem; }
   @media (min-width: 64rem) {
     .paneles { display: flex; height: min(44rem, 82svh); }
     .panel { flex: 1 1 0; min-width: 0; min-height: 0; transition: flex-grow .65s var(--ease); }
-    .panel-txt { padding: 1.75rem; } .mascota { height: min(26rem, 48svh); margin: 0; } .panel:hover .mascota img { transform: scale(1.04) translateY(-1%); }
+    .panel-txt { padding: 1.75rem; } .panel .dibujo { height: min(30rem, 56svh); padding: 0 1.25rem; }
     .panel .panel-mas { width: 24rem; min-height: 9.5rem; opacity: 0; transition: opacity .25s; }
     .panel h3 { font-size: clamp(1.05rem, 1.35vw, 1.6rem); font-stretch: 100%; }
     .paneles:not(:hover, :focus-within) .panel:first-child, .panel:hover, .panel:focus-within { flex-grow: 2.5; }
@@ -317,21 +316,30 @@
   @media (min-width: 64rem) { .pasos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
   /* ───────── Dibujos (components/ui/Dibujo.tsx) ───────── */
-  .dibujo { display: block; width: 100%; height: auto; overflow: visible; }
-  :root, .blanco, .gris, .pared, .rojo { --pelo: var(--color-tinta); } .tinta { --pelo: #fff; }
-  :root, .blanco, .gris, .tinta { --acento: var(--color-pared); } .pared, .rojo { --acento: #fff; }
-  :root, .blanco { --fondo: #fff; --ojo: #fff; } .gris { --fondo: #efeeec; --ojo: #fff; }
-  .tinta { --fondo: var(--color-tinta); --ojo: var(--color-tinta); } .pared { --fondo: var(--color-pared); --ojo: var(--color-pared); } .rojo { --fondo: var(--color-rojo); --ojo: var(--color-rojo); }
-  .d-pelo { fill: var(--pelo); } .d-acento { fill: var(--acento); } .d-fondo { fill: var(--fondo); } .d-ojo { fill: var(--ojo); }
-  .d-linea { fill: none; stroke: var(--pelo); stroke-linejoin: miter; stroke-miterlimit: 3; }
-  .d-corte { fill: none; stroke: var(--fondo); stroke-width: 11; }
-  .d-oreja { stroke: var(--fondo); stroke-width: 7; paint-order: stroke; }
-  .d-borde { stroke: var(--fondo); stroke-width: 6; paint-order: stroke; }
-  .d-aro { fill: none; stroke: var(--pelo); stroke-width: 9; }
-  .dibujo:not(.espera) .d-cola, a:hover .d-cola, .panel:hover .d-cola { animation: cola .22s .6s 7 alternate ease-in-out; }
-  .dibujo:not(.espera) .d-saludo { animation: saludo .3s .8s 5 alternate ease-in-out; transform-origin: 212px 236px; }
-  @keyframes cola { from { transform: rotate(-9deg); } to { transform: rotate(13deg); } }
-  @keyframes saludo { to { transform: rotate(-9deg); } }
+  .dibujo { display: block; width: 100%; height: auto; overflow: hidden; }
+  /* Colores de Cucho y Cucha según la sección. El 2 es el lado en sombra. */
+  :root, .blanco, .gris, .tinta { --cucho: #f0522b; --cucho2: #c43c17; --cucha: #fff; --cucha2: #cfcac5; --eq: #fff; --eq2: #cfcac5; --acento: #f0522b; --acento2: #c43c17; }
+  :root, .blanco, .gris { --cucha: #0d0b0b; --cucha2: #332c29; --eq: #0d0b0b; --eq2: #332c29; --short: #0d0b0b; --short2: #332c29; --solido: #0d0b0b; }
+  .tinta { --short: #463e3a; --short2: #2f2926; --solido: #fff; }
+  .pared, .rojo { --cucho: #0d0b0b; --cucho2: #332c29; --cucha: #fff; --cucha2: #cfcac5; --eq: #0d0b0b; --eq2: #332c29; --acento: #0d0b0b; --acento2: #332c29; --short: #0d0b0b; --short2: #332c29; --solido: #0d0b0b; }
+  .rojo { --eq: #fff; --eq2: #cfcac5; }
+  :root, .blanco { --fondo: #fff; } .gris { --fondo: #efeeec; } .tinta { --fondo: var(--color-tinta); } .pared { --fondo: var(--color-pared); } .rojo { --fondo: var(--color-rojo); }
+  .d-cucho { --pelo: var(--cucho); --pelo2: var(--cucho2); --ropa: #fff; --ropa2: #cfcac5; --oreja: #0d0b0b; --oreja2: #0d0b0b; --ojo: #fff; --pupila: #0d0b0b; }
+  .d-cucha { --pelo: var(--cucha); --pelo2: var(--cucha2); --ropa: var(--acento); --ropa2: var(--acento2); --oreja: var(--acento); --oreja2: var(--acento2); --ojo: #0d0b0b; --pupila: #0d0b0b; }
+  .dibujo { --hocico: #fff; --hocico2: #dcd7d2; --claro: #fff; --claro2: #cfcac5; }
+  :is(.blanco, .gris) > .dibujo, :is(.blanco, .gris) .caja .dibujo { --claro: #0d0b0b; --claro2: #332c29; }
+  :is(.blanco, .gris) .d-cucho { --ropa: #0d0b0b; --ropa2: #332c29; }
+  :is(.blanco, .gris) .d-cucha { --ojo: #fff; --pupila: #0d0b0b; } 
+  .d-sombra { --pelo: var(--pelo2); --ropa: var(--ropa2); --oreja: var(--oreja2); --hocico: var(--hocico2); --eq: var(--eq2); --acento: var(--acento2); --short: var(--short2); }
+  .f-pelo { fill: var(--pelo); } .f-hocico { fill: var(--hocico); } .f-ropa { fill: var(--ropa); } .f-short { fill: var(--short); } .f-eq { fill: var(--eq); } .f-acento { fill: var(--acento); } .f-oreja { fill: var(--oreja); } .f-ojo { fill: var(--ojo); } .f-pupila { fill: var(--pupila); } .f-fondo { fill: var(--fondo); } .f-solido { fill: var(--solido); }
+  .f-tinta { fill: #0d0b0b; } .f-papel, .f-brillo { fill: #fff; } .f-claro { fill: var(--claro); } .d-sombra .f-claro { fill: var(--claro2); }
+  .f-borde { stroke: var(--fondo); stroke-width: 7; paint-order: stroke; }
+  .l-fondo, .l-tinta { fill: none; stroke: var(--fondo); } .l-tinta { stroke: #0d0b0b; }
+  .d-orejas { transform-box: fill-box; transform-origin: 80% 20%; }
+  .dibujo:not(.espera) .d-orejas, a:hover .d-orejas, .panel:hover .d-orejas { animation: oreja .2s .7s 5 alternate ease-in-out; }
+  .dibujo:not(.espera) .d-saludo { animation: saludo .3s .8s 5 alternate ease-in-out; transform-origin: 100px 10px; }
+  @keyframes oreja { from { transform: none; } to { transform: rotate(7deg); } }
+  @keyframes saludo { to { transform: rotate(10deg); } }
   /* Apoyados en el borde de la sección */
   .cab-con-dibujo { padding-bottom: 0; }
   .cab-con-dibujo .caja { display: grid; gap: 2rem; }
@@ -342,9 +350,10 @@
     .cab-con-dibujo .dibujo { width: 100%; }
     .cab.cab-con-dibujo h1 { font-size: clamp(2rem, 5.3vw, 5.6rem); } .cab.cab-con-dibujo:not(.cab-larga) h1 { font-size: clamp(2.2rem, 6.3vw, 6.6rem); }
   }
+  .tres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; } .tres .foto { aspect-ratio: 4/5; }
   .cab-cuchame { overflow: hidden; padding-bottom: 0; } .cab-cuchame .bajada-cuchame { animation: asomar .6s .4s var(--ease) both; }
   .cab-cuchame .dibujo { width: min(75%, 24rem); justify-self: end; }
-  .excusa { display: grid; gap: 2rem; align-items: end; } .excusa .dibujo { width: min(75%, 20rem); justify-self: end; }
+  .excusa { padding-top: clamp(4rem, 8vw, 7rem); display: grid; gap: 2rem; align-items: end; } .excusa .dibujo { width: min(75%, 20rem); justify-self: end; }
   @media (min-width: 48rem) { .excusa { grid-template-columns: minmax(0, 1fr) clamp(15rem, 28vw, 28rem); } .excusa .dibujo { width: 100%; } .excusa .encendido { padding-bottom: 3rem; font-size: clamp(2rem, 4.9vw, 5rem); } }
 
   /* ───────── Remeras ───────── */

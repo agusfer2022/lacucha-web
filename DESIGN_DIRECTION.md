@@ -36,12 +36,17 @@ Archivo, de la fundición argentina Omnibus-Type, en un único archivo variable.
 
 ## Ilustraciones
 
-La Cucha ya tenía dos mascotas: **Cucho** (orejas paradas) y **Cucha** (orejas caídas), presentadas en lacuchateam.com.
+**Cucho** (orejas paradas) y **Cucha** (orejas caídas) son las mascotas que La Cucha ya presentaba en lacuchateam.com. Acá están redibujadas en el lenguaje del isotipo. Todo está en `components/ui/Dibujo.tsx`.
 
-- **Mascotas originales** (`public/fotos/mascota-*.webp`): sólo sobre negro, una por disciplina. No se redibujan.
-- **Versión simplificada** (`components/ui/Dibujo.tsx`): para portadas, pasos y páginas sin foto. Bloques llenos, puntas a 45° y un corte diagonal, como el isotipo. Orejas, collar con medalla y objetos llevan el color de acento; el resto, un solo color.
-- Los colores salen de la sección. Van apoyadas en el borde de la sección, nunca flotando. La cola se mueve al aparecer.
-- El logo no forma parte de los dibujos.
+1. **De frente y simétricos**, plantados como el emblema.
+2. **Bloques facetados**, con puntas y cortes a 45°. Sin curvas ni degradés.
+3. **Mitad en luz, mitad en sombra.** Cada color tiene su par oscuro, y con eso alcanza para el volumen.
+4. **Sólo colores de la marca:** negro, blanco, naranja y sus sombras. Cambian según el fondo de la sección (variables en `globals.css`).
+5. **Siempre** collar, medalla y ropa de entrenar. La cara es amable: confianza, no agresión.
+6. **Apoyados en el borde** de la sección. Al aparecer mueven las orejas.
+7. El logo no forma parte de los dibujos.
+
+Las caricaturas anteriores no se usan junto a este sistema. Para una escena nueva se combinan `Cabeza`, `Tronco`, brazos y piernas.
 
 ## Espacio, grilla y movimiento
 

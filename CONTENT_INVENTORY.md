@@ -26,6 +26,6 @@ Exportados de `LaCucha_090919_Editable.ai` sin modificar los trazos: isotipo neg
 | 9 portadas de Cuchame | YouTube @lacuchateam | Inicio y Cuchame |
 | 12 Shorts de ejercicios (el canal tiene 48) | YouTube @lacuchateam | Entrenamiento |
 | 5 Reels | Instagram @lacuchateam | Cuchame |
-| Cucho y Cucha | lacuchateam.com | Disciplinas y Nosotros |
+| Cucho y Cucha | Personajes de lacuchateam.com, redibujados | Todo el sitio (`components/ui/Dibujo.tsx`) |
 
 Los archivos están en `public/fotos` y se asignan en `data/images.ts` y `data/episodes.ts`.

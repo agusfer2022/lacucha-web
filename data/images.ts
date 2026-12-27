@@ -10,7 +10,6 @@ export const fotos = {
   hero: f('neon-anillas', 'Una mujer colgada de las anillas, al lado del neón que dice Se mejora o se mejora', '50% 46%'),
   comunidad: f('patio-barra', 'Entrenamiento en la barra del patio, con el mural de La Cucha atrás', '50% 60%'),
   origen: f('vertical-isotipo', 'Una vertical contra la pared negra con el isotipo de La Cucha', '50% 45%'),
-  salon: f('cucho-y-cucha', 'Cucho y Cucha, los perros de La Cucha, con el salón de fondo'),
   equipo: f('dominada-salon', 'Una mujer haciendo una dominada en el salón', '50% 35%'),
   acondicionamiento: f('disco', 'Un hombre entrenando con un disco', '50% 35%'),
   calistenia: f('ig-Dg7u5Atx7Bb', 'Una mujer con remera de La Cucha, colgada de la barra', '50% 24%'),

@@ -46,7 +46,7 @@ export function Inicio() {
         </div>
       </section>
 
-      <section className="blanco"><div className="caja excusa"><Encendido texto="Si ponías excusas para no entrenar, acá entrenar va a ser la excusa." /><Dibujo nombre="excusa" /></div></section>
+      <section className="pared"><div className="caja excusa"><Encendido texto="Si ponías excusas para no entrenar, acá entrenar va a ser la excusa." /><Dibujo nombre="excusa" /></div></section>
 
       <section className="tinta pt-[var(--aire)]">
         <div className="caja titulo-fila">
@@ -80,7 +80,7 @@ export function Nosotros() {
   return (
     <>
       <Cabecera larga dibujo="cucha" titulo="Entrenar va a ser la excusa" bajada="Somos un espacio de calistenia y fuerza. Nuestro principal objetivo es que tengas ganas de entrenar." />
-      <section className="tinta"><Foto img={fotos.salon} className="aspect-[1.4] md:aspect-[2000/975]" prioridad /></section>
+      <section className="tinta"><div className="tres">{[fotos.pelota, fotos.comunidad, fotos.hollow].map((f) => <Foto key={f.alt} img={f} sizes="34vw" />)}</div></section>
       <section className="sec blanco"><div className="caja">
         <div className="manifiesto">
           <h2 className="t-xl">Todo empezó en un <b>garage.</b></h2>
