@@ -312,9 +312,16 @@
   @media (min-width: 64rem) { .pie { padding-bottom: 3rem; } .pie-grid { grid-template-columns: 2fr 1fr 1.2fr 1.2fr; } .pie-grid > :first-child { grid-column: auto; } .pie-grid > nav { grid-row: auto; } }
 
   /* ───────── Franja ───────── */
-  .banda { overflow: hidden; padding-block: clamp(.9rem, 1.8vw, 1.5rem); }
+  .banda { position: relative; overflow: hidden; padding-block: clamp(.9rem, 1.8vw, 1.5rem); }
   .banda p { display: flex; width: max-content; font-size: clamp(1.6rem, 4.4vw, 4rem); white-space: nowrap; }
-  .banda span { padding-right: .7em; }
+  .cinta-mitad { display: flex; flex: none; } .cinta-mitad > span { padding-right: .7em; }
+  .banda p { animation: cinta 36s linear infinite; }
+  .banda:hover p, .banda[data-pausa] p { animation-play-state: paused; }
+  .banda button { position: absolute; inset: 0; width: 100%; } .banda button:focus-visible { outline-offset: -6px; }
+  @media (max-width: 47.99rem) { .banda p { animation-duration: 24s; } }
+  @media (hover: none) { .banda:not([data-pausa]):hover p { animation-play-state: running; } }
+  @media (prefers-reduced-motion: reduce) { .banda p { animation: none !important; } .banda button { display: none; } }
+  @keyframes cinta { to { transform: translateX(-50%); } }
 
   .encendido { font-weight: 800; font-stretch: 108%; font-size: clamp(2rem, 6vw, 6rem); line-height: 1.02; letter-spacing: -.03em; text-wrap: balance; }
   .pasos { display: grid; gap: 2rem; } .pasos li { display: grid; grid-template-columns: 7rem 1fr; grid-template-rows: auto 1fr; column-gap: 1.25rem; border-top: 2px solid; padding-top: 1.25rem; align-content: start; }

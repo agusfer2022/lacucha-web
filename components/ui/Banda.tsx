@@ -1,17 +1,14 @@
 'use client';
-import { useRef } from 'react';
-import { LazyMotion, domAnimation, useReducedMotion, useScroll, useTransform } from 'motion/react';
-import * as m from 'motion/react-m';
+import { useState } from 'react';
 
-/** Franja de texto que avanza con el scroll. No se mueve sola, así no hace falta un botón de pausa. */
+/** Cinta de texto que corre sola, sin cortes. Frena con el mouse encima y se pausa al tocarla. */
 export function Banda({ texto }: { texto: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const quieto = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
-  const x = useTransform(scrollYProgress, [0, 1], ['0%', '-28%']);
+  const [pausa, setPausa] = useState(false);
+  const mitad = (n: number) => <span className="cinta-mitad" key={n}>{Array.from({ length: 4 }, (_, i) => <span key={i}>{texto}</span>)}</span>;
   return (
-    <LazyMotion features={domAnimation} strict>
-      <div ref={ref} className="banda pared" aria-hidden><m.p className="t-poster" style={quieto ? undefined : { x }}>{Array.from({ length: 6 }, (_, i) => <span key={i}>{texto}</span>)}</m.p></div>
-    </LazyMotion>
+    <div className="banda pared" data-pausa={pausa || undefined}>
+      <p className="t-poster" aria-hidden>{[0, 1].map(mitad)}</p>
+      <button onClick={() => setPausa((x) => !x)} aria-pressed={pausa} aria-label="Pausar la cinta" />
+    </div>
   );
 }
