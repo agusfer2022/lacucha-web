@@ -3,6 +3,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { ArrowDownRight, Image as IconoFoto } from 'lucide-react';
 import type { Imagen } from '@/data/types';
+import { Dibujo, type NombreDibujo } from '@/components/ui/Dibujo';
 
 export function Foto({ img, sizes = '100vw', prioridad = false, className = '', children }: { img: Imagen; sizes?: string; prioridad?: boolean; className?: string; children?: ReactNode }) {
   return (
@@ -41,15 +42,16 @@ export function Enlace({ href, children }: { href: string; children: ReactNode }
     : <Link className="link" href={href}>{children}<Flecha size={18} /></Link>;
 }
 
-export function Cabecera({ titulo, bajada, fondo = 'tinta', larga = false, children }: { titulo: ReactNode; bajada?: ReactNode; fondo?: 'tinta' | 'pared' | 'rojo'; larga?: boolean; children?: ReactNode }) {
+export function Cabecera({ titulo, bajada, fondo = 'tinta', larga = false, dibujo, children }: { titulo: ReactNode; bajada?: ReactNode; fondo?: 'tinta' | 'pared' | 'rojo'; larga?: boolean; dibujo?: NombreDibujo; children?: ReactNode }) {
   return (
-    <header className={`cab ${fondo} ${larga ? 'cab-larga' : ''}`}>
+    <header className={`cab ${fondo} ${larga ? 'cab-larga' : ''} ${dibujo ? 'cab-con-dibujo' : ''}`}>
       <div className={`caja ${children ? 'cab-con-foto' : ''}`}>
         <div>
           <h1 className="t-poster">{titulo}</h1>
           {bajada && <p className="cab-bajada t-lead">{bajada}</p>}
         </div>
         {children}
+        {dibujo && <Dibujo nombre={dibujo} />}
       </div>
     </header>
   );

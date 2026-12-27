@@ -4,6 +4,7 @@ import type { Disciplina, Episodio, Evento, Imagen, Profe, Remera, Sede } from '
 import { fotos } from '@/data/images';
 import { site } from '@/data/site';
 import { getDisciplinas, getEpisodios, getEventos, getRemeras, getSede, getSedes } from '@/lib/content';
+import { Dibujo } from '@/components/ui/Dibujo';
 import { Boton, Enlace, Foto } from '@/components/ui';
 import { Plus } from '@/components/ui/iconos';
 import { Tira } from '@/components/media/Tira';
@@ -13,9 +14,9 @@ import { VideoYouTube } from '@/components/media/VideoYouTube';
 export function PanelesDisciplinas({ lista = getDisciplinas() }: { lista?: Disciplina[] }) {
   return (
     <div className="paneles">
-      {lista.map((d) => (
-        <article className="panel" key={d.id}>
-          <Foto img={{ ...d.imagen, alt: '' }} sizes="(min-width: 64rem) 45vw, 100vw" />
+      {lista.map((d, i) => (
+        <article className={`panel ${['rojo', 'gris', 'pared', 'blanco'][i % 4]}`} key={d.id}>
+          <Dibujo nombre={d.id} />
           <div className="panel-txt">
             <h3 className="t-l"><Link href={`/entrenamiento/${d.id}`}>{d.nombre}</Link></h3>
             <div className="panel-mas">
@@ -61,16 +62,16 @@ export function DosSedes() {
 
 /* ───────── Primera vez ───────── */
 const pasos = [
-  { t: 'Elegí tu sede', d: 'Villa Urquiza o Florida, la que te quede más cerca.' },
-  { t: 'Escribinos', d: 'Completás el formulario y se abre WhatsApp con el mensaje listo.' },
-  { t: 'Vení a probar', d: 'Coordinamos día y horario. No hace falta experiencia.' },
-];
+  { dibujo: 'cucha', t: 'Elegí tu sede', d: 'Villa Urquiza o Florida, la que te quede más cerca.' },
+  { dibujo: 'mensaje', t: 'Escribinos', d: 'Completás el formulario y se abre WhatsApp con el mensaje listo.' },
+  { dibujo: 'pesa', t: 'Vení a probar', d: 'Coordinamos día y horario. No hace falta experiencia.' },
+] as const;
 
 export function PrimeraVez() {
   return (
     <section className="gris sec"><div className="caja">
-      <div className="titulo-fila"><h2 className="t-xl">Tu primera vez.</h2><Boton href="/contacto">Reservá tu clase de prueba</Boton></div>
-      <ol className="pasos">{pasos.map((p, i) => <li key={p.t}><span className="t-poster" aria-hidden>{i + 1}</span><h3 className="t-m">{p.t}</h3><p>{p.d}</p></li>)}</ol>
+      <div className="titulo-fila"><h2 className="t-xl">Tu <b>primera vez.</b></h2><Boton href="/contacto">Reservá tu clase de prueba</Boton></div>
+      <ol className="pasos">{pasos.map((p) => <li key={p.t}><Dibujo nombre={p.dibujo} /><h3 className="t-m">{p.t}</h3><p>{p.d}</p></li>)}</ol>
     </div></section>
   );
 }
@@ -85,7 +86,7 @@ const piezas: { img: Imagen; ancho: string }[] = [
   { img: fotos.salon, ancho: '4/3' },
 ];
 
-export function Comunidad({ titulo, bajada }: { titulo: string; bajada: ReactNode }) {
+export function Comunidad({ titulo, bajada }: { titulo: ReactNode; bajada: ReactNode }) {
   return (
     <section className="sec blanco">
       <Tira etiqueta="Fotos de La Cucha" encabezado={<div><h2 className="t-xl">{titulo}</h2><p className="t-lead mt-6 max-w-2xl">{bajada}</p></div>}>
@@ -121,7 +122,7 @@ export function Equipo() {
       <Foto img={fotos.equipo} />
       <div className="caja equipo-txt">
         <div>
-          <h2 className="t-xl">Alguien te mira entrenar.</h2>
+          <h2 className="t-xl">Alguien <b>te mira</b> entrenar.</h2>
           <p className="t-lead mt-4 max-w-2xl">Entrenás con tu planificación, en grupos semipersonalizados y con seguimiento constante de un profe.</p>
         </div>
         <div className="mt-6 lg:mt-0"><Boton href="/profes" tono="blanco">Conocé al equipo</Boton></div>
@@ -191,7 +192,7 @@ export function SinEventos({ conBoton = false }: { conBoton?: boolean }) {
   return (
     <div className="agenda">
       <div>
-        <h2 className="t-xl">La próxima se está armando.</h2>
+        <h2 className="t-xl">La próxima se está <b>armando.</b></h2>
         <p className="t-lead mt-6 max-w-2xl">Ahora no hay fechas abiertas. Las nuevas se anuncian primero en Instagram.</p>
         <div className="botones mt-8">
           {conBoton && <Boton href="/eventos" tono="tinta">Ver actividades</Boton>}
@@ -208,7 +209,7 @@ export function EventosIntro() {
   return (
     <section className="blanco sec"><div className="caja">
       {proximos.length === 0 ? <SinEventos conBoton /> : <>
-        <div className="titulo-fila"><h2 className="t-xl">Lo que se viene.</h2><Boton href="/eventos" tono="tinta">Ver actividades</Boton></div>
+        <div className="titulo-fila"><h2 className="t-xl">Lo que <b>se viene.</b></h2><Boton href="/eventos" tono="tinta">Ver actividades</Boton></div>
         {proximos.slice(0, 3).map((e) => <FilaEvento key={e.id} e={e} />)}
       </>}
     </div></section>
@@ -230,7 +231,7 @@ export function RemerasIntro() {
   const { actual, anteriores } = getRemeras();
   return (
     <section className="blanco sec">
-      <Tira etiqueta="Remeras de La Cucha" encabezado={<div><h2 className="t-xl">La Cucha se lleva puesta.</h2><p className="t-lead mt-6 max-w-2xl">La remera de ahora y las de otros años.</p></div>}>
+      <Tira etiqueta="Remeras de La Cucha" encabezado={<div><h2 className="t-xl">La Cucha se lleva <b>puesta.</b></h2><p className="t-lead mt-6 max-w-2xl">La remera de ahora y las de otros años.</p></div>}>
         {[...actual, ...anteriores].map((r) => <li className="tira-remera" key={r.id}><FichaRemera r={r} /></li>)}
       </Tira>
       <div className="caja mt-8"><Boton href="/remeras" tono="tinta">Ver las remeras</Boton></div>

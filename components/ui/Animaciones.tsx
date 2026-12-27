@@ -9,6 +9,7 @@ type Receta = { que: string; de: Keyframe; a?: Keyframe; ms: number; curva?: str
 /** Qué se anima y cómo entra. Cada elemento usa la primera receta que le corresponde. */
 const recetas: Receta[] = [
   { que: '.t-xl, .t-cierre', de: { clipPath: 'inset(0 -5% 100% -5%)', transform: 'translateY(45%)' }, a: { clipPath: 'inset(-20% -5% -20% -5%)', transform: 'none' }, ms: 800 },
+  { que: '.dibujo', de: { transform: 'translateY(35%)', clipPath: 'inset(0 -20% 35% -20%)', opacity: 0 }, a: { transform: 'none', clipPath: 'inset(-20%)', opacity: 1 }, ms: 800 },
   { que: '.cuchame-titulo, .sede h3', de: { fontStretch: '62%', opacity: 0 }, a: { fontStretch: '125%', opacity: 1 }, ms: 1000 },
   { que: '.corte.abre > .pieza-a', de: { transform: 'translate(-14%, -14%)', opacity: 0 }, ms: 900 },
   { que: '.corte.abre > .pieza-b', de: { transform: 'translate(14%, 14%)', opacity: 0 }, ms: 900 },
@@ -17,7 +18,7 @@ const recetas: Receta[] = [
   { que: '.remera', de: { transform: 'translateY(3.5rem) rotate(-7deg)', opacity: 0 }, ms: 800 },
   { que: '.sede:nth-child(odd)', de: { clipPath: 'inset(0 100% 0 0)' }, a: { clipPath: 'inset(0)' }, ms: 900 },
   { que: '.sede:nth-child(even)', de: { clipPath: 'inset(0 0 0 100%)' }, a: { clipPath: 'inset(0)' }, ms: 900 },
-  { que: '.pasos li > span, .mapa svg', de: { transform: 'scale(.2) rotate(-12deg)', opacity: 0 }, ms: 700, curva: rebote },
+  { que: '.mapa svg', de: { transform: 'scale(.2) rotate(-12deg)', opacity: 0 }, ms: 700, curva: rebote },
   { que: '.lista li, .tipos li, .garage li, .pasos li, .evento, details', de: { clipPath: 'inset(-1px 100% -1px 0)' }, a: { clipPath: 'inset(-1px 0 -1px 0)' }, ms: 700 },
   { que: '.marca, .rubros li', de: { transform: 'translateY(2.5rem)', opacity: 0 }, ms: 600 },
   { que: '.btn, .link, .tira-ctl button, .filtros button', de: { transform: 'translateY(1.1rem)', opacity: 0 }, ms: 500 },

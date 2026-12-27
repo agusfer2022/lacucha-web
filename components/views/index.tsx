@@ -6,6 +6,7 @@ import { canal, mensajePrueba } from '@/lib/contacto';
 import { sedeJsonLd } from '@/lib/seo';
 import { Banda } from '@/components/ui/Banda';
 import { Encendido } from '@/components/ui/Encendido';
+import { Dibujo } from '@/components/ui/Dibujo';
 import { Boton, Cabecera, Corte, Enlace, Foto, JsonLd } from '@/components/ui';
 import { CierreCta, Episodios, Comunidad, CuchameIntro, DosSedes, Equipo, EventosIntro, FichaProfe, FichaRemera, FilaEvento, Galeria, Horarios, PanelesDisciplinas, Preguntas, PrimeraVez, RemerasIntro, SinEventos } from '@/components/sections';
 import { DirectorioBeneficios } from '@/components/sections/DirectorioBeneficios';
@@ -34,7 +35,7 @@ export function Inicio() {
 
       <section className="sec blanco">
         <div className="caja manifiesto">
-          <h2 className="t-xl">No se trata solamente de entrenar.</h2>
+          <h2 className="t-xl">No se trata <b>solamente</b> de entrenar.</h2>
           <Corte img={fotos.comunidad} sizes="(min-width: 64rem) 40vw, 100vw" />
           <div className="texto">
             <p className="t-lead">Nacimos en el garage de una casa. Por eso sabemos lo que significa mejorar.</p>
@@ -44,11 +45,11 @@ export function Inicio() {
         </div>
       </section>
 
-      <section className="blanco pb-[var(--aire)]"><div className="caja"><Encendido texto="Si ponías excusas para no entrenar, acá entrenar va a ser la excusa." /></div></section>
+      <section className="blanco"><div className="caja excusa"><Encendido texto="Si ponías excusas para no entrenar, acá entrenar va a ser la excusa." /><Dibujo nombre="excusa" /></div></section>
 
       <section className="tinta pt-[var(--aire)]">
         <div className="caja titulo-fila">
-          <h2 className="t-xl">Cuatro formas de entrenar.</h2>
+          <h2 className="t-xl"><b>Cuatro formas</b> de entrenar.</h2>
           <Enlace href="/entrenamiento">Compará las disciplinas</Enlace>
         </div>
         <PanelesDisciplinas />
@@ -56,13 +57,13 @@ export function Inicio() {
 
       <section aria-label="Sedes"><h2 className="sr-only">Nuestras dos sedes</h2><DosSedes /></section>
       <PrimeraVez />
-      <Comunidad titulo="No venís solamente a entrenar." bajada="Venís a encontrarte con gente que te pregunta cómo te fue, que festeja tu primera dominada y que te guarda un lugar en la ronda." />
+      <Comunidad titulo={<>No venís solamente a <b>entrenar.</b></>} bajada="Venís a encontrarte con gente que te pregunta cómo te fue, que festeja tu primera dominada y que te guarda un lugar en la ronda." />
       <Equipo />
       <CuchameIntro />
       <EventosIntro />
 
       <section className="tinta sec"><div className="caja">
-        <div className="titulo-fila"><h2 className="t-xl max-w-5xl">Ser parte de La Cucha tiene sus beneficios.</h2></div>
+        <div className="titulo-fila"><h2 className="t-xl max-w-5xl">Ser parte de La Cucha tiene sus <b>beneficios.</b></h2></div>
         <p className="t-lead mb-10 max-w-2xl">{getBeneficios().length} marcas y profesionales con descuentos para quienes entrenan acá.</p>
         <ul className="rubros t-poster" aria-label="Rubros">{getRubros().map((r, i, l) => <li key={r}>{r}{i < l.length - 1 && ','}</li>)}</ul>
         <div className="mt-10"><Boton href="/beneficios" tono="blanco">Descubrí todos los beneficios</Boton></div>
@@ -77,11 +78,11 @@ export function Inicio() {
 export function Nosotros() {
   return (
     <>
-      <Cabecera larga titulo="Entrenar va a ser la excusa" bajada="Somos un espacio de calistenia y fuerza. Nuestro principal objetivo es que tengas ganas de entrenar." />
+      <Cabecera larga dibujo="cucha" titulo="Entrenar va a ser la excusa" bajada="Somos un espacio de calistenia y fuerza. Nuestro principal objetivo es que tengas ganas de entrenar." />
       <section className="tinta"><Foto img={fotos.salon} className="h-[60vw] max-h-[46rem]" prioridad /></section>
       <section className="sec blanco"><div className="caja">
         <div className="manifiesto">
-          <h2 className="t-xl">Todo empezó en un garage.</h2>
+          <h2 className="t-xl">Todo empezó en un <b>garage.</b></h2>
           <Corte img={fotos.origen} sizes="(min-width: 64rem) 40vw, 100vw" />
           <div className="texto">
             <p className="t-lead">Antes de tener dirección, La Cucha fue el garage de una casa.</p>
@@ -96,7 +97,7 @@ export function Nosotros() {
         </ul>
       </div></section>
       <section className="pared sec"><div className="caja dos">
-        <h2 className="t-xl">En qué creemos.</h2>
+        <h2 className="t-xl">En qué <b>creemos.</b></h2>
         <ul className="lista t-lead">
           <li><strong>La constancia le gana a la motivación.</strong> Venir un día sin ganas también cuenta.</li>
           <li><strong>Tu progreso se compara con vos.</strong> Con quien eras hace un mes, con nadie más.</li>
@@ -105,7 +106,7 @@ export function Nosotros() {
         </ul>
       </div></section>
       <Banda texto={site.lemaSecundario} />
-      <Comunidad titulo="Así se ve un día cualquiera." bajada="Fierros, anillas, charla entre series y alguien que siempre te pide una más." />
+      <Comunidad titulo={<>Así se ve un <b>día cualquiera.</b></>} bajada="Fierros, anillas, charla entre series y alguien que siempre te pide una más." />
       <Equipo />
       <CierreCta />
     </>
@@ -119,7 +120,7 @@ export function Entrenamiento() {
       <Cabecera larga titulo="Empezá desde donde estás" bajada="Entrenamiento semipersonalizado, con seguimiento constante y un enfoque según tus gustos y objetivos. Si nunca entrenaste, este también es tu lugar." />
       <section className="tinta"><h2 className="sr-only">Disciplinas</h2><PanelesDisciplinas /></section>
       <section className="sec blanco"><div className="caja dos">
-        <h2 className="t-xl">¿Cuál va con vos?</h2>
+        <h2 className="t-xl">¿Cuál va <b>con vos?</b></h2>
         <ul className="lista">
           {getDisciplinas().map((d) => (
             <li key={d.id} className="grid gap-1 lg:grid-cols-2 lg:gap-8 lg:items-center">
@@ -140,7 +141,7 @@ export function DisciplinaVista({ d }: { d: Disciplina }) {
     <>
       <Cabecera larga titulo={d.nombre} bajada={d.resumen}><Foto img={d.imagen} prioridad className="aspect-[16/10]" sizes="(min-width: 64rem) 58vw, 100vw" /></Cabecera>
       <section className="sec blanco"><div className="caja dos">
-        <h2 className="t-xl">{d.bajada}.</h2>
+        <div className="grid content-start gap-10"><h2 className="t-xl">{d.bajada}.</h2><Dibujo nombre={d.id} className="max-w-md" /></div>
         <div className="texto"><p className="t-lead">{d.queEs}</p><p><strong>Cómo se entrena. </strong>{d.enfoque}</p><p><strong>Para quién. </strong>{d.niveles}</p><p><Boton href={`/contacto?disciplina=${d.id}`}>Probá una clase</Boton></p></div>
       </div></section>
       <section className="pared sec"><div className="caja dos dos-par">
@@ -194,17 +195,17 @@ export function SedeVista({ s }: { s: Sede }) {
         <Mapa sede={s} />
       </div></section>
       <section className="tinta sec"><div className="caja">
-        <div className="titulo-fila"><h2 className="t-xl">Lo que vas a usar.</h2></div>
+        <div className="titulo-fila"><h2 className="t-xl">Lo que vas a <b>usar.</b></h2></div>
         <Galeria lista={s.fotos.length > 3 ? s.fotos.slice(1) : equipamiento} />
         <p className="t-lead mt-8 max-w-3xl">Barras, mancuernas, kettlebells y todo lo necesario para entrenar con tu propio peso.</p>
       </div></section>
       <section className="blanco sec"><div className="caja dos">
-        <div><h2 className="t-xl">Qué podés entrenar.</h2></div>
+        <div><h2 className="t-xl">Qué podés <b>entrenar.</b></h2></div>
         <ul className="lista">{s.disciplinas.map((id) => { const d = getDisciplina(id)!; return <li key={id} className="grid gap-1 lg:grid-cols-2 lg:gap-8"><Enlace href={`/entrenamiento/${id}`}>{d.nombre}</Enlace><p>{d.resumen}</p></li>; })}</ul>
       </div></section>
       {profes.length > 0 && <section className="blanco pb-[var(--aire)]"><div className="caja"><h2 className="t-xl mb-10">Los profes de {s.nombre}.</h2><div className="profes">{profes.map((p) => <FichaProfe key={p.id} p={p} />)}</div></div></section>}
       <section className="blanco pb-[var(--aire)]"><div className="caja dos">
-        <h2 className="t-xl">Antes de venir.</h2>
+        <h2 className="t-xl">Antes de <b>venir.</b></h2>
         <Preguntas lista={[
           { p: '¿Tengo que tener experiencia?', r: 'No. Podés empezar desde cero: cada ejercicio tiene una versión para tu nivel.' },
           { p: '¿Cómo coordino la clase de prueba?', r: 'Completá el formulario o escribinos. Vemos juntos el día y el horario.' },
@@ -224,10 +225,10 @@ export function Profes() {
   const lista = getProfes();
   return (
     <>
-      <Cabecera larga titulo="Los que están todos los días" bajada="Saben cuándo pedirte una más y cuándo decirte que pares." />
+      <Cabecera larga dibujo="profe" titulo="Los que están todos los días" bajada="Saben cuándo pedirte una más y cuándo decirte que pares." />
       <section className="sec blanco"><div className="caja">
         {lista.length > 0 ? <div className="profes">{lista.map((p) => <FichaProfe key={p.id} p={p} />)}</div>
-          : <div className="dos dos-par items-center"><Foto img={fotos.correccion} className="aspect-[4/3]" sizes="(min-width: 64rem) 50vw, 100vw" /><div className="texto"><h2 className="t-xl">Vení a conocerlos.</h2><p className="t-lead">Estamos armando la presentación de cada profe. Mientras tanto, la mejor forma de conocerlos es en una clase.</p><Boton href="/contacto">Reservá tu clase de prueba</Boton></div></div>}
+          : <div className="dos dos-par items-center"><Foto img={fotos.correccion} className="aspect-[4/3]" sizes="(min-width: 64rem) 50vw, 100vw" /><div className="texto"><h2 className="t-xl">Vení a <b>conocerlos.</b></h2><p className="t-lead">Estamos armando la presentación de cada profe. Mientras tanto, la mejor forma de conocerlos es en una clase.</p><Boton href="/contacto">Reservá tu clase de prueba</Boton></div></div>}
       </div></section>
       <CierreCta />
     </>
@@ -241,16 +242,16 @@ export function Cuchame() {
   const invitados = eps.filter((e) => e.invitado);
   return (
     <>
-      <header className="rojo cab overflow-hidden">
+      <header className="rojo cab cab-cuchame">
         <h1 className="caja"><span className="t-poster cuchame-titulo block">Cuchame</span></h1>
-        <p className="caja t-l mt-8 lg:mt-12"><span className="block max-w-4xl">Escuchá, mirá y conocé otra parte de La Cucha.</span></p>
+        <div className="caja mt-8 lg:mt-12 grid items-end gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]"><p className="t-l max-w-3xl md:pb-16 bajada-cuchame">Escuchá, mirá y conocé otra parte de La Cucha.</p><Dibujo nombre="cuchame" /></div>
       </header>
       <section className="sec tinta" id="episodios"><div className="caja">
-        <div className="titulo-fila"><h2 className="t-xl">El podcast.</h2><Boton href={site.youtube} tono="blanco">Suscribite en YouTube</Boton></div>
+        <div className="titulo-fila"><h2 className="t-xl">El <b>podcast.</b></h2><Boton href={site.youtube} tono="blanco">Suscribite en YouTube</Boton></div>
         {eps.length > 0 ? <Episodios lista={eps} /> : <p className="t-lead max-w-2xl">Estamos subiendo los episodios a esta página. Mientras tanto, los encontrás en Instagram.</p>}
       </div></section>
       <section className="sec blanco" id="reels"><div className="caja">
-        <h2 className="t-xl mb-10">Reels y videos.</h2>
+        <h2 className="t-xl mb-10">Reels y <b>videos.</b></h2>
         {videos.length > 0 ? <div className="reels">{videos.map((v) => (
           <a className="reel tinta" key={v.id} href={v.url} target="_blank" rel="noopener">{v.miniatura && <span className="absolute inset-0 -z-10"><Foto img={v.miniatura} className="h-full" sizes="25vw" /></span>}<span><strong className="block">{v.titulo}</strong>{v.categoria}</span></a>
         ))}</div> : <>
@@ -259,7 +260,7 @@ export function Cuchame() {
         </>}
       </div></section>
       {invitados.length > 0 && <section className="tinta sec" id="invitados"><div className="caja dos">
-        <h2 className="t-xl">Pasaron por acá.</h2>
+        <h2 className="t-xl">Pasaron <b>por acá.</b></h2>
         <ul className="lista">{invitados.map((e) => <li key={e.id}><h3 className="t-l"><a className="hover:underline" href={`#${e.id}`}>{e.invitado}</a></h3><p>{e.temas.join(', ')}</p></li>)}</ul>
       </div></section>}
       <CierreCta />
@@ -272,13 +273,13 @@ export function Eventos() {
   const { proximos, pasados } = getEventos();
   return (
     <>
-      <Cabecera titulo="Eventos y talleres" larga bajada="Workshops, clínicas, clases especiales y encuentros para aprender algo nuevo o simplemente juntarse." />
+      <Cabecera titulo="Eventos y talleres" larga dibujo="ronda" bajada="Workshops, clínicas, clases especiales y encuentros para aprender algo nuevo o simplemente juntarse." />
       <section className="sec blanco"><div className="caja">
-        {proximos.length ? <><h2 className="t-xl mb-10">Lo que se viene.</h2>{proximos.map((e) => <FilaEvento key={e.id} e={e} />)}</> : <SinEventos />}
+        {proximos.length ? <><h2 className="t-xl mb-10">Lo que <b>se viene.</b></h2>{proximos.map((e) => <FilaEvento key={e.id} e={e} />)}</> : <SinEventos />}
       </div></section>
-      {pasados.length > 0 && <section className="tinta sec"><div className="caja"><h2 className="t-xl mb-10">Ya pasó.</h2>{pasados.map((e) => <FilaEvento key={e.id} e={e} pasado />)}</div></section>}
+      {pasados.length > 0 && <section className="tinta sec"><div className="caja"><h2 className="t-xl mb-10">Ya <b>pasó.</b></h2>{pasados.map((e) => <FilaEvento key={e.id} e={e} pasado />)}</div></section>}
       <section className="pared sec"><div className="caja dos">
-        <h2 className="t-xl">¿Querés dar un taller?</h2>
+        <h2 className="t-xl">¿Querés dar <b>un taller?</b></h2>
         <div className="texto"><p className="t-lead">Si tenés algo para enseñar y te gustaría hacerlo en La Cucha, contanos tu propuesta.</p><p><Boton href="/contacto?motivo=eventos" tono="tinta">Proponé una actividad</Boton></p></div>
       </div></section>
     </>
@@ -290,16 +291,16 @@ export function Beneficios() {
   const lista = getBeneficios();
   return (
     <>
-      <Cabecera titulo="Beneficios" bajada="Programa de descuentos para socios y socias. Mostrá tu planificación o usá el cupón, según la marca." />
+      <Cabecera dibujo="hueso" titulo="Beneficios" bajada="Programa de descuentos para socios y socias. Mostrá tu planificación o usá el cupón, según la marca." />
       <section className="sec blanco"><div className="caja">
         {lista.length ? <DirectorioBeneficios lista={lista} /> : <div className="dos">
-          <h2 className="t-xl">Estamos actualizando el listado.</h2>
+          <h2 className="t-xl">Estamos <b>actualizando</b> el listado.</h2>
           <div className="texto"><p className="t-lead">Preferimos mostrarte sólo beneficios vigentes. Si ya entrenás con nosotros, preguntá en tu sede cuáles están activos.</p>
             <Boton href="/contacto?motivo=consulta" tono="tinta">Consultanos</Boton></div>
         </div>}
       </div></section>
       <section className="pared sec"><div className="caja">
-        <h2 className="t-xl max-w-6xl">¿Tenés una marca o servicio? Sumate a la comunidad.</h2>
+        <h2 className="t-xl max-w-6xl">¿Tenés una marca o servicio? <b>Sumate</b> a la comunidad.</h2>
         <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,36rem)_auto] lg:justify-between lg:items-end"><p className="t-lead">Ofrecé un beneficio a la gente que entrena en nuestras dos sedes. Contanos qué hacés y lo vemos juntos.</p><div><Boton href="/contacto?motivo=marca" tono="tinta">Proponé un beneficio</Boton></div></div>
       </div></section>
     </>
@@ -312,13 +313,13 @@ export function Remeras() {
   const c = canal(getSedes()[0], '¡Hola! Quiero consultar por la remera de La Cucha.');
   return (
     <>
-      <Cabecera titulo="Remeras" bajada="La de ahora y las de otros años. Todas transpiradas." />
+      <Cabecera dibujo="remera" titulo="Remeras" bajada="La de ahora y las de otros años. Todas transpiradas." />
       <section className="sec blanco"><div className="caja remera-actual">
         {actual.map((r) => <FichaRemera key={r.id} r={r} grande />)}
-        <div className="texto"><h2 className="t-xl">La de ahora.</h2><p className="t-lead">Preguntanos por talles y stock.</p><p><Boton href={c.url}>Consultá por la tuya</Boton></p></div>
+        <div className="texto"><h2 className="t-xl">La de <b>ahora.</b></h2><p className="t-lead">Preguntanos por talles y stock.</p><p><Boton href={c.url}>Consultá por la tuya</Boton></p></div>
       </div></section>
       <section className="sec gris"><div className="caja">
-        <div className="titulo-fila"><div><h2 className="t-xl">Las de antes.</h2><p className="t-lead mt-6 max-w-2xl">Las de otros años, juntas en un solo lugar.</p></div></div>
+        <div className="titulo-fila"><div><h2 className="t-xl">Las de <b>antes.</b></h2><p className="t-lead mt-6 max-w-2xl">Las de otros años, juntas en un solo lugar.</p></div></div>
         <ul className="remeras">{anteriores.map((r) => <li key={r.id}><FichaRemera r={r} /></li>)}</ul>
       </div></section>
       <CierreCta />
@@ -330,7 +331,7 @@ export function Remeras() {
 export function Contacto() {
   return (
     <>
-      <Cabecera titulo="Vení a probar" bajada="Contanos quién sos y a qué sede querés venir. Coordinamos el resto por chat." />
+      <Cabecera dibujo="pata" titulo="Vení a probar" bajada="Contanos quién sos y a qué sede querés venir. Coordinamos el resto por chat." />
       <section className="sec blanco"><div className="caja grid gap-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] lg:gap-20">
         <FormularioContacto />
         <aside className="grid content-start gap-10">
@@ -352,7 +353,7 @@ export function Contacto() {
 }
 
 export function NoEncontrada() {
-  return <Cabecera larga titulo="Acá no hay nada para entrenar" bajada={<>La página que buscás no existe o cambió de lugar. <br /><br /><Boton href="/">Volver al inicio</Boton></>} />;
+  return <Cabecera larga dibujo="plato" titulo="Acá no hay nada para entrenar" bajada={<>La página que buscás no existe o cambió de lugar. <br /><br /><Boton href="/">Volver al inicio</Boton></>} />;
 }
 
 export { getDisciplina, getSede };
