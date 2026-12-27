@@ -21,7 +21,9 @@ const recetas: Receta[] = [
   { que: '.mapa svg', de: { transform: 'scale(.2) rotate(-12deg)', opacity: 0 }, ms: 700, curva: rebote },
   { que: '.historia li', de: { clipPath: 'inset(0 0 100% 0)' }, a: { clipPath: 'inset(0 0 -1rem 0)' }, ms: 900 },
   { que: '.lista li, .tipos li, .pasos li, .evento, details', de: { clipPath: 'inset(-1px 100% -1px 0)' }, a: { clipPath: 'inset(-1px 0 -1px 0)' }, ms: 700 },
-  { que: '.marca, .rubros li', de: { transform: 'translateY(2.5rem)', opacity: 0 }, ms: 600 },
+  { que: '.cupon', de: { transform: 'translateX(-12%) rotate(-3deg)', opacity: 0 }, ms: 800 },
+  { que: '.conjunto-mesa, .prenda-foto', de: { clipPath: 'inset(100% 0 0 0)' }, a: { clipPath: 'inset(0)' }, ms: 800 },
+  { que: '.marca, .rubros li, .via', de: { transform: 'translateY(2.5rem)', opacity: 0 }, ms: 600 },
   { que: '.btn, .link, .tira-ctl button, .filtros button', de: { transform: 'translateY(1.1rem)', opacity: 0 }, ms: 500 },
   { que: '.t-lead, .t-l, .t-m, .texto > p, .sede dl > div, .sec dl > div, .campo, .remera-actual .texto, .profe > :not(.foto), .pie li, .pie address, .pie img, .pie .t-chico > *', de: { transform: 'translateY(1.1rem)', opacity: 0 }, ms: 500 },
 ];

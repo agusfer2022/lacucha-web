@@ -2,14 +2,15 @@ import { fotos } from '@/data/images';
 import { historia } from '@/data/historia';
 import { site } from '@/data/site';
 import type { Disciplina, Sede } from '@/data/types';
-import { getBeneficios, getDisciplina, getDisciplinas, getEpisodios, getEventos, getProfes, getRemeras, getSede, getSedes, getVideosCortos } from '@/lib/content';
+import { getBeneficios, getDisciplina, getDisciplinas, getEpisodios, getEventos, getProfes, getPrendas, getRemeras, getSede, getSedes, getVideosCortos } from '@/lib/content';
 import { canal, mensajePrueba } from '@/lib/contacto';
 import { sedeJsonLd } from '@/lib/seo';
+import { ArmadorConjunto, CatalogoPrendas } from '@/components/sections/Tienda';
 import { Banda } from '@/components/ui/Banda';
 import { Encendido } from '@/components/ui/Encendido';
 import { Dibujo } from '@/components/ui/Dibujo';
 import { Boton, Cabecera, Corte, Enlace, Foto, JsonLd } from '@/components/ui';
-import { CierreCta, Episodios, Comunidad, CuchameIntro, DosSedes, Equipo, EventosIntro, FichaProfe, FichaRemera, FichaVideo, FilaEvento, Galeria, Horarios, PanelesDisciplinas, Preguntas, PrimeraVez, RemerasIntro, SinEventos } from '@/components/sections';
+import { CierreCta, Episodios, Comunidad, CuchameIntro, DosSedes, Equipo, EventosIntro, FichaProfe, FichaRemera, FichaVideo, FilaEvento, Galeria, Horarios, PanelesDisciplinas, Preguntas, PrimeraVez, TiendaIntro, SinEventos } from '@/components/sections';
 import { DirectorioBeneficios } from '@/components/sections/DirectorioBeneficios';
 import { FormularioContacto } from '@/components/forms/FormularioContacto';
 import { Tira } from '@/components/media/Tira';
@@ -70,7 +71,7 @@ export function Inicio() {
         <ul className="rubros t-poster" aria-label="Rubros">{getRubros().map((r, i, l) => <li key={r}>{r}{i < l.length - 1 && ','}</li>)}</ul>
         <div className="mt-10"><Boton href="/beneficios" tono="blanco">Descubrí todos los beneficios</Boton></div>
       </div></section>
-      <RemerasIntro />
+      <TiendaIntro />
       <CierreCta />
     </div>
   );
@@ -296,7 +297,7 @@ export function Beneficios() {
   const lista = getBeneficios();
   return (
     <>
-      <Cabecera dibujo="hueso" titulo="Beneficios" bajada="Programa de descuentos para socios y socias. Mostrá tu planificación o usá el cupón, según la marca." />
+      <Cabecera dibujo="hueso" titulo="Beneficios" bajada={`${lista.length} marcas y profesionales con descuentos para quienes entrenan en La Cucha.`} />
       <section className="sec blanco"><div className="caja">
         {lista.length ? <DirectorioBeneficios lista={lista} /> : <div className="dos">
           <h2 className="t-xl">Estamos <b>actualizando</b> el listado.</h2>
@@ -312,21 +313,22 @@ export function Beneficios() {
   );
 }
 
-/* ═════════ Remeras ═════════ */
-export function Remeras() {
-  const { actual, anteriores } = getRemeras();
-  const c = canal(getSedes()[0], '¡Hola! Quiero consultar por la remera de La Cucha.');
+/* ═════════ Tienda ═════════ */
+export function Tienda() {
   return (
     <>
-      <Cabecera dibujo="remera" titulo="Remeras" bajada="La de ahora y las de otros años. Todas transpiradas." />
-      <section className="sec blanco"><div className="caja remera-actual">
-        {actual.map((r) => <FichaRemera key={r.id} r={r} grande />)}
-        <div className="texto"><h2 className="t-xl">La de <b>ahora.</b></h2><p className="t-lead">Preguntanos por talles y stock.</p><p><Boton href={c.url}>Consultá por la tuya</Boton></p></div>
+      <Cabecera dibujo="remera" titulo="Tienda" bajada="La ropa de La Cucha, para entrenar y para todo lo demás. Armá tu conjunto y consultanos." />
+      <section className="sec papel"><div className="caja"><ArmadorConjunto prendas={getPrendas()} /></div></section>
+      <section className="sec blanco"><div className="caja">
+        <h2 className="t-xl">Prenda <b>por prenda.</b></h2>
+        <CatalogoPrendas prendas={getPrendas()} />
+        <p className="mt-10 max-w-2xl">Los diseños y colores son ilustrativos. Consultanos por modelos, talles, precios y stock.</p>
       </div></section>
-      <section className="sec papel"><div className="caja">
-        <div className="titulo-fila"><div><h2 className="t-xl">Las de <b>antes.</b></h2><p className="t-lead mt-6 max-w-2xl">Las de otros años, juntas en un solo lugar.</p></div></div>
-        <ul className="remeras">{anteriores.map((r) => <li key={r.id}><FichaRemera r={r} /></li>)}</ul>
-      </div></section>
+      <section className="sec tinta">
+        <Tira etiqueta="Remeras de otros años" encabezado={<div><h2 className="t-xl">Las de <b>otros años.</b></h2><p className="t-lead mt-6 max-w-2xl">Un archivo de remeras transpiradas.</p></div>}>
+          {getRemeras().map((r) => <li className="tira-remera" key={r.id}><FichaRemera r={r} /></li>)}
+        </Tira>
+      </section>
       <CierreCta />
     </>
   );

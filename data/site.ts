@@ -22,5 +22,5 @@ export const nav: ItemNav[] = [
   { href: '/cuchame', label: 'Cuchame', nota: 'Nuestro podcast', comunidad: true },
   { href: '/eventos', label: 'Eventos', nota: 'Talleres y encuentros', comunidad: true },
   { href: '/beneficios', label: 'Beneficios', nota: 'Descuentos para vos' },
-  { href: '/remeras', label: 'Remeras', nota: 'Las de ahora y de antes' },
+  { href: '/tienda', label: 'Tienda', nota: 'Ropa de La Cucha' },
 ];

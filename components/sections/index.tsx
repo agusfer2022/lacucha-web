@@ -3,7 +3,8 @@ import type { ReactNode } from 'react';
 import type { Disciplina, Episodio, Evento, Imagen, Profe, Remera, Sede, VideoCorto } from '@/data/types';
 import { fotos } from '@/data/images';
 import { site } from '@/data/site';
-import { getDisciplinas, getEpisodios, getEventos, getRemeras, getSede, getSedes } from '@/lib/content';
+import { getDisciplinas, getEpisodios, getEventos, getSede, getSedes } from '@/lib/content';
+import { ImagenPrenda } from '@/components/sections/Tienda';
 import { Dibujo } from '@/components/ui/Dibujo';
 import { Boton, Enlace, Foto } from '@/components/ui';
 import { Play, Plus } from '@/components/ui/iconos';
@@ -227,27 +228,24 @@ export function EventosIntro() {
 }
 
 /* ───────── Remeras ───────── */
-export const FichaRemera = ({ r, grande = false }: { r: Remera; grande?: boolean }) => (
+export const FichaRemera = ({ r }: { r: Remera }) => (
   <figure className="remera">
     <div className="remera-foto">
-      {r.imagen.src ? <Foto img={r.imagen} className="h-full" sizes={grande ? '(min-width: 64rem) 55vw, 100vw' : '(min-width: 64rem) 25vw, 70vw'} />
+      {r.imagen.src ? <Foto img={r.imagen} className="h-full" sizes="(min-width: 64rem) 25vw, 70vw" />
         : <svg viewBox="0 0 200 200" aria-hidden><path d="M72 28 28 48 12 88l28 12 10-14v88h100V86l10 14 28-12-16-40-44-20c-4 12-14 18-28 18S76 40 72 28Z" /></svg>}
     </div>
     {(r.anio || r.nombre) && <figcaption>{r.anio && <strong className="t-m">{r.anio}</strong>}{r.nombre && <span>{r.nombre}</span>}</figcaption>}
   </figure>
 );
 
-export function RemerasIntro() {
-  const { actual, anteriores } = getRemeras();
-  return (
-    <section className="blanco sec">
-      <Tira etiqueta="Remeras de La Cucha" encabezado={<div><h2 className="t-xl">La Cucha se lleva <b>puesta.</b></h2><p className="t-lead mt-6 max-w-2xl">La remera de ahora y las de otros años.</p></div>}>
-        {[...actual, ...anteriores].map((r) => <li className="tira-remera" key={r.id}><FichaRemera r={r} /></li>)}
-      </Tira>
-      <div className="caja mt-8"><Boton href="/remeras" tono="tinta">Ver las remeras</Boton></div>
-    </section>
-  );
-}
+export const TiendaIntro = () => (
+  <section className="pared sec tienda-intro">
+    <div className="caja">
+      <div><h2 className="t-xl">La Cucha se lleva <b>puesta.</b></h2><p className="t-lead">Remeras, buzos, shorts, medias. Armá tu conjunto y consultanos.</p><Boton href="/tienda" tono="tinta">Entrá a la tienda</Boton></div>
+      <div className="percha" aria-hidden>{(['musculosa', 'buzo', 'short'] as const).map((p, i) => <ImagenPrenda key={p} prenda={p} color={i === 1 ? 'negro' : 'crudo'} />)}</div>
+    </div>
+  </section>
+);
 
 /* ───────── Cierre y preguntas ───────── */
 export function CierreCta() {

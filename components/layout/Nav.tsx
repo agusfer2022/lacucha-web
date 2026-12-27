@@ -81,7 +81,7 @@ export function Nav() {
               {enlace('/sedes')}
               <Desplegable key={ruta} items={comunidad} actual={actual} />
               {enlace('/beneficios')}
-              {enlace('/remeras')}
+              {enlace('/tienda')}
             </nav>
             <Link className="btn nav-cta" href="/contacto">Clase de prueba</Link>
             <button ref={boton} className="nav-abrir" onClick={() => setAbierto((x) => !x)} aria-label={abierto ? 'Cerrar menú' : 'Abrir menú'} aria-expanded={abierto} aria-controls="menu"><i /><i /></button>
@@ -104,7 +104,7 @@ export function Nav() {
                       </ul>
                       <m.i variants={linea} />
                     </m.li>
-                    {['/beneficios', '/remeras'].map(fila)}
+                    {['/beneficios', '/tienda'].map(fila)}
                   </m.ul>
                 </nav>
                 <m.div className="menu-pie" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5, duration: 0.4, ease }}>

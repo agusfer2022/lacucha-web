@@ -1,5 +1,4 @@
-import { Remeras } from '@/components/views';
-import { meta } from '@/lib/seo';
+import { redirect } from 'next/navigation';
 
-export const metadata = meta('Remeras y merchandising', 'La remera de La Cucha de ahora y las de otros años.', '/remeras');
-export default Remeras;
+/** Dirección anterior de la tienda. */
+export default function Page() { redirect('/tienda'); }

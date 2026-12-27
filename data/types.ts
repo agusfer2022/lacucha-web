@@ -145,10 +145,20 @@ export interface Beneficio extends Verificable {
   vence?: string;
 }
 
+export type PrendaId = 'remera' | 'musculosa' | 'buzo' | 'short' | 'pantalon' | 'medias';
+export type ColorId = 'negro' | 'crudo' | 'naranja';
+
+export interface Prenda {
+  id: PrendaId;
+  nombre: string;
+  /** Para nombrarla en el mensaje de consulta: "buzo negro", "remera negra". */
+  genero: 'm' | 'f' | 'fp';
+  zona: 'arriba' | 'abajo' | 'pies';
+  bajada: string;
+}
+
 export interface Remera {
   id: string;
-  /** La que se consigue hoy. El resto va al archivo. */
-  actual: boolean;
   anio?: number;
   nombre?: string;
   imagen: Imagen;

@@ -6,7 +6,7 @@ import { beneficios } from '@/data/benefits';
 import { profes } from '@/data/coaches';
 import { episodios, videosCortos } from '@/data/episodes';
 import { eventos } from '@/data/events';
-import { remeras } from '@/data/merch';
+import { prendas, remeras } from '@/data/merch';
 import { sedes } from '@/data/locations';
 import { disciplinas } from '@/data/training';
 import type { DisciplinaId, SedeId, Verificable } from '@/data/types';
@@ -40,7 +40,5 @@ export const getEventos = () => {
 /** Un beneficio vencido nunca se muestra como activo. */
 export const getBeneficios = () => beneficios.filter(publicable).filter((b) => !b.vence || b.vence >= hoy());
 
-export const getRemeras = () => ({
-  actual: remeras.filter((r) => r.actual),
-  anteriores: remeras.filter((r) => !r.actual).sort((a, b) => (b.anio ?? 0) - (a.anio ?? 0)),
-});
+export const getPrendas = () => prendas;
+export const getRemeras = () => [...remeras].sort((a, b) => (b.anio ?? 0) - (a.anio ?? 0));
