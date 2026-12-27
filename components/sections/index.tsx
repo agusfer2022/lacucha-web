@@ -69,7 +69,7 @@ const pasos = [
 
 export function PrimeraVez() {
   return (
-    <section className="gris sec"><div className="caja">
+    <section className="papel sec"><div className="caja">
       <div className="titulo-fila"><h2 className="t-xl">Tu <b>primera vez.</b></h2><Boton href="/contacto">Reservá tu clase de prueba</Boton></div>
       <ol className="pasos">{pasos.map((p) => <li key={p.t}><Dibujo nombre={p.dibujo} /><h3 className="t-m">{p.t}</h3><p>{p.d}</p></li>)}</ol>
     </div></section>

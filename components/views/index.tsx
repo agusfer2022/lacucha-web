@@ -321,7 +321,7 @@ export function Remeras() {
         {actual.map((r) => <FichaRemera key={r.id} r={r} grande />)}
         <div className="texto"><h2 className="t-xl">La de <b>ahora.</b></h2><p className="t-lead">Preguntanos por talles y stock.</p><p><Boton href={c.url}>Consultá por la tuya</Boton></p></div>
       </div></section>
-      <section className="sec gris"><div className="caja">
+      <section className="sec papel"><div className="caja">
         <div className="titulo-fila"><div><h2 className="t-xl">Las de <b>antes.</b></h2><p className="t-lead mt-6 max-w-2xl">Las de otros años, juntas en un solo lugar.</p></div></div>
         <ul className="remeras">{anteriores.map((r) => <li key={r.id}><FichaRemera r={r} /></li>)}</ul>
       </div></section>

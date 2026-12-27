@@ -20,6 +20,7 @@ No se toca. El componente `Logo` sólo acepta las cinco variantes oficiales y s�
 | `pared` | `#F0522B` | Campos completos, siempre con texto negro |
 | `rojo` | `#E5100A` | Acción principal y Cuchame. Ajustado para texto blanco AA |
 | `blanco` | `#FFFFFF` | Lectura |
+| `papel` | `#F6F1E6` | Fondo de las ilustraciones y secciones claras |
 | `cemento` | `#DCDAD8` | Líneas |
 
 ## Tipografía y niveles de lectura

@@ -35,6 +35,8 @@ export function Nav() {
     if (!abierto) return;
     const volver = boton.current;
     document.body.style.overflow = 'hidden';
+    const fondo = document.querySelectorAll<HTMLElement>('main, footer, .barra-movil');
+    fondo.forEach((e) => { e.inert = true; });
     const ancho = matchMedia('(min-width: 64rem)');
     const cerrar = () => setAbierto(false);
     const tecla = (e: KeyboardEvent) => {
@@ -47,19 +49,33 @@ export function Nav() {
     };
     addEventListener('keydown', tecla);
     ancho.addEventListener('change', cerrar);
-    return () => { document.body.style.overflow = ''; removeEventListener('keydown', tecla); ancho.removeEventListener('change', cerrar); volver?.focus(); };
+    return () => { document.body.style.overflow = ''; fondo.forEach((e) => { e.inert = false; }); removeEventListener('keydown', tecla); ancho.removeEventListener('change', cerrar); volver?.focus(); };
   }, [abierto]);
 
   const actual = (h: string) => (ruta === h || ruta.startsWith(`${h}/`) ? 'page' as const : undefined);
   const comunidad = nav.filter((n) => n.comunidad);
   const enlace = (h: string) => { const n = nav.find((x) => x.href === h)!; return <Link href={n.href} aria-current={actual(n.href)}>{n.label}</Link>; };
 
+  const cerrarMenu = () => setAbierto(false);
+  const fila = (h: string) => {
+    const n = nav.find((x) => x.href === h)!;
+    return (
+      <m.li key={h}>
+        <Link href={h} aria-current={actual(h)} onClick={cerrarMenu}>
+          <span className="menu-nombre"><m.span variants={palabra}>{n.label}</m.span></span>
+          <m.span className="menu-nota" variants={nota}>{n.nota}</m.span>
+        </Link>
+        <m.i variants={linea} />
+      </m.li>
+    );
+  };
+
   return (
     <LazyMotion features={domAnimation} strict>
       <MotionConfig reducedMotion="user">
         <header ref={cabecera} className="nav" data-solida={bajo || abierto}>
           <div className="caja nav-in">
-            <Link href="/" className="nav-logo" onClick={() => setAbierto(false)} aria-label="La Cucha, ir al inicio"><Logo variante="isotipo-blanco" alto={40} decorativo /></Link>
+            <Link href="/" className="nav-logo" onClick={cerrarMenu} aria-label="La Cucha, ir al inicio"><Logo variante="isotipo-blanco" alto={40} decorativo /></Link>
             <nav className="nav-links" aria-label="Principal">
               {enlace('/entrenamiento')}
               {enlace('/sedes')}
@@ -80,20 +96,20 @@ export function Nav() {
                 transition={{ duration: 0.6, ease }}>
                 <nav aria-label="Menú">
                   <m.ul variants={lista} initial="cerrado" animate="abierto">
-                    {nav.map((n) => (
-                      <m.li key={n.href}>
-                        <Link href={n.href} aria-current={actual(n.href)} onClick={() => setAbierto(false)}>
-                          <span className="menu-nombre"><m.span variants={palabra}>{n.label}</m.span></span>
-                          <m.span className="menu-nota" variants={nota}>{n.nota}</m.span>
-                        </Link>
-                        <m.i variants={linea} />
-                      </m.li>
-                    ))}
+                    {['/entrenamiento', '/sedes'].map(fila)}
+                    <m.li className="menu-grupo">
+                      <m.p id="menu-comunidad" variants={nota}>Comunidad</m.p>
+                      <ul aria-labelledby="menu-comunidad">
+                        {comunidad.map((n) => <li key={n.href}><Link href={n.href} aria-current={actual(n.href)} onClick={cerrarMenu}><span className="menu-nombre"><m.span variants={palabra}>{n.label}</m.span></span></Link></li>)}
+                      </ul>
+                      <m.i variants={linea} />
+                    </m.li>
+                    {['/beneficios', '/remeras'].map(fila)}
                   </m.ul>
                 </nav>
                 <m.div className="menu-pie" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5, duration: 0.4, ease }}>
-                  <Link className="btn" href="/contacto" onClick={() => setAbierto(false)}>Reservá tu clase de prueba</Link>
-                  <a href={site.instagram.url} target="_blank" rel="noopener"><Instagram size={22} /> @{site.instagram.usuario}</a>
+                  <Link className="btn" href="/contacto" onClick={cerrarMenu}>Reservá tu clase de prueba</Link>
+                  <div><Link href="/contacto" aria-current={actual('/contacto')} onClick={cerrarMenu}>Contacto</Link><a href={site.instagram.url} target="_blank" rel="noopener"><Instagram size={22} /> @{site.instagram.usuario}</a></div>
                 </m.div>
               </m.div>
             )}

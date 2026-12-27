@@ -42,6 +42,27 @@ const revisar = async (w) => {
   await p.close();
 };
 for (let i = 0; i < anchos.length; i += 3) await Promise.all(anchos.slice(i, i + 3).map(revisar));
+// Menú del celular, con las animaciones prendidas: tiene que entrar en pantalla, verse cómo cerrarlo y llevar a cada página.
+const menu = async ([w, h]) => {
+  const p = await b.newPage({ viewport: { width: w, height: h } });
+  const abrir = async () => { await p.click('[aria-label="Abrir menú"]'); await p.waitForTimeout(1100); };
+  const tapado = (s) => p.evaluate((q) => { const e = document.querySelector(q), c = e.getBoundingClientRect(); return !e.contains(document.elementFromPoint(c.x + c.width / 2, c.y + c.height / 2)); }, s);
+  await p.goto(base); await p.waitForTimeout(900); await p.mouse.wheel(0, 900); await p.waitForTimeout(300); await abrir();
+  for (const s of ['.nav-abrir', '.nav-logo']) if (await tapado(s)) falla('menú', w, h, s, 'tapado');
+  if (h > 600 && await p.evaluate(() => { const m = document.querySelector('.menu'); return m.scrollHeight > m.clientHeight + 1; })) falla('menú', w, h, 'no entra en pantalla');
+  if (fotos) await p.screenshot({ path: `qa-shots/menu-${w}x${h}.png` });
+  await p.click('.nav-abrir'); await p.waitForTimeout(500);
+  if (await p.locator('.menu').count()) falla('menú', w, h, 'no cierra');
+  const destinos = await (await abrir(), p.$$eval('.menu a[href^="/"], .menu a[href*="/lacucha-web"]', (l) => l.map((a) => a.getAttribute('href'))));
+  for (const d of new Set(destinos)) {
+    if (!await p.locator('.menu').count()) await abrir();
+    await p.locator(`.menu a[href="${d}"]`).first().click(); await p.waitForURL((u) => u.pathname === d); await p.waitForTimeout(700);
+    if (await p.locator('.menu').count()) falla('menú', d, 'queda abierto');
+    if (await p.evaluate(() => scrollY > 5 || document.body.style.overflow || document.querySelector('main').inert)) falla('menú', d, 'no arranca arriba o queda bloqueada');
+  }
+  await p.close();
+};
+await Promise.all([[390, 667], [375, 640], [768, 1024], [740, 360]].map(menu));
 for (const l of links) { const s = (await fetch(base + l)).status; if (s !== 200) falla('link', l, s); }
 await b.close();
 console.log(`${rutas.length} rutas × ${anchos.length} anchos, ${links.size} links internos, ${fallas} fallas`);
