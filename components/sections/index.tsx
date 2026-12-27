@@ -42,6 +42,7 @@ export function DosSedes() {
     <div className="sedes">
       {getSedes().map((s, i) => (
         <article className={`sede ${i % 2 ? 'tinta' : 'pared'}`} key={s.id}>
+          <div className="sede-foto" aria-hidden><Foto img={{ ...s.fotos[0], alt: '' }} sizes="(min-width: 64rem) 50vw, 100vw" /></div>
           <div>
             <h3 className="t-poster">{s.nombre}</h3>
             <p className="t-lead mt-5 max-w-md">{s.intro}</p>

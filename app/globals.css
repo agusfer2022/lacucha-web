@@ -186,9 +186,14 @@
     .manifiesto .texto { grid-column: 2 / 7; grid-row: 2; }
     .home .manifiesto h2 { margin-top: 2rem; }
   }
-  .garage { display: grid; border-top: 3px solid; margin-top: var(--aire); }
-  .garage li { padding: 1.4rem 0; border-bottom: 1px solid var(--color-cemento); display: grid; gap: .35rem; }
-  @media (min-width: 48rem) { .garage { grid-template-columns: 1fr 1.35fr 1.8fr; } .garage li { border: 0; padding: 1.5rem 2rem 0 0; align-content: start; } .garage li + li { border-left: 1px solid var(--color-cemento); padding-left: 2rem; } }
+  /* Línea de tiempo: cada tramo baja hasta el siguiente hito. */
+  .historia li { position: relative; padding: 0 0 clamp(2.5rem, 5vw, 4.5rem) clamp(2.5rem, 5vw, 4.5rem); }
+  .historia li::before { content: ""; position: absolute; left: .5rem; top: .6rem; bottom: -.6rem; width: 4px; background: var(--color-tinta); }
+  .historia li::after { content: ""; position: absolute; left: 0; top: .6rem; width: 1.25rem; height: 1.25rem; background: var(--color-tinta); }
+  .historia li:last-child { padding-bottom: 0; } .historia li:last-child::before { display: none; } .historia li:last-child::after { background: var(--color-rojo); }
+  .historia h3 { font-size: clamp(2rem, 4.2vw, 4rem); font-weight: 860; font-stretch: 125%; line-height: 1; text-transform: uppercase; }
+  .historia .anio { font-weight: 760; margin-bottom: .5rem; } .historia .t-lead { margin-top: .8rem; max-width: 28rem; }
+  @media (min-width: 64rem) { .historia-titulo > h2 { position: sticky; top: 8rem; } }
 
   /* ───────── Disciplinas: paneles que se abren ───────── */
   .paneles { display: grid; gap: 4px; background: var(--color-tinta); } .panel { transition: background .3s; } .panel:is(:hover, :focus-within) { background: var(--color-pared); }
@@ -214,6 +219,16 @@
   .sede dl { display: grid; gap: 1.1rem; }
   .sede dt { font-weight: 760; } 
   .sede:nth-child(odd) .btn:not(.btn-linea) { background: var(--color-tinta); }
+  /* Foto de la sede al pasar el mouse; gris oscuro hasta tener la foto. */
+  .sede { isolation: isolate; transition: color .3s; }
+  .sede-foto { position: absolute; inset: 0; z-index: -1; clip-path: polygon(0 0, 0 0, 0 0); transition: clip-path .7s var(--ease); }
+  .sede-foto .foto { height: 100%; } .sede-foto .ph { place-items: end; padding: 2rem; background: linear-gradient(160deg, #454240, #2b2826); color: #625e5a; }
+  .sede-foto .foto:has(img)::after { content: ""; position: absolute; inset: 0; background: rgb(13 11 11 / .62); }
+  @media (hover: hover) {
+    .sede:hover, .sede:has(:focus-visible) { color: #fff; }
+    .sede:hover .sede-foto, .sede:has(:focus-visible) .sede-foto { clip-path: polygon(0 0, 200% 0, 0 200%); }
+  }
+  @media (hover: none) { .sede-foto { display: none; } }
   @media (min-width: 64rem) { .sedes { grid-template-columns: 1fr 1fr; min-height: 44rem; } .sede dl { grid-template-columns: 1fr 1fr; } }
 
   /* ───────── Tira de fotos ───────── */
@@ -388,7 +403,6 @@
   @keyframes cortina { from { clip-path: polygon(0 0, 200% 0, 100% 100%, -100% 100%); } to { clip-path: polygon(200% 0, 200% 0, 100% 100%, 100% 100%); visibility: hidden; } }
 
   /* Atado al scroll */
-  .nav::after { content: ""; position: absolute; inset: auto 0 0; height: 3px; background: var(--color-rojo); transform: scaleX(var(--avance, 0)); transform-origin: left; }
   .hero-foto { transform: translateY(calc(var(--salida, 0) * 22%)) scale(calc(1 + var(--salida, 0) * .12)); }
   .hero-pie { transform: translateY(calc(var(--salida, 0) * -4rem)); }
 

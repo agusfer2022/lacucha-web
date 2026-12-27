@@ -14,12 +14,13 @@ const recetas: Receta[] = [
   { que: '.corte.abre > .pieza-a', de: { transform: 'translate(-14%, -14%)', opacity: 0 }, ms: 900 },
   { que: '.corte.abre > .pieza-b', de: { transform: 'translate(14%, 14%)', opacity: 0 }, ms: 900 },
   { que: '.panel', de: { clipPath: 'inset(100% 0 0 0)' }, a: { clipPath: 'inset(0)' }, ms: 850 },
-  { que: '.foto:not(.pieza), .portada, .mapa', de: { clipPath: 'polygon(0 0, 0 0, 0 0)' }, a: { clipPath: 'polygon(0 0, 200% 0, 0 200%)' }, ms: 1000 },
+  { que: '.foto:not(.pieza, .sede-foto *), .portada, .mapa', de: { clipPath: 'polygon(0 0, 0 0, 0 0)' }, a: { clipPath: 'polygon(0 0, 200% 0, 0 200%)' }, ms: 1000 },
   { que: '.remera', de: { transform: 'translateY(3.5rem) rotate(-7deg)', opacity: 0 }, ms: 800 },
   { que: '.sede:nth-child(odd)', de: { clipPath: 'inset(0 100% 0 0)' }, a: { clipPath: 'inset(0)' }, ms: 900 },
   { que: '.sede:nth-child(even)', de: { clipPath: 'inset(0 0 0 100%)' }, a: { clipPath: 'inset(0)' }, ms: 900 },
   { que: '.mapa svg', de: { transform: 'scale(.2) rotate(-12deg)', opacity: 0 }, ms: 700, curva: rebote },
-  { que: '.lista li, .tipos li, .garage li, .pasos li, .evento, details', de: { clipPath: 'inset(-1px 100% -1px 0)' }, a: { clipPath: 'inset(-1px 0 -1px 0)' }, ms: 700 },
+  { que: '.historia li', de: { clipPath: 'inset(0 0 100% 0)' }, a: { clipPath: 'inset(0 0 -1rem 0)' }, ms: 900 },
+  { que: '.lista li, .tipos li, .pasos li, .evento, details', de: { clipPath: 'inset(-1px 100% -1px 0)' }, a: { clipPath: 'inset(-1px 0 -1px 0)' }, ms: 700 },
   { que: '.marca, .rubros li', de: { transform: 'translateY(2.5rem)', opacity: 0 }, ms: 600 },
   { que: '.btn, .link, .tira-ctl button, .filtros button', de: { transform: 'translateY(1.1rem)', opacity: 0 }, ms: 500 },
   { que: '.t-lead, .t-l, .t-m, .texto > p, .sede dl > div, .sec dl > div, .campo, .remera-actual .texto, .profe > :not(.foto), .pie li, .pie address, .pie img, .pie .t-chico > *', de: { transform: 'translateY(1.1rem)', opacity: 0 }, ms: 500 },
@@ -68,12 +69,11 @@ export function Animaciones() {
     });
     grupos.forEach((_, d) => io.observe(d));
 
-    // Movimiento atado al scroll: barra de avance y fondo del inicio.
+    // Movimiento atado al scroll: fondo del inicio.
     const raiz = document.documentElement;
     let pedido = 0;
     const mover = () => {
       pedido = 0;
-      raiz.style.setProperty('--avance', String(Math.min(1, scrollY / Math.max(1, raiz.scrollHeight - innerHeight))));
       raiz.style.setProperty('--salida', String(Math.min(1, scrollY / innerHeight)));
     };
     const alScroll = () => { pedido ||= requestAnimationFrame(mover); };

@@ -1,4 +1,5 @@
 import { fotos } from '@/data/images';
+import { historia } from '@/data/historia';
 import { site } from '@/data/site';
 import type { Disciplina, Sede } from '@/data/types';
 import { getBeneficios, getDisciplina, getDisciplinas, getEpisodios, getEventos, getProfes, getRemeras, getSede, getSedes, getVideosCortos } from '@/lib/content';
@@ -91,11 +92,12 @@ export function Nosotros() {
             <p>La comunidad creció primero en el barrio de Florida. Cuando quedó chico, llegó la sede de Villa Urquiza. Avisale a tu perro que hay lugar.</p>
           </div>
         </div>
-        <ul className="garage">
-          <li><h3 className="t-l">Un garage</h3><p>El origen. Poco equipo, mucha constancia.</p></li>
-          <li><h3 className="t-l">Florida</h3><p>El barrio donde la comunidad se hizo grande.</p></li>
-          <li><h3 className="t-l">Villa Urquiza</h3><p>La segunda sede, y la llegada a la Ciudad.</p></li>
-        </ul>
+      </div></section>
+      <section className="papel sec"><div className="caja dos">
+        <div className="historia-titulo"><h2 className="t-xl">Del garage <b>a dos sedes.</b></h2></div>
+        <ol className="historia">
+          {historia.map((h) => <li key={h.titulo}>{h.anio && <p className="anio">{h.anio}</p>}<h3>{h.titulo}</h3><p className="t-lead">{h.texto}</p></li>)}
+        </ol>
       </div></section>
       <section className="pared sec"><div className="caja dos">
         <div className="con-dibujo"><h2 className="t-xl">En qué <b>creemos.</b></h2><Dibujo nombre="mate" /></div>

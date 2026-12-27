@@ -47,6 +47,12 @@ export interface Sede {
   fotos: Imagen[];
 }
 
+export interface Hito {
+  anio?: string;
+  titulo: string;
+  texto: string;
+}
+
 export interface Disciplina {
   id: DisciplinaId;
   nombre: string;
