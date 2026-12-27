@@ -1,12 +1,12 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import type { Disciplina, Episodio, Evento, Imagen, Profe, Remera, Sede } from '@/data/types';
+import type { Disciplina, Episodio, Evento, Imagen, Profe, Remera, Sede, VideoCorto } from '@/data/types';
 import { fotos } from '@/data/images';
 import { site } from '@/data/site';
 import { getDisciplinas, getEpisodios, getEventos, getRemeras, getSede, getSedes } from '@/lib/content';
 import { Dibujo } from '@/components/ui/Dibujo';
 import { Boton, Enlace, Foto } from '@/components/ui';
-import { Plus } from '@/components/ui/iconos';
+import { Play, Plus } from '@/components/ui/iconos';
 import { Tira } from '@/components/media/Tira';
 import { VideoYouTube } from '@/components/media/VideoYouTube';
 
@@ -14,9 +14,9 @@ import { VideoYouTube } from '@/components/media/VideoYouTube';
 export function PanelesDisciplinas({ lista = getDisciplinas() }: { lista?: Disciplina[] }) {
   return (
     <div className="paneles">
-      {lista.map((d, i) => (
-        <article className={`panel ${['rojo', 'gris', 'pared', 'blanco'][i % 4]}`} key={d.id}>
-          <Dibujo nombre={d.id} />
+      {lista.map((d) => (
+        <article className="panel" key={d.id}>
+          <Foto className="mascota" img={{ src: `/fotos/mascota-${d.id}.webp`, alt: '' }} sizes="(min-width: 64rem) 45vw, 100vw" />
           <div className="panel-txt">
             <h3 className="t-l"><Link href={`/entrenamiento/${d.id}`}>{d.nombre}</Link></h3>
             <div className="panel-mas">
@@ -78,12 +78,12 @@ export function PrimeraVez() {
 
 /* ───────── Comunidad ───────── */
 const piezas: { img: Imagen; ancho: string }[] = [
-  { img: fotos.grupo, ancho: '4/3' },
-  { img: fotos.correccion, ancho: '4/5' },
-  { img: fotos.risa, ancho: '1/1' },
-  { img: fotos.comunidad, ancho: '4/3' },
-  { img: fotos.anillas, ancho: '4/5' },
-  { img: fotos.salon, ancho: '4/3' },
+  { img: fotos.primeraDominada, ancho: '4/5' },
+  { img: fotos.pelota, ancho: '4/5' },
+  { img: fotos.colgada, ancho: '1/1' },
+  { img: fotos.hollow, ancho: '4/5' },
+  { img: fotos.oso, ancho: '1/1' },
+  { img: fotos.detalle, ancho: '4/5' },
 ];
 
 export function Comunidad({ titulo, bajada }: { titulo: ReactNode; bajada: ReactNode }) {
@@ -97,6 +97,15 @@ export function Comunidad({ titulo, bajada }: { titulo: ReactNode; bajada: React
     </section>
   );
 }
+
+/* ───────── Reels y Shorts ───────── */
+export const FichaVideo = ({ v }: { v: VideoCorto }) => (
+  <a className="reel tinta" href={v.url} target="_blank" rel="noopener">
+    {v.miniatura && <Foto img={v.miniatura} sizes="(min-width: 48rem) 20vw, 50vw" />}
+    <span className="reel-play"><Play fill="currentColor" size={18} aria-hidden /></span>
+    <strong>{v.titulo}</strong>
+  </a>
+);
 
 /* ───────── Profes ───────── */
 export function FichaProfe({ p }: { p: Profe }) {
@@ -137,7 +146,7 @@ export function Episodios({ lista = getEpisodios() }: { lista?: Episodio[] }) {
     <ul className="episodios">
       {lista.map((e, i) => (
         <li key={e.id} id={e.id} className="episodio">
-          {e.youtubeId && <VideoYouTube id={e.youtubeId} titulo={`${e.titulo}, con ${e.invitado}`} numero={e.numero} />}
+          {e.youtubeId && <VideoYouTube id={e.youtubeId} titulo={`${e.titulo}, con ${e.invitado}`} portada={e.miniatura} />}
           <div className={i ? 'mt-4' : ''}>
             <h3 className={i ? 't-m' : 't-l'}>{e.invitado ?? e.titulo}</h3>
             {e.invitado && <p className={i ? '' : 't-lead mt-2'}>{e.titulo}</p>}

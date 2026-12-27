@@ -147,8 +147,8 @@
   .hero .pieza-a { animation: pieza-a 1.1s var(--ease) both; }
   .hero .pieza-b { animation: pieza-b 1.1s var(--ease) both; }
   @media (min-width: 48rem) {
-    .hero-foto { inset: 0 0 0 26%; } .hero-foto .corte { --a: 2%; mask-image: linear-gradient(90deg, transparent, #000 34%); }
-    .hero-foto::after { inset: 45% 0 0; }
+    .hero-foto { inset: 0 0 0 44%; } .hero-foto .corte { --a: -10%; mask-image: linear-gradient(90deg, transparent, #000 34%); }
+    .hero-foto::after { inset: 25% 0 0; }
     .hero h1 { font-size: min(9.9vw, 22svh); }
     .hero h1 > span { display: inline-block; } .hero h1 > span:nth-child(2n)::after { content: ""; }
     .hero h1 > i { display: block; height: 0; }
@@ -187,14 +187,15 @@
   /* ───────── Disciplinas: paneles que se abren ───────── */
   .paneles { display: grid; gap: 3px; }
   .panel { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-content: end; overflow: hidden; isolation: isolate; }
-  .panel .dibujo { height: 15rem; margin-top: 2rem; padding-inline: var(--gut); }
+  .panel { background: #000; color: #fff; } .panel + .panel { border-left: 0; }
+  .mascota { background: #000; height: 20rem; margin-top: 1.5rem; } .mascota img { object-fit: contain; object-position: 50% 100%; transition: transform .6s var(--ease); }
   .panel-txt { padding: 1.5rem var(--gut); }
   .panel h3 a::after { content: ""; position: absolute; inset: 0; }
   .panel p { margin-top: .6rem; max-width: 30rem; }
   @media (min-width: 64rem) {
     .paneles { display: flex; height: min(44rem, 82svh); }
     .panel { flex: 1 1 0; min-width: 0; min-height: 0; transition: flex-grow .65s var(--ease); }
-    .panel-txt { padding: 1.75rem; } .panel .dibujo { height: min(24rem, 44svh); margin: 0; padding-inline: 1.5rem; }
+    .panel-txt { padding: 1.75rem; } .mascota { height: min(26rem, 48svh); margin: 0; } .panel:hover .mascota img { transform: scale(1.04) translateY(-1%); }
     .panel .panel-mas { width: 24rem; min-height: 9.5rem; opacity: 0; transition: opacity .25s; }
     .panel h3 { font-size: clamp(1.05rem, 1.35vw, 1.6rem); font-stretch: 100%; }
     .paneles:not(:hover, :focus-within) .panel:first-child, .panel:hover, .panel:focus-within { flex-grow: 2.5; }
@@ -228,7 +229,8 @@
     .equipo-txt { padding-block: 2rem var(--aire); }
   @media (min-width: 64rem) {
     .equipo { display: grid; } .equipo > * { grid-area: 1/1; }
-    .equipo .foto { aspect-ratio: auto; height: min(46rem, 48vw); }
+    .equipo .foto { aspect-ratio: auto; height: min(46rem, 52vw); width: 52%; justify-self: end; }
+    .equipo .foto::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, var(--color-tinta), transparent 45%); }
     .equipo-txt { align-self: end; padding-block: 0 4rem; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem; align-items: end; z-index: 2; }
   }
   .profes { display: grid; gap: 3rem 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); }
@@ -241,13 +243,16 @@
   .charla { display: grid; gap: .75rem 2rem; padding-block: 1.6rem; }
   @media (min-width: 64rem) { .charla { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) auto; align-items: center; } }
   .portada { aspect-ratio: 16/9; position: relative; overflow: hidden; width: 100%; color: #fff; display: grid; place-items: center; text-align: left; }
-  .portada .num { color: var(--color-tinta); position: absolute; left: .8rem; bottom: .2rem; font-size: 5.5rem; }
-  .portada .play { width: 4rem; height: 4rem; display: grid; place-items: center; background: var(--color-tinta); position: relative; transition: background .2s; } .portada:hover .play { background: #000; }
+  .portada-foto { position: absolute; inset: 0; }
+  .portada .play { width: 3.25rem; height: 3.25rem; display: grid; place-items: center; background: var(--color-rojo); position: absolute; right: 0; top: 0; transition: background .2s; } 
   .episodios { display: grid; gap: 3rem 1.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); }
   .episodio:first-child { grid-column: 1/-1; display: grid; gap: 1.5rem; }
   @media (min-width: 64rem) { .episodio:first-child { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 3rem; align-items: end; } }
   .reels { display: grid; gap: .85rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  @media (min-width: 48rem) { .reels { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (min-width: 48rem) { .reels { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+  .reel .foto { position: absolute; inset: 0; z-index: -1; } .reel .foto::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgb(13 11 11 / .9)); }
+  .reel strong { line-height: 1.2; } .reel-play { position: absolute; top: 0; right: 0; width: 2.75rem; height: 2.75rem; display: grid; place-items: center; background: var(--color-rojo); }
+  .tira > .tira-reel { height: auto; width: clamp(11rem, 19vw, 17rem); }
   .reel { aspect-ratio: 9/16; display: grid; align-content: end; padding: 1rem; color: #fff; position: relative; overflow: hidden; isolation: isolate; }
   .video { aspect-ratio: 16/9; position: relative; background: #000; width: 100%; } .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; }
 

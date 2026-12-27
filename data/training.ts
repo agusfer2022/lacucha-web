@@ -28,7 +28,7 @@ export const disciplinas: Disciplina[] = [
     niveles: paraTodos,
     enfoque: 'Cada movimiento tiene versiones más simples y más difíciles. No hace falta que te salga una dominada para empezar.',
     imagen: fotos.calistenia,
-    galeria: [fotos.anillas, fotos.detalle, fotos.correccion],
+    galeria: [fotos.colgada, fotos.anillas, fotos.comunidad],
   },
   {
     id: 'bienestar-y-salud',
@@ -41,7 +41,7 @@ export const disciplinas: Disciplina[] = [
     niveles: paraTodos,
     enfoque: 'Se parte de cómo estás hoy. Si tenés una lesión o una indicación médica, contalo antes de empezar.',
     imagen: fotos.bienestar,
-    galeria: [fotos.correccion, fotos.comunidad, fotos.anillas],
+    galeria: [fotos.oso, fotos.detalle, fotos.pelota],
   },
   {
     id: 'preparacion-fisica',
@@ -54,6 +54,6 @@ export const disciplinas: Disciplina[] = [
     niveles: 'Para quienes ya practican un deporte, a nivel recreativo o competitivo.',
     enfoque: 'Se entrena en función de lo que tu deporte te pide y del momento del año en el que estás.',
     imagen: fotos.preparacion,
-    galeria: [fotos.equipamiento, fotos.correccion, fotos.grupo],
+    galeria: [fotos.hollow, fotos.equipamiento, fotos.oso],
   },
 ];

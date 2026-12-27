@@ -22,9 +22,26 @@ No se toca. El componente `Logo` sólo acepta las cinco variantes oficiales y s�
 | `blanco` | `#FFFFFF` | Lectura |
 | `cemento` | `#DCDAD8` | Líneas |
 
-## Tipografía
+## Tipografía y niveles de lectura
 
-Archivo, de la fundición argentina Omnibus-Type, en un único archivo variable. Los titulares usan ancho 110 a 125 y peso 840 a 900; el texto, ancho y peso normales.
+Archivo, de la fundición argentina Omnibus-Type, en un único archivo variable. **El ancho marca la importancia**: lo tranquilo va angosto y lo que importa se ensancha. Es el lema hecho letra.
+
+| Nivel | Clase | Uso |
+|---|---|---|
+| Grito | `t-poster` | Mayúsculas, ancho máximo. Uno por página, más sedes, Cuchame y el cierre |
+| Título | `t-xl` con `<b>` | Frase angosta y una palabra clave ancha. Leyendo sólo las anchas se entiende la página |
+| Subtítulo | `t-l`, `t-m` | Nombres, disciplinas, pasos |
+| Bajada | `t-lead` | Una o dos oraciones |
+| Cuerpo | sin clase | 18 px. Nada baja de 15 px |
+
+## Ilustraciones
+
+La Cucha ya tenía dos mascotas: **Cucho** (orejas paradas) y **Cucha** (orejas caídas), presentadas en lacuchateam.com.
+
+- **Mascotas originales** (`public/fotos/mascota-*.webp`): sólo sobre negro, una por disciplina. No se redibujan.
+- **Versión simplificada** (`components/ui/Dibujo.tsx`): para portadas, pasos y páginas sin foto. Bloques llenos, puntas a 45° y un corte diagonal, como el isotipo. Orejas, collar con medalla y objetos llevan el color de acento; el resto, un solo color.
+- Los colores salen de la sección. Van apoyadas en el borde de la sección, nunca flotando. La cola se mueve al aparecer.
+- El logo no forma parte de los dibujos.
 
 ## Espacio, grilla y movimiento
 
@@ -38,6 +55,6 @@ Composición propia: titular en cuatro líneas, disciplinas apiladas con el text
 
 ## Fotografía
 
-Hoy no hay fotos: cada espacio usa un placeholder gris.
+Fotos reales de los Shorts de YouTube, los Reels de Instagram y lacuchateam.com. Lista en `data/images.ts`. Las remeras siguen con siluetas grises.
 
 Documental y con luz del lugar. Para la próxima producción: plano general de cada sede, manos y magnesio, un profe corrigiendo, el antes y el después de clase.

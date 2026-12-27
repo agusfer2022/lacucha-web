@@ -9,7 +9,7 @@ Fecha: 26 de diciembre de 2026
 | Repositorio existente | No hay. El sitio se construyó desde cero. |
 | lacuchateam.com | Revisado página por página (hecho en SITE123). |
 | YouTube | Revisado: 9 episodios de Cuchame. No se pudieron leer fechas ni descripciones. |
-| Instagram | **No se pudo leer** (la plataforma rechazó el acceso). Faltan los Reels. |
+| Instagram | El perfil pide iniciar sesión. Se leyeron las seis publicaciones más recientes del módulo público para insertar (27/12/2026). |
 | Drive de la marca | Logos y editable .ai. Las planillas de alumnos y pagos no se usaron. |
 | Wellhub | Confirma las dos sedes, la dirección de Villa Urquiza y el lema. |
 
@@ -58,7 +58,7 @@ Las direcciones viejas que cambien necesitan redirección al pasar el dominio.
 
 ## Qué necesitamos de Martín y equipo
 
-1. Fotos y videos por sede (mínimo 2400 px), con autorización de quienes aparecen. Hoy son todos placeholders grises; `data/images.ts` dice qué foto va en cada lugar.
+1. Fotos y videos por sede (mínimo 2400 px), con autorización de quienes aparecen. Hoy se usan portadas de Shorts y Reels ya publicados, que son verticales; no se sabe a qué sede corresponde cada una. Confirmar que quienes aparecen estén de acuerdo en estar en la web.
 2. Lista de profes actuales: nombre, rol, formación, sede, Instagram y retrato. Los tres cargados salen de una pieza de 2019 y no se publican hasta confirmarlos.
 3. Confirmar que los 31 beneficios siguen vigentes, y sus vencimientos.
 4. Confirmar si el WhatsApp es el mismo para las dos sedes.

@@ -13,18 +13,19 @@
 | 31 beneficios | Sitio anterior, transcriptos de las imágenes | Condiciones textuales. Vigencia a confirmar |
 | Martín Sampó, Ignacio Trupia, Francisco Lee | Pieza de Instagram de la marca, 2019 | Pendiente: ¿siguen en el equipo? |
 | Remeras | Pedido del equipo | Falta todo: fotos, años y nombres (`data/merch.ts`) |
-| Eventos y Reels | Sin datos | Falta |
+| Eventos | Sin datos | Falta |
 
 ## Logos (`public/logos`)
 
 Exportados de `LaCucha_090919_Editable.ai` sin modificar los trazos: isotipo negro y blanco, emblema negro, blanco y en círculo.
 
-## Fotos
+## Fotos y videos
 
-No hay ninguna. Todos los espacios son placeholders grises definidos en `data/images.ts`, con el texto de la foto que corresponde.
+| Material | Fuente | Dónde se usa |
+|---|---|---|
+| 9 portadas de Cuchame | YouTube @lacuchateam | Inicio y Cuchame |
+| 12 Shorts de ejercicios (el canal tiene 48) | YouTube @lacuchateam | Entrenamiento |
+| 5 Reels | Instagram @lacuchateam | Cuchame |
+| Cucho y Cucha | lacuchateam.com | Disciplinas y Nosotros |
 
-Para poner una foto: guardarla en `public/images` y agregar `src: '/images/archivo.jpg'` a su entrada. El placeholder desaparece solo.
-
-## Cómo cargar contenido
-
-Todo está en `/data`. Se agrega el objeto, se completa y se pasa `estado` a `'verificado'`. TypeScript avisa si falta un campo. Un beneficio con `vence` pasado deja de mostrarse solo, y un evento pasado va solo al archivo.
+Los archivos están en `public/fotos` y se asignan en `data/images.ts` y `data/episodes.ts`.

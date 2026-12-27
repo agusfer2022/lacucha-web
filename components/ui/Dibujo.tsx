@@ -1,16 +1,16 @@
 /**
- * Ilustraciones de La Cucha: un perro que entrena.
- * Reglas: bloques llenos, puntas a 45°, un corte diagonal en el cuerpo, una oreja y un collar de color.
+ * Versión simplificada de Cucho (orejas paradas) y Cucha (orejas caídas), las mascotas de La Cucha.
+ * Reglas: bloques llenos, puntas a 45°, un corte diagonal en el cuerpo, oreja de color y collar con medalla.
  * Los colores salen de la sección (ver `.dibujo` en globals.css). El logo no forma parte de los dibujos.
  */
-type P = { x: number; y: number; r?: number; s?: number; espejo?: boolean; boca?: 'cerrada' | 'abierta'; ojo?: 'abierto' | 'cerrado'; oreja?: boolean; children?: React.ReactNode };
+type P = { x: number; y: number; r?: number; s?: number; espejo?: boolean; boca?: 'cerrada' | 'abierta'; ojo?: 'abierto' | 'cerrado'; oreja?: 'cucha' | 'cucho' | 'no'; children?: React.ReactNode };
 
 const Pata = ({ d, w = 32 }: { d: string; w?: number }) => <polyline points={d} className="d-linea" strokeWidth={w} />;
 const Cola = ({ d }: { d: string }) => { const [x, y] = d.split(' ')[0].split(','); return <g className="d-cola" style={{ transformOrigin: `${x}px ${y}px` }}><Pata d={d} w={20} /></g>; };
 const Corte = ({ d }: { d: string }) => <polyline points={d} className="d-corte" />;
 
 /** Cabeza de perfil, mirando a la derecha. El 0,0 es la base del cuello. */
-function Cabeza({ x, y, r = 0, s = 1, espejo, boca = 'cerrada', ojo = 'abierto', oreja = true, children }: P) {
+function Cabeza({ x, y, r = 0, s = 1, espejo, boca = 'cerrada', ojo = 'abierto', oreja = 'cucha', children }: P) {
   return (
     <g transform={`translate(${x} ${y}) rotate(${r}) scale(${espejo ? -s : s} ${s})`}>
       {boca === 'cerrada'
@@ -18,8 +18,10 @@ function Cabeza({ x, y, r = 0, s = 1, espejo, boca = 'cerrada', ojo = 'abierto',
         : <><path className="d-pelo" d="M-34 12V-60L-18-76H36L58-54H102V-32H52L36-16 74 6 60 22 22 12Z" /></>}
       <path className="d-acento" d="M86-60H108V-42H96Z" />
       {ojo === 'abierto' ? <path className="d-ojo" d="M26-56H38V-40H26Z" /> : <path className="d-ojo" d="M22-48H42V-42H22Z" />}
-      {oreja && <path className="d-acento d-oreja" d="M-40-68-24-84H4L-22-20H-58V-40Z" />}
+      {oreja === 'cucho' && <path className="d-acento d-oreja" d="M-34-52V-112L10-76Z" />}
+      {oreja === 'cucha' && <path className="d-acento d-oreja" d="M-40-68-24-84H4L-22-20H-58V-40Z" />}
       <path className="d-acento" d="M-36 8H26V24H-36Z" />
+      <path className="d-acento d-borde" d="M4 24H22V36L13 45 4 36Z" />
       {children}
     </g>
   );
@@ -38,14 +40,14 @@ const Sentado = ({ mano = true }: { mano?: boolean }) => (
 );
 
 /** Perro en cuatro patas tirando hacia atrás. */
-const Tirando = () => (
+const Tirando = ({ oreja }: { oreja: P['oreja'] }) => (
   <>
     <Cola d="44,214 14,184 14,150" />
     <path className="d-pelo" d="M36 196 60 172H190L214 200V246H84L36 270Z" />
     <Corte d="84,160 184,260" />
     <Pata d="56,240 26,292 56,344 90,344" w={28} /><Pata d="104,236 92,344 124,344" w={28} />
     <Pata d="196,226 226,344 254,344" w={28} /><Pata d="172,226 190,344 208,344" w={28} />
-    <Cabeza x={192} y={186} r={6} s={.86} ojo="cerrado" />
+    <Cabeza x={192} y={186} r={6} s={.86} ojo="cerrado" oreja={oreja} />
   </>
 );
 
@@ -67,7 +69,7 @@ const escenas = {
     <Pata d="168,204 100,164 100,54" /><Pata d="232,204 300,164 300,54" />
     <path className="d-acento" d="M4 60H396V76H4Z" /><Disco x={40} /><Disco x={336} /><path className="d-acento" d="M20 34H34V102H20ZM366 34H380V102H366Z" />
     <Pata d="100,88 100,48" /><Pata d="300,88 300,48" />
-    <Cabeza x={196} y={170} s={.92} /></>],
+    <Cabeza x={196} y={170} s={.92} oreja="cucho" /></>],
   'bienestar-y-salud': ['0 0 400 330', <>
     <path className="d-acento" d="M0 312H400V330H0Z" />
     <Cola d="236,76 272,40 306,40" />
@@ -81,15 +83,15 @@ const escenas = {
     <Pata d="122,216 60,232 34,290 10,290" w={34} /><Pata d="144,216 98,262 62,300" w={34} />
     <polyline className="d-linea" strokeWidth={74} points="98,214 236,146" /><Corte d="120,140 220,240" />
     <Pata d="236,158 320,178 366,140" /><Pata d="222,170 296,216 348,196" />
-    <Cabeza x={234} y={122} r={-8} /></>],
+    <Cabeza x={234} y={122} r={-8} oreja="cucho" /></>],
   /* Lugares y comunidad */
   cucha: ['0 0 400 400', <>
     <path className="d-pelo" d="M20 400V186L200 6 380 186V400Z" />
     <path className="d-fondo" d="M84 206H316V400H84Z" />
     <path className="d-acento" d="M84 206H316V226H84ZM84 234H316V254H84ZM84 262H316V282H84Z" />
-    <Cabeza x={186} y={388} s={.98} /></>],
+    <Cabeza x={186} y={366} s={.98} /><Pata d="180,378 180,400" w={56} /></>],
   ronda: ['0 0 640 360', <>
-    <Tirando /><g transform="translate(640 0) scale(-1 1)"><Tirando /></g>
+    <Tirando oreja="cucha" /><g transform="translate(640 0) scale(-1 1)"><Tirando oreja="cucho" /></g>
     <path className="d-acento" d="M280 158H308L320 170 332 158H360V176H338L320 194 302 176H280Z" /></>],
   profe: ['0 0 400 400', <>
     <Cola d="150,292 96,292 70,262" />
@@ -97,10 +99,10 @@ const escenas = {
     <path className="d-pelo" d="M136 176H234L230 326H146Z" /><Corte d="120,200 240,320" />
     <Pata d="152,196 94,242 130,290" /><Pata d="220,196 264,262 316,240" />
     <path className="d-acento d-borde" d="M286 172H354V262H286Z" /><path className="d-corte" d="M300 194H340M300 214H340M300 234H324" strokeWidth="6" />
-    <Cabeza x={182} y={158}><path className="d-acento d-borde" d="M92-36H126V-10H110L92-26Z" /></Cabeza></>],
+    <Cabeza x={182} y={158} oreja="cucho"><path className="d-acento d-borde" d="M92-36H126V-10H110L92-26Z" /></Cabeza></>],
   cuchame: ['0 0 400 400', <>
     <path className="d-pelo" d="M40 400V330L84 286H190L216 330V400Z" /><Corte d="60,290 180,410" />
-    <Cabeza x={128} y={286} r={-14} s={1.75} boca="abierta" oreja={false}><path className="d-aro" d="M-22-50V-78L-8-92H24L34-82" /><path className="d-acento d-borde" d="M-50-66H-2V-32L-14-20H-50Z" /><path className="d-corte" d="M-38-54V-32" strokeWidth="6" /></Cabeza>
+    <Cabeza x={128} y={286} r={-14} s={1.75} boca="abierta" oreja="no"><path className="d-aro" d="M-22-50V-78L-8-92H24L34-82" /><path className="d-acento d-borde" d="M-50-66H-2V-32L-14-20H-50Z" /><path className="d-corte" d="M-38-54V-32" strokeWidth="6" /></Cabeza>
     <path className="d-acento" d="M306 200H370V270L354 286H322L306 270Z" /><path className="d-corte" d="M306 226H338M306 248H338" strokeWidth="6" />
     <path className="d-pelo" d="M330 286H346V384H376V400H300V384H330Z" /></>],
   /* Momentos */
@@ -111,7 +113,7 @@ const escenas = {
   hueso: ['0 0 400 400', <>
     <Sentado />
     <path className="d-acento" transform="translate(6 6)" d="M252 114H280L290 128H330L340 114H372V136L362 146 372 156V178H340L330 164H290L280 178H252V156L262 146 252 136Z" />
-    <Cabeza x={190} y={168} /></>],
+    <Cabeza x={190} y={168} oreja="cucho" /></>],
   pata: ['0 0 400 400', <>
     <Sentado mano={false} /><Cabeza x={190} y={168} r={-6} />
     <g className="d-saludo"><Pata d="212,236 296,250 330,190" /><path className="d-acento" d="M318 168 350 186 362 164 330 146Z" /></g></>],
@@ -120,7 +122,7 @@ const escenas = {
     <Pata d="166,310 166,385 192,385" w={34} /><Pata d="228,310 228,385 260,385" w={34} />
     <Pata d="150,204 82,250 148,298" /><Pata d="244,204 312,250 246,298" />
     <path className="d-acento" d="M146 176H248L304 214 280 250 250 232V326H144V232L114 250 90 214Z" /><Corte d="130,210 260,340" />
-    <Cabeza x={194} y={160} /></>],
+    <Cabeza x={194} y={160} oreja="cucho" /></>],
   plato: ['0 0 560 230', <>
     <Cola d="60,190 20,190 6,160" />
     <path className="d-pelo" d="M40 230V166L84 122H236L270 156V230Z" /><Corte d="90,110 202,222" />

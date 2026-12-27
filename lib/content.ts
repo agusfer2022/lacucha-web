@@ -26,7 +26,7 @@ export const getProfes = (f: { sede?: SedeId; disciplina?: DisciplinaId } = {}) 
     .filter((p) => (!f.sede || p.sedes.includes(f.sede)) && (!f.disciplina || p.disciplinas.includes(f.disciplina)));
 
 export const getEpisodios = () => episodios.filter(publicable).sort((a, b) => (b.numero ?? 0) - (a.numero ?? 0));
-export const getVideosCortos = () => videosCortos.filter(publicable);
+export const getVideosCortos = (plataforma: 'instagram' | 'youtube') => videosCortos.filter((v) => publicable(v) && v.plataforma === plataforma);
 
 export const getEventos = () => {
   const lista = eventos.filter(publicable);

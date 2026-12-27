@@ -9,7 +9,7 @@ export function Foto({ img, sizes = '100vw', prioridad = false, className = '', 
   return (
     <div className={`foto ${className}`}>
       {img.src
-        ? <Image src={img.src} alt={img.alt} fill sizes={sizes} preload={prioridad} quality={82} style={{ objectPosition: img.foco }} />
+        ? <Image src={`${process.env.NEXT_PUBLIC_BASE ?? ''}${img.src}`} alt={img.alt} fill sizes={sizes} preload={prioridad} quality={82} style={{ objectPosition: img.foco }} />
         : <div className="ph" aria-hidden><IconoFoto strokeWidth={1.25} /></div>}
       {children}
     </div>

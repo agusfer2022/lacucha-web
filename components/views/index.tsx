@@ -8,9 +8,10 @@ import { Banda } from '@/components/ui/Banda';
 import { Encendido } from '@/components/ui/Encendido';
 import { Dibujo } from '@/components/ui/Dibujo';
 import { Boton, Cabecera, Corte, Enlace, Foto, JsonLd } from '@/components/ui';
-import { CierreCta, Episodios, Comunidad, CuchameIntro, DosSedes, Equipo, EventosIntro, FichaProfe, FichaRemera, FilaEvento, Galeria, Horarios, PanelesDisciplinas, Preguntas, PrimeraVez, RemerasIntro, SinEventos } from '@/components/sections';
+import { CierreCta, Episodios, Comunidad, CuchameIntro, DosSedes, Equipo, EventosIntro, FichaProfe, FichaRemera, FichaVideo, FilaEvento, Galeria, Horarios, PanelesDisciplinas, Preguntas, PrimeraVez, RemerasIntro, SinEventos } from '@/components/sections';
 import { DirectorioBeneficios } from '@/components/sections/DirectorioBeneficios';
 import { FormularioContacto } from '@/components/forms/FormularioContacto';
+import { Tira } from '@/components/media/Tira';
 import { Mapa } from '@/components/media/Mapa';
 
 const getRubros = () => [...new Set(getBeneficios().map((b) => b.categoria))];
@@ -49,7 +50,7 @@ export function Inicio() {
 
       <section className="tinta pt-[var(--aire)]">
         <div className="caja titulo-fila">
-          <h2 className="t-xl"><b>Cuatro formas</b> de entrenar.</h2>
+          <div><h2 className="t-xl"><b>Cuatro formas</b> de entrenar.</h2><p className="t-lead mt-6 max-w-2xl">Cucho y Cucha te muestran cada una. Elegí la que va con vos.</p></div>
           <Enlace href="/entrenamiento">Compará las disciplinas</Enlace>
         </div>
         <PanelesDisciplinas />
@@ -79,7 +80,7 @@ export function Nosotros() {
   return (
     <>
       <Cabecera larga dibujo="cucha" titulo="Entrenar va a ser la excusa" bajada="Somos un espacio de calistenia y fuerza. Nuestro principal objetivo es que tengas ganas de entrenar." />
-      <section className="tinta"><Foto img={fotos.salon} className="h-[60vw] max-h-[46rem]" prioridad /></section>
+      <section className="tinta"><Foto img={fotos.salon} className="aspect-[1.4] md:aspect-[2000/975]" prioridad /></section>
       <section className="sec blanco"><div className="caja">
         <div className="manifiesto">
           <h2 className="t-xl">Todo empezó en un <b>garage.</b></h2>
@@ -130,6 +131,12 @@ export function Entrenamiento() {
           ))}
         </ul>
       </div></section>
+      <section className="tinta sec">
+        <Tira etiqueta="Videos de ejercicios" encabezado={<div><h2 className="t-xl">Mirá <b>cómo se hace.</b></h2><p className="t-lead mt-6 max-w-2xl">Ejercicios explicados en nuestro canal, grabados en La Cucha.</p></div>}>
+          {getVideosCortos('youtube').map((v) => <li key={v.id} className="tira-reel"><FichaVideo v={v} /></li>)}
+        </Tira>
+        <div className="caja mt-8"><Boton href={`${site.youtube}/shorts`} tono="blanco">Ver todos en YouTube</Boton></div>
+      </section>
       <CierreCta />
     </>
   );
@@ -174,12 +181,12 @@ export function SedeVista({ s }: { s: Sede }) {
   const c = canal(s, mensajePrueba(s));
   const profes = getProfes({ sede: s.id });
   const otra = getSedes().find((x) => x.id !== s.id)!;
-  const equipamiento = [fotos.salon, fotos.equipamiento, fotos.anillas];
+  const equipamiento = [fotos.equipamiento, fotos.anillas, fotos.acondicionamiento];
   return (
     <>
       <JsonLd data={sedeJsonLd(s)} />
       <Cabecera fondo={s.id === 'florida' ? 'tinta' : 'pared'} titulo={s.nombre} bajada={s.intro} />
-      <Foto img={s.fotos[0] ?? { alt: `La entrada o el salón de ${s.nombre}` }} prioridad className="h-[48vw] max-h-[42rem]" />
+      {s.fotos[0] && <Foto img={s.fotos[0]} prioridad className="h-[48vw] max-h-[42rem]" />}
       <section className="sec blanco"><div className="caja dos">
         <div className="grid content-start gap-8">
           <h2 className="t-l">Visitanos</h2>
@@ -238,7 +245,7 @@ export function Profes() {
 /* ═════════ Cuchame ═════════ */
 export function Cuchame() {
   const eps = getEpisodios();
-  const videos = getVideosCortos();
+  const videos = getVideosCortos('instagram');
   const invitados = eps.filter((e) => e.invitado);
   return (
     <>
@@ -252,12 +259,8 @@ export function Cuchame() {
       </div></section>
       <section className="sec blanco" id="reels"><div className="caja">
         <h2 className="t-xl mb-10">Reels y <b>videos.</b></h2>
-        {videos.length > 0 ? <div className="reels">{videos.map((v) => (
-          <a className="reel tinta" key={v.id} href={v.url} target="_blank" rel="noopener">{v.miniatura && <span className="absolute inset-0 -z-10"><Foto img={v.miniatura} className="h-full" sizes="25vw" /></span>}<span><strong className="block">{v.titulo}</strong>{v.categoria}</span></a>
-        ))}</div> : <>
-          <div className="reels">{['Reel de técnica', 'Reel de comunidad', 'Recorte de Cuchame', 'Reel de un evento'].map((alt) => <Foto key={alt} className="reel" img={{ alt }} />)}</div>
-          <div className="mt-8"><Boton href={`${site.instagram.url}reels/`} tono="tinta">Ver los Reels en Instagram</Boton></div>
-        </>}
+        <div className="reels">{videos.map((v) => <FichaVideo key={v.id} v={v} />)}</div>
+        <div className="mt-8"><Boton href={`${site.instagram.url}reels/`} tono="tinta">Ver los Reels en Instagram</Boton></div>
       </div></section>
       {invitados.length > 0 && <section className="tinta sec" id="invitados"><div className="caja dos">
         <h2 className="t-xl">Pasaron <b>por acá.</b></h2>
