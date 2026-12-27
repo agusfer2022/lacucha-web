@@ -90,6 +90,14 @@ export function Animaciones() {
     };
   }, [ruta]);
 
+  // En pantallas táctiles, la foto de cada sede aparece cuando pasa por el centro.
+  useEffect(() => {
+    if (!matchMedia('(hover: none)').matches) return;
+    const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('activa', e.isIntersecting)), { rootMargin: '-50% 0px -50% 0px' });
+    document.querySelectorAll('.sede').forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [ruta]);
+
   // Cortina diagonal al cambiar de página. No aparece en la primera carga.
   return paso.n > 0 ? <div key={paso.n} className="cortina" aria-hidden /> : null;
 }
