@@ -26,7 +26,9 @@ De Awwwards se leyeron además la primera página de Deportes y la de Eventos. P
 
 ## Reglas de movimiento
 
-1. Cada cosa aparece una vez. Los párrafos no se animan.
-2. Nada se mueve solo: la franja y la frase avanzan con el scroll.
-3. Con "reducir movimiento" activado no hay animaciones.
-4. El menú dice qué hay en cada sección, porque nombres como Cuchame no se entienden solos.
+1. Todo entra una sola vez, al llegar con el scroll, y los hermanos entran escalonados. Las recetas están en `components/ui/Animaciones.tsx`.
+2. Las entradas duran entre medio segundo y un segundo. El titular de la portada se ve desde el primer momento.
+3. Nada se mueve solo: las franjas, la frase, la barra de avance y el fondo de la portada siguen al scroll.
+4. Al cambiar de página pasa una cortina diagonal que no bloquea los clics.
+5. Con "reducir movimiento" activado no hay animaciones, y sin JavaScript todo se ve igual.
+6. El menú dice qué hay en cada sección, porque nombres como Cuchame no se entienden solos.

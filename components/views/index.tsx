@@ -104,6 +104,7 @@ export function Nosotros() {
           <li><strong>Disfrutarlo es parte del plan.</strong> Lo que te gusta, lo sostenés.</li>
         </ul>
       </div></section>
+      <Banda texto={site.lemaSecundario} />
       <Comunidad titulo="Así se ve un día cualquiera." bajada="Fierros, anillas, charla entre series y alguien que siempre te pide una más." />
       <Equipo />
       <CierreCta />
@@ -241,7 +242,7 @@ export function Cuchame() {
   return (
     <>
       <header className="rojo cab overflow-hidden">
-        <h1 className="caja"><span className="t-poster cuchame-titulo block" style={{ animation: 'none' }}>Cuchame</span></h1>
+        <h1 className="caja"><span className="t-poster cuchame-titulo block">Cuchame</span></h1>
         <p className="caja t-l mt-8 lg:mt-12"><span className="block max-w-4xl">Escuchá, mirá y conocé otra parte de La Cucha.</span></p>
       </header>
       <section className="sec tinta" id="episodios"><div className="caja">
