@@ -1,5 +1,5 @@
-:HL["/lacucha-web/_next/static/chunks/36h6ygpocuag2.css","style"]
+:HL["/lacucha-web/_next/static/chunks/3-dd94w3w99xv.css","style"]
 :HL["/lacucha-web/logos/isotipo-blanco.svg","image"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"pIRCsyyAK2NRjuT6fhXef","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"I8J27pk5jgGroKtuMz4Ep","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
