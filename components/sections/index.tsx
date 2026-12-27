@@ -1,15 +1,15 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import type { Disciplina, Episodio, Evento, Imagen, Profe, Remera, Sede, VideoCorto } from '@/data/types';
+import type { Disciplina, Evento, Imagen, Profe, Remera, Sede, VideoCorto } from '@/data/types';
 import { fotos } from '@/data/images';
 import { site } from '@/data/site';
 import { getDisciplinas, getEpisodios, getEventos, getSede, getSedes } from '@/lib/content';
 import { ImagenPrenda } from '@/components/sections/Tienda';
+import { Podcast } from '@/components/sections/Podcast';
 import { Dibujo } from '@/components/ui/Dibujo';
 import { Boton, Enlace, Foto } from '@/components/ui';
 import { Play, Plus } from '@/components/ui/iconos';
 import { Tira } from '@/components/media/Tira';
-import { VideoYouTube } from '@/components/media/VideoYouTube';
 
 /* ───────── Disciplinas ───────── */
 export function PanelesDisciplinas({ lista = getDisciplinas() }: { lista?: Disciplina[] }) {
@@ -143,37 +143,15 @@ export function Equipo() {
 }
 
 /* ───────── Cuchame ───────── */
-export function Episodios({ lista = getEpisodios() }: { lista?: Episodio[] }) {
-  return (
-    <ul className="episodios">
-      {lista.map((e, i) => (
-        <li key={e.id} id={e.id} className="episodio">
-          {e.youtubeId && <VideoYouTube id={e.youtubeId} titulo={`${e.titulo}, con ${e.invitado}`} portada={e.miniatura} />}
-          <div className={i ? 'mt-4' : ''}>
-            <h3 className={i ? 't-m' : 't-l'}>{e.invitado ?? e.titulo}</h3>
-            {e.invitado && <p className={i ? '' : 't-lead mt-2'}>{e.titulo}</p>}
-            {e.descripcion && <p className="mt-2">{e.descripcion}</p>}
-            {e.duracion && <p className="t-chico mt-1">{[e.fecha && fechaLarga(e.fecha), duracion(e.duracion)].filter(Boolean).join(', ')}</p>}
-            {e.youtubeId && <Enlace href={`https://www.youtube.com/watch?v=${e.youtubeId}`}>Ver en YouTube</Enlace>}
-          </div>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-const duracion = (d: string) => { const p = d.split(':').map(Number); return p.length === 3 ? `${p[0]} h ${p[1]} min` : `${p[0]} min`; };
-
 export function CuchameIntro() {
   return (
-    <section className="rojo sec overflow-hidden">
-      <p className="caja t-poster cuchame-titulo" aria-hidden>Cuchame</p>
-      <div className="caja mt-10 lg:mt-16">
-        <div className="titulo-fila">
+    <section className="pared sec cuchame-intro">
+      <div className="caja"><p className="t-poster cuchame-titulo" aria-hidden>Cuchame</p>
+        <div className="titulo-fila mt-8 lg:mt-12">
           <h2 className="t-l max-w-4xl"><span className="sr-only">Cuchame. </span>Una comunidad que también se cuenta.</h2>
-          <Boton href="/cuchame" tono="tinta">Explorá Cuchame</Boton>
+          <Boton href="/cuchame" tono="tinta">Todos los capítulos</Boton>
         </div>
-        <Episodios lista={getEpisodios().slice(0, 4)} />
+        <Podcast lista={getEpisodios().slice(0, 5)} titulo="Los últimos capítulos" />
       </div>
     </section>
   );
@@ -239,10 +217,10 @@ export const FichaRemera = ({ r }: { r: Remera }) => (
 );
 
 export const TiendaIntro = () => (
-  <section className="pared sec tienda-intro">
+  <section className="papel sec tienda-intro">
     <div className="caja">
       <div><h2 className="t-xl">La Cucha se lleva <b>puesta.</b></h2><p className="t-lead">Remeras, buzos, shorts, medias. Armá tu conjunto y consultanos.</p><Boton href="/tienda" tono="tinta">Entrá a la tienda</Boton></div>
-      <div className="percha" aria-hidden>{(['musculosa', 'buzo', 'short'] as const).map((p, i) => <ImagenPrenda key={p} prenda={p} color={i === 1 ? 'negro' : 'crudo'} />)}</div>
+      <div className="percha" aria-hidden>{(['musculosa', 'buzo', 'short'] as const).map((p, i) => <ImagenPrenda key={p} prenda={p} color={i === 1 ? 'negro' : 'naranja'} />)}</div>
     </div>
   </section>
 );

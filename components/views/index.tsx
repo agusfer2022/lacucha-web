@@ -10,7 +10,8 @@ import { Banda } from '@/components/ui/Banda';
 import { Encendido } from '@/components/ui/Encendido';
 import { Dibujo } from '@/components/ui/Dibujo';
 import { Boton, Cabecera, Corte, Enlace, Foto, JsonLd } from '@/components/ui';
-import { CierreCta, Episodios, Comunidad, CuchameIntro, DosSedes, Equipo, EventosIntro, FichaProfe, FichaRemera, FichaVideo, FilaEvento, Galeria, Horarios, PanelesDisciplinas, Preguntas, PrimeraVez, TiendaIntro, SinEventos } from '@/components/sections';
+import { CierreCta, Comunidad, CuchameIntro, DosSedes, Equipo, EventosIntro, FichaProfe, FichaRemera, FichaVideo, FilaEvento, Galeria, Horarios, PanelesDisciplinas, Preguntas, PrimeraVez, TiendaIntro, SinEventos } from '@/components/sections';
+import { Podcast } from '@/components/sections/Podcast';
 import { DirectorioBeneficios } from '@/components/sections/DirectorioBeneficios';
 import { FormularioContacto } from '@/components/forms/FormularioContacto';
 import { Tira } from '@/components/media/Tira';
@@ -249,26 +250,22 @@ export function Profes() {
 export function Cuchame() {
   const eps = getEpisodios();
   const videos = getVideosCortos('instagram');
-  const invitados = eps.filter((e) => e.invitado);
   return (
     <>
-      <header className="rojo cab cab-cuchame">
+      <header className="pared cab cab-cuchame">
         <h1 className="caja"><span className="t-poster cuchame-titulo block">Cuchame</span></h1>
         <div className="caja mt-8 lg:mt-12 grid items-end gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]"><p className="t-l max-w-3xl md:pb-16 bajada-cuchame">Escuchá, mirá y conocé otra parte de La Cucha.</p><Dibujo nombre="cuchame" /></div>
       </header>
-      <section className="sec tinta" id="episodios"><div className="caja">
-        <div className="titulo-fila"><h2 className="t-xl">El <b>podcast.</b></h2><Boton href={site.youtube} tono="blanco">Suscribite en YouTube</Boton></div>
-        {eps.length > 0 ? <Episodios lista={eps} /> : <p className="t-lead max-w-2xl">Estamos subiendo los episodios a esta página. Mientras tanto, los encontrás en Instagram.</p>}
+      <Banda texto="Escuchá, mirá, cuchá" tono="tinta" />
+      <section className="sec pared" id="episodios"><div className="caja">
+        <div className="titulo-fila"><h2 className="t-xl">El último <b>y los demás.</b></h2><Boton href={site.youtube} tono="tinta">Suscribite en YouTube</Boton></div>
+        <Podcast lista={eps} />
       </div></section>
-      <section className="sec blanco" id="reels"><div className="caja">
+      <section className="sec tinta" id="reels"><div className="caja">
         <h2 className="t-xl mb-10">Reels y <b>videos.</b></h2>
         <div className="reels">{videos.map((v) => <FichaVideo key={v.id} v={v} />)}</div>
-        <div className="mt-8"><Boton href={`${site.instagram.url}reels/`} tono="tinta">Ver los Reels en Instagram</Boton></div>
+        <div className="mt-8"><Boton href={`${site.instagram.url}reels/`} tono="blanco">Ver los Reels en Instagram</Boton></div>
       </div></section>
-      {invitados.length > 0 && <section className="tinta sec" id="invitados"><div className="caja dos">
-        <h2 className="t-xl">Pasaron <b>por acá.</b></h2>
-        <ul className="lista">{invitados.map((e) => <li key={e.id}><h3 className="t-l"><a className="hover:underline" href={`#${e.id}`}>{e.invitado}</a></h3><p>{e.temas.join(', ')}</p></li>)}</ul>
-      </div></section>}
       <CierreCta />
     </>
   );

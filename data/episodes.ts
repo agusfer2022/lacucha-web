@@ -6,15 +6,15 @@ const portada = (n: number) => ({ src: `/fotos/cuchame-${n}.webp`, alt: '' });
 
 /** Del más nuevo al más viejo. Falta la fecha de publicación de cada uno. */
 export const episodios: Episodio[] = [
-  { ...base, id: 'cuchame-8', numero: 8, miniatura: portada(8), titulo: 'Producción y cultura', invitado: 'Pablo Antonietti (Panto)', temas: ['Producción', 'Cultura'], youtubeId: '4hyU32kKweg', duracion: '1:14:20' },
-  { ...base, id: 'cuchame-7', numero: 7, miniatura: portada(7), titulo: 'Creatividad y expresión', invitado: 'Moro', temas: ['Creatividad', 'Expresión'], youtubeId: 'O9RDwSK6gP8', duracion: '1:01:22' },
-  { ...base, id: 'cuchame-6', numero: 6, miniatura: portada(6), titulo: 'Música, edición nocturna', invitado: 'Paco Leiva', temas: ['Música'], youtubeId: 'KfXb0gPywio', duracion: '1:05:58' },
-  { ...base, id: 'cuchame-5', numero: 5, miniatura: portada(5), titulo: 'Escritura y comunicación', invitado: 'Verónica Cassia', temas: ['Escritura', 'Comunicación'], youtubeId: '8yRHQDxNWz0', duracion: '57:19' },
-  { ...base, id: 'cuchame-4', numero: 4, miniatura: portada(4), titulo: 'Danza y mentalidad', invitado: 'Sofya Gorsd', temas: ['Danza', 'Mentalidad'], youtubeId: 'bhPD35bU1Lo', duracion: '1:20:59' },
-  { ...base, id: 'cuchame-3', numero: 3, miniatura: portada(3), titulo: 'Nutrición y sustentabilidad', invitado: 'Guido Danielli', temas: ['Nutrición', 'Sustentabilidad'], youtubeId: 'bUvdvcGk-ZA', duracion: '1:02:54' },
-  { ...base, id: 'cuchame-2', numero: 2, miniatura: portada(2), titulo: 'Biotecnología y emprendimiento', invitado: 'Carola Campanelli', temas: ['Biotecnología', 'Emprendimiento'], youtubeId: 'GPkHX5HN1_w', duracion: '41:56' },
-  { ...base, id: 'cuchame-1', numero: 1, miniatura: portada(1), titulo: 'Trekking y fotografía', invitado: 'Patricio Albamonte', temas: ['Trekking', 'Fotografía'], youtubeId: 'XvHSLcSiCHQ', duracion: '1:08:51' },
-  { ...base, id: 'cuchame-0', numero: 0, miniatura: portada(0), titulo: 'Que lo perfecto no quite lo bueno', invitado: 'Chino y Nacho', temas: ['El comienzo'], youtubeId: 'H94L5Oaw6O0', duracion: '58:46' },
+  { ...base, id: 'cuchame-8', numero: 8, miniatura: portada(8), frase: 'Cuando uno se pone muy obsesivo con algo pierde mucha perspectiva', titulo: 'Producción y cultura', invitado: 'Pablo Antonietti (Panto)', temas: ['Producción', 'Cultura'], youtubeId: '4hyU32kKweg', duracion: '1:14:20' },
+  { ...base, id: 'cuchame-7', numero: 7, miniatura: portada(7), frase: 'La intuición se siente como cuando escuchás tu nombre y te das vuelta', titulo: 'Creatividad y expresión', invitado: 'Moro', temas: ['Creatividad', 'Expresión'], youtubeId: 'O9RDwSK6gP8', duracion: '1:01:22' },
+  { ...base, id: 'cuchame-6', numero: 6, miniatura: portada(6), frase: 'Le enseñé a tocar canciones de Soda Stereo a acróbatas rusos', titulo: 'Música, edición nocturna', invitado: 'Paco Leiva', temas: ['Música'], youtubeId: 'KfXb0gPywio', duracion: '1:05:58' },
+  { ...base, id: 'cuchame-5', numero: 5, miniatura: portada(5), frase: 'Antes las mujeres usaban seudónimos masculinos para poder publicar', titulo: 'Escritura y comunicación', invitado: 'Verónica Cassia', temas: ['Escritura', 'Comunicación'], youtubeId: '8yRHQDxNWz0', duracion: '57:19' },
+  { ...base, id: 'cuchame-4', numero: 4, miniatura: portada(4), frase: 'Desde que pasó lo de mi mamá, la vida me obligó a pensar todo preguntándome: ¿para qué?', titulo: 'Danza y mentalidad', invitado: 'Sofya Gorsd', temas: ['Danza', 'Mentalidad'], youtubeId: 'bhPD35bU1Lo', duracion: '1:20:59' },
+  { ...base, id: 'cuchame-3', numero: 3, miniatura: portada(3), frase: 'El veganismo no es un juego en el que si comés 🥩 perdés', titulo: 'Nutrición y sustentabilidad', invitado: 'Guido Danielli', temas: ['Nutrición', 'Sustentabilidad'], youtubeId: 'bUvdvcGk-ZA', duracion: '1:02:54' },
+  { ...base, id: 'cuchame-2', numero: 2, miniatura: portada(2), frase: 'Creamos colorantes a partir de la 💩 de bacterias', titulo: 'Biotecnología y emprendimiento', invitado: 'Carola Campanelli', temas: ['Biotecnología', 'Emprendimiento'], youtubeId: 'GPkHX5HN1_w', duracion: '41:56' },
+  { ...base, id: 'cuchame-1', numero: 1, miniatura: portada(1), frase: 'Pensamos que era el sendero, pero era el camino que usaban las cabras', titulo: 'Trekking y fotografía', invitado: 'Patricio Albamonte', temas: ['Trekking', 'Fotografía'], youtubeId: 'XvHSLcSiCHQ', duracion: '1:08:51' },
+  { ...base, id: 'cuchame-0', numero: 0, miniatura: portada(0), frase: 'De amigos a socios, de socios a hermanos', titulo: 'Que lo perfecto no quite lo bueno', invitado: 'Chino y Nacho', temas: ['El comienzo'], youtubeId: 'H94L5Oaw6O0', duracion: '58:46' },
 ];
 
 const ig = (codigo: string, titulo: string, categoria: string): VideoCorto => ({

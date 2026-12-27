@@ -87,6 +87,8 @@ export interface Episodio extends Verificable {
   titulo: string;
   invitado?: string;
   descripcion?: string;
+  /** Frase del invitado, como figura en la portada del episodio. */
+  frase?: string;
   temas: string[];
   /** ISO yyyy-mm-dd */
   fecha?: string;
