@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import type { Disciplina, DisciplinaId, Episodio, Evento, Imagen, Profe, Remera, Sede, VideoCorto } from '@/data/types';
+import type { Disciplina, Episodio, Evento, Imagen, Profe, Remera, Sede, VideoCorto } from '@/data/types';
 import { fotos } from '@/data/images';
 import { site } from '@/data/site';
 import { getDisciplinas, getEpisodios, getEventos, getRemeras, getSede, getSedes } from '@/lib/content';
@@ -11,13 +11,11 @@ import { Tira } from '@/components/media/Tira';
 import { VideoYouTube } from '@/components/media/VideoYouTube';
 
 /* ───────── Disciplinas ───────── */
-const fondoPanel: Record<DisciplinaId, string> = { acondicionamiento: 'tinta', calistenia: 'pared', 'bienestar-y-salud': 'rojo', 'preparacion-fisica': 'gris' };
-
 export function PanelesDisciplinas({ lista = getDisciplinas() }: { lista?: Disciplina[] }) {
   return (
     <div className="paneles">
       {lista.map((d) => (
-        <article className={`panel ${fondoPanel[d.id]}`} key={d.id}>
+        <article className="panel papel" key={d.id}>
           <Dibujo nombre={d.id} />
           <div className="panel-txt">
             <h3 className="t-l"><Link href={`/entrenamiento/${d.id}`}>{d.nombre}</Link></h3>

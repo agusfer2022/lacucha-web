@@ -80,6 +80,7 @@
   .ph svg { width: clamp(2rem, 14%, 4.5rem); height: auto; }
   .tinta .ph, .pieza-a .ph { background: linear-gradient(160deg, #454240, #35322f); color: #625e5a; }
   .hero .ph svg, .equipo .ph svg { display: none; }
+  .papel { background: #f6f1e6; color: var(--color-tinta); }
   .gris { background: #efeeec; color: var(--color-tinta); }
 
   /* Etiqueta: retoma las piezas de Instagram de la marca */
@@ -185,7 +186,7 @@
   @media (min-width: 48rem) { .garage { grid-template-columns: 1fr 1.35fr 1.8fr; } .garage li { border: 0; padding: 1.5rem 2rem 0 0; align-content: start; } .garage li + li { border-left: 1px solid var(--color-cemento); padding-left: 2rem; } }
 
   /* ───────── Disciplinas: paneles que se abren ───────── */
-  .paneles { display: grid; gap: 3px; }
+  .paneles { display: grid; gap: 4px; background: var(--color-tinta); } .panel { transition: background .3s; } .panel:is(:hover, :focus-within) { background: var(--color-pared); }
   .panel { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-content: end; overflow: hidden; isolation: isolate; }
   .panel .dibujo { height: 24rem; padding: 2rem var(--gut) 0; }
   .panel-txt { padding: 1.5rem var(--gut); }
@@ -193,8 +194,8 @@
   .panel p { margin-top: .6rem; max-width: 30rem; }
   @media (min-width: 64rem) {
     .paneles { display: flex; height: min(44rem, 82svh); }
-    .panel { flex: 1 1 0; min-width: 0; min-height: 0; transition: flex-grow .65s var(--ease); }
-    .panel-txt { padding: 1.75rem; } .panel .dibujo { height: min(30rem, 56svh); padding: 0 1.25rem; }
+    .panel { flex: 1 1 0; min-width: 0; min-height: 0; transition: flex-grow .65s var(--ease), background .3s; }
+    .panel-txt { padding: 1.75rem; } .panel .dibujo { height: min(30rem, 56svh); padding: 1.25rem 1.25rem 0; }
     .panel .panel-mas { width: 24rem; min-height: 9.5rem; opacity: 0; transition: opacity .25s; }
     .panel h3 { font-size: clamp(1.05rem, 1.35vw, 1.6rem); font-stretch: 100%; }
     .paneles:not(:hover, :focus-within) .panel:first-child, .panel:hover, .panel:focus-within { flex-grow: 2.5; }
@@ -311,35 +312,21 @@
   .banda span { padding-right: .7em; }
 
   .encendido { font-weight: 800; font-stretch: 108%; font-size: clamp(2rem, 6vw, 6rem); line-height: 1.02; letter-spacing: -.03em; text-wrap: balance; }
-  .pasos { display: grid; gap: 2rem; } .pasos li { display: grid; grid-template-columns: 5.5rem 1fr; column-gap: 1.25rem; border-top: 2px solid; padding-top: 1.25rem; align-content: start; }
-  .pasos .dibujo { grid-row: span 2; width: 5.5rem; } .pasos p { grid-column: 2; margin-top: .35rem; }
+  .pasos { display: grid; gap: 2rem; } .pasos li { display: grid; grid-template-columns: 7rem 1fr; grid-template-rows: auto 1fr; column-gap: 1.25rem; border-top: 2px solid; padding-top: 1.25rem; align-content: start; }
+  .con-dibujo .dibujo { width: min(60%, 20rem); margin-top: 2.5rem; border-bottom: 4px solid; }
+  .pasos .dibujo { grid-row: span 2; width: 7rem; height: 7rem; } .pasos p { grid-column: 2; margin-top: .35rem; }
   @media (min-width: 64rem) { .pasos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
   /* ───────── Dibujos (components/ui/Dibujo.tsx) ───────── */
-  .dibujo { display: block; width: 100%; height: auto; overflow: hidden; }
-  /* Colores de Cucho y Cucha según la sección. El 2 es el lado en sombra. */
-  :root, .blanco, .gris, .tinta { --cucho: #f0522b; --cucho2: #c43c17; --cucha: #fff; --cucha2: #cfcac5; --eq: #fff; --eq2: #cfcac5; --acento: #f0522b; --acento2: #c43c17; }
-  :root, .blanco, .gris { --cucha: #0d0b0b; --cucha2: #332c29; --eq: #0d0b0b; --eq2: #332c29; --short: #0d0b0b; --short2: #332c29; --solido: #0d0b0b; }
-  .tinta { --short: #463e3a; --short2: #2f2926; --solido: #fff; }
-  .pared, .rojo { --cucho: #0d0b0b; --cucho2: #332c29; --cucha: #fff; --cucha2: #cfcac5; --eq: #0d0b0b; --eq2: #332c29; --acento: #0d0b0b; --acento2: #332c29; --short: #0d0b0b; --short2: #332c29; --solido: #0d0b0b; }
-  .rojo { --eq: #fff; --eq2: #cfcac5; }
-  :root, .blanco { --fondo: #fff; } .gris { --fondo: #efeeec; } .tinta { --fondo: var(--color-tinta); } .pared { --fondo: var(--color-pared); } .rojo { --fondo: var(--color-rojo); }
-  .d-cucho { --pelo: var(--cucho); --pelo2: var(--cucho2); --ropa: #fff; --ropa2: #cfcac5; --oreja: #0d0b0b; --oreja2: #0d0b0b; --ojo: #fff; --pupila: #0d0b0b; }
-  .d-cucha { --pelo: var(--cucha); --pelo2: var(--cucha2); --ropa: var(--acento); --ropa2: var(--acento2); --oreja: var(--acento); --oreja2: var(--acento2); --ojo: #0d0b0b; --pupila: #0d0b0b; }
-  .dibujo { --hocico: #fff; --hocico2: #dcd7d2; --claro: #fff; --claro2: #cfcac5; }
-  :is(.blanco, .gris) > .dibujo, :is(.blanco, .gris) .caja .dibujo { --claro: #0d0b0b; --claro2: #332c29; }
-  :is(.blanco, .gris) .d-cucho { --ropa: #0d0b0b; --ropa2: #332c29; }
-  :is(.blanco, .gris) .d-cucha { --ojo: #fff; --pupila: #0d0b0b; } 
-  .d-sombra { --pelo: var(--pelo2); --ropa: var(--ropa2); --oreja: var(--oreja2); --hocico: var(--hocico2); --eq: var(--eq2); --acento: var(--acento2); --short: var(--short2); }
-  .f-pelo { fill: var(--pelo); } .f-hocico { fill: var(--hocico); } .f-ropa { fill: var(--ropa); } .f-short { fill: var(--short); } .f-eq { fill: var(--eq); } .f-acento { fill: var(--acento); } .f-oreja { fill: var(--oreja); } .f-ojo { fill: var(--ojo); } .f-pupila { fill: var(--pupila); } .f-fondo { fill: var(--fondo); } .f-solido { fill: var(--solido); }
-  .f-tinta { fill: #0d0b0b; } .f-papel, .f-brillo { fill: #fff; } .f-claro { fill: var(--claro); } .d-sombra .f-claro { fill: var(--claro2); }
-  .f-borde { stroke: var(--fondo); stroke-width: 7; paint-order: stroke; }
-  .l-fondo, .l-tinta { fill: none; stroke: var(--fondo); } .l-tinta { stroke: #0d0b0b; }
-  .d-orejas { transform-box: fill-box; transform-origin: 80% 20%; }
-  .dibujo:not(.espera) .d-orejas, a:hover .d-orejas, .panel:hover .d-orejas { animation: oreja .2s .7s 5 alternate ease-in-out; }
-  .dibujo:not(.espera) .d-saludo { animation: saludo .3s .8s 5 alternate ease-in-out; transform-origin: 100px 10px; }
-  @keyframes oreja { from { transform: none; } to { transform: rotate(7deg); } }
-  @keyframes saludo { to { transform: rotate(10deg); } }
+  .dibujo { display: grid; width: 100%; }
+  .dibujo img { grid-area: 1 / 1; width: 100%; height: 100%; min-height: 0; object-fit: contain; object-position: bottom; }
+  .dibujo img + img { opacity: 0; }
+  .dibujo:not(.espera) img:first-child { animation: trazo .5s 9 step-end; } .dibujo:not(.espera) img + img { animation: trazo .5s .25s 9 step-end; }
+  :is(.panel, .pasos li, .marca, .excusa, .cab-con-dibujo .caja):hover .dibujo img:first-child { animation: trazo2 .5s infinite step-end; }
+  :is(.panel, .pasos li, .marca, .excusa, .cab-con-dibujo .caja):hover .dibujo img + img { animation: trazo2 .5s .25s infinite step-end; }
+  @keyframes trazo { 0% { opacity: 1; } 50% { opacity: 0; } }
+  @keyframes trazo2 { 0% { opacity: 1; } 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .dibujo img { animation: none !important; } }
   /* Apoyados en el borde de la sección */
   .cab-con-dibujo { padding-bottom: 0; }
   .cab-con-dibujo .caja { display: grid; gap: 2rem; }

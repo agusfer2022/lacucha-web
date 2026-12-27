@@ -98,7 +98,7 @@ export function Nosotros() {
         </ul>
       </div></section>
       <section className="pared sec"><div className="caja dos">
-        <h2 className="t-xl">En qué <b>creemos.</b></h2>
+        <div className="con-dibujo"><h2 className="t-xl">En qué <b>creemos.</b></h2><Dibujo nombre="mate" /></div>
         <ul className="lista t-lead">
           <li><strong>La constancia le gana a la motivación.</strong> Venir un día sin ganas también cuenta.</li>
           <li><strong>Tu progreso se compara con vos.</strong> Con quien eras hace un mes, con nadie más.</li>
@@ -118,7 +118,7 @@ export function Nosotros() {
 export function Entrenamiento() {
   return (
     <>
-      <Cabecera larga titulo="Empezá desde donde estás" bajada="Entrenamiento semipersonalizado, con seguimiento constante y un enfoque según tus gustos y objetivos. Si nunca entrenaste, este también es tu lugar." />
+      <Cabecera larga dibujo="soga" titulo="Empezá desde donde estás" bajada="Entrenamiento semipersonalizado, con seguimiento constante y un enfoque según tus gustos y objetivos. Si nunca entrenaste, este también es tu lugar." />
       <section className="tinta"><h2 className="sr-only">Disciplinas</h2><PanelesDisciplinas /></section>
       <section className="sec blanco"><div className="caja dos">
         <h2 className="t-xl">¿Cuál va <b>con vos?</b></h2>
@@ -169,7 +169,7 @@ export function DisciplinaVista({ d }: { d: Disciplina }) {
 export function Sedes() {
   return (
     <>
-      <Cabecera titulo="Dos sedes, una cucha" larga bajada="Elegí la que te queda más cerca. La forma de entrenar es la misma en las dos." />
+      <Cabecera dibujo="correr" titulo="Dos sedes, una cucha" larga bajada="Elegí la que te queda más cerca. La forma de entrenar es la misma en las dos." />
       <h2 className="sr-only">Nuestras sedes</h2>
       <DosSedes />
       <CierreCta />
@@ -212,7 +212,7 @@ export function SedeVista({ s }: { s: Sede }) {
       </div></section>
       {profes.length > 0 && <section className="blanco pb-[var(--aire)]"><div className="caja"><h2 className="t-xl mb-10">Los profes de {s.nombre}.</h2><div className="profes">{profes.map((p) => <FichaProfe key={p.id} p={p} />)}</div></div></section>}
       <section className="blanco pb-[var(--aire)]"><div className="caja dos">
-        <h2 className="t-xl">Antes de <b>venir.</b></h2>
+        <div className="con-dibujo"><h2 className="t-xl">Antes de <b>venir.</b></h2><Dibujo nombre="duda" /></div>
         <Preguntas lista={[
           { p: '¿Tengo que tener experiencia?', r: 'No. Podés empezar desde cero: cada ejercicio tiene una versión para tu nivel.' },
           { p: '¿Cómo coordino la clase de prueba?', r: 'Completá el formulario o escribinos. Vemos juntos el día y el horario.' },
