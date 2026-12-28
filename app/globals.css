@@ -504,6 +504,15 @@
   .puesta { position: absolute; } .puesta-arriba { width: 66%; left: 3%; top: 2%; } .puesta-abajo { width: 60%; right: 2%; bottom: -1%; } .puesta-pies { width: 36%; left: 4%; bottom: 3%; }
   .conjunto-opciones { display: grid; gap: 1.75rem; align-content: center; min-width: 0; } .conjunto fieldset { display: grid; gap: .75rem; } .conjunto legend { margin-bottom: .75rem; }
   .colores { display: flex; } .colores button { width: 2.75rem; height: 2.75rem; display: grid; place-items: center; } .colores i { width: 1.6rem; height: 1.6rem; box-shadow: 0 0 0 1px #8b8681; } .colores button[aria-pressed="true"] i { box-shadow: 0 0 0 3px var(--fondo, var(--color-papel)), 0 0 0 6px var(--color-tinta); } .conjunto { --fondo: var(--color-cemento); }
+  /* Perchero: remeras colgadas, con tela en WebGL */
+  .perchero { display: grid; gap: 1.5rem; margin-top: clamp(1.75rem, 4vw, 3rem); } .colgada-escena { position: relative; height: clamp(22rem, 104vw, 40rem); }
+  .colgada-escena::before { content: ""; position: absolute; z-index: 1; inset: 0 calc(var(--fuga, 0px) * -1) auto; height: 10px; background: linear-gradient(#5a5452, var(--color-tinta) 55%); box-shadow: 0 .5rem .7rem rgb(13 11 11 / .22); pointer-events: none; }
+  .colgada-gancho { position: absolute; z-index: 1; top: 0; left: 50%; height: 7%; translate: -50% 0; overflow: visible; pointer-events: none; }
+  .colgada-pie { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.25rem; margin-top: .75rem; }
+  .colgada-pie .link { margin-right: auto; } .colgada-pie::after { content: ""; order: 1; width: 100%; } .colgada-pie .link { order: 2; }
+  .perchero-tipo { display: none; }
+  @media (max-width: 47.99rem) { .perchero-tipo { display: flex; } .colgada:not([data-visible]) { display: none; } }
+  @media (min-width: 48rem) { .perchero { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 2rem; } .colgada-escena { --fuga: 1rem; height: clamp(26rem, 44vw, 42rem); } }
   .catalogo { display: grid; gap: clamp(2.5rem, 4vw, 4rem) clamp(1rem, 2vw, 2rem); margin-top: clamp(2.5rem, 5vw, 4.5rem); }
   .prenda-foto { background: var(--color-cemento); padding: 8%; overflow: hidden; transition: background .4s; } .prenda-foto[data-color="crudo"] { background: var(--color-pared); } .prenda-foto[data-color="naranja"] { background: var(--color-tinta); }
   .prenda-real { padding: 0; aspect-ratio: 1; } .prenda-real .foto { height: 100%; }

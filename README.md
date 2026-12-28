@@ -26,3 +26,8 @@ En GitHub Pages: `scripts/publicar.sh`. Genera el sitio estático y lo sube a la
 - **No tiene seguridad real ni servidor.** Los roles son de muestra y todo se guarda en el navegador (IndexedDB). La web pública no cambia.
 - `components/admin/datos.ts` junta el contenido de `/data`, lo guarda y lo aplica. Para conectarlo de verdad hay que reemplazar `leerEstado`, `guardarEstado` y `guardarArchivo` por llamadas al servidor, y validar los permisos allá.
 - `/admin/vista` muestra las páginas reales con el borrador aplicado.
+
+## Tela en 3D
+
+`components/media/ClothImage.tsx` cuelga cualquier imagen con fondo transparente como una tela de algodón (WebGL2, sin dependencias). El uso y las props están al principio del archivo.
+Los mockups salen de `node scripts/telas.mjs`. Para usar un diseño definitivo alcanza con reemplazar `public/tienda/tela-<prenda>-<color>.webp`.

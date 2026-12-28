@@ -12,7 +12,7 @@
 | Cuchame, episodios 0 a 8 | YouTube | Verificado. Faltan fechas y descripciones |
 | 31 beneficios | Sitio anterior, transcriptos de las imágenes | Condiciones textuales. Vigencia a confirmar |
 | Martín Sampó, Ignacio Trupia, Francisco Lee | Pieza de Instagram de la marca, 2019 | Pendiente: ¿siguen en el equipo? |
-| Tienda: tipos de prenda | Pedido del equipo | Diseños y colores de muestra (`scripts/prendas.mjs`). Faltan fotos reales, talles, precios y stock |
+| Tienda: tipos de prenda | Pedido del equipo | Diseños y colores de muestra (`scripts/prendas.mjs` y `scripts/telas.mjs`, con los logos oficiales). Faltan fotos reales, talles, precios y stock |
 | Remeras de otros años | Pedido del equipo | Falta todo: fotos, años y nombres (`data/merch.ts`) |
 | Línea de tiempo | Historia ya publicada | Faltan los años, si la foto de Florida es de Florida y cuándo empezó Cuchame (`data/historia.ts`) |
 | Eventos | Sin datos | Falta |

@@ -28,3 +28,11 @@ const lugar = (id: string): Remera => ({ id, imagen: { alt: 'Remera de La Cucha'
 export const remeras: Remera[] = [
   lugar('anterior-1'), lugar('anterior-2'), lugar('anterior-3'), lugar('anterior-4'), lugar('anterior-5'), lugar('anterior-6'),
 ];
+
+/** Mockups para la tela en 3D (scripts/telas.mjs). `clips`: de dónde cuelga, en milésimos del ancho. */
+export const telas: Record<string, { clips: [number, number]; alto: number }> = {
+  remera: { clips: [385, 615], alto: 1000 },
+  musculosa: { clips: [307, 693], alto: 1120 },
+};
+/** Cuelgan las prendas con mockup, salvo que ya tengan una foto real. */
+export const cuelga = (p: Prenda) => p.id in telas && !p.foto?.src;
