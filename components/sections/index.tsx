@@ -16,7 +16,7 @@ export function PanelesDisciplinas({ lista = getDisciplinas() }: { lista?: Disci
   return (
     <div className="paneles">
       {lista.map((d) => (
-        <article className="panel papel" key={d.id}>
+        <article className="panel cemento" key={d.id}>
           <Dibujo nombre={d.id} />
           <div className="panel-txt">
             <h3 className="t-l"><Link href={`/entrenamiento/${d.id}`}>{d.nombre}</Link></h3>
@@ -71,7 +71,7 @@ const pasos = [
 
 export function PrimeraVez() {
   return (
-    <section className="papel sec"><div className="caja">
+    <section className="cemento sec"><div className="caja">
       <div className="titulo-fila"><h2 className="t-xl">Tu <b>primera vez.</b></h2><Boton href="/contacto">Reservá tu clase de prueba</Boton></div>
       <ol className="pasos">{pasos.map((p) => <li key={p.t}><Dibujo nombre={p.dibujo} /><h3 className="t-m">{p.t}</h3><p>{p.d}</p></li>)}</ol>
     </div></section>
@@ -90,7 +90,7 @@ const piezas: { img: Imagen; ancho: string }[] = [
 
 export function Comunidad({ titulo, bajada }: { titulo: ReactNode; bajada: ReactNode }) {
   return (
-    <section className="sec blanco">
+    <section className="sec papel">
       <Tira etiqueta="Fotos de La Cucha" encabezado={<div><h2 className="t-xl">{titulo}</h2><p className="t-lead mt-6 max-w-2xl">{bajada}</p></div>}>
         {piezas.map((p) => (
           <li key={p.img.alt} style={{ aspectRatio: p.ancho }}><Foto img={p.img} sizes="(min-width: 64rem) 40vw, 85vw" /></li>
@@ -196,7 +196,7 @@ export function SinEventos({ conBoton = false }: { conBoton?: boolean }) {
 export function EventosIntro() {
   const { proximos } = getEventos();
   return (
-    <section className="blanco sec"><div className="caja">
+    <section className="papel sec"><div className="caja">
       {proximos.length === 0 ? <SinEventos conBoton /> : <>
         <div className="titulo-fila"><h2 className="t-xl">Lo que <b>se viene.</b></h2><Boton href="/eventos" tono="tinta">Ver actividades</Boton></div>
         {proximos.slice(0, 3).map((e) => <FilaEvento key={e.id} e={e} />)}
@@ -217,7 +217,7 @@ export const FichaRemera = ({ r }: { r: Remera }) => (
 );
 
 export const TiendaIntro = () => (
-  <section className="papel sec tienda-intro">
+  <section className="cemento sec tienda-intro">
     <div className="caja">
       <div><h2 className="t-xl">La Cucha se lleva <b>puesta.</b></h2><p className="t-lead">Remeras, buzos, shorts, medias. Armá tu conjunto y consultanos.</p><Boton href="/tienda" tono="tinta">Entrá a la tienda</Boton></div>
       <div className="percha" aria-hidden>{(['musculosa', 'buzo', 'short'] as const).map((p, i) => <ImagenPrenda key={p} prenda={p} color={i === 1 ? 'negro' : 'naranja'} />)}</div>

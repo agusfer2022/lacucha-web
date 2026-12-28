@@ -37,9 +37,9 @@ export function Inicio() {
       </section>
       <Banda texto={site.lema} />
 
-      <section className="sec blanco">
+      <section className="sec papel">
         <div className="caja manifiesto">
-          <h2 className="t-xl">No se trata <b>solamente</b> de entrenar.</h2>
+          <h2 className="t-xl">No se trata <b><mark>solamente</mark></b> de entrenar.</h2>
           <Corte img={fotos.comunidad} sizes="(min-width: 64rem) 40vw, 100vw" />
           <div className="texto">
             <p className="t-lead">Nacimos en el garage de una casa. Por eso sabemos lo que significa mejorar.</p>
@@ -84,9 +84,9 @@ export function Nosotros() {
     <>
       <Cabecera larga dibujo="cucha" titulo="Entrenar va a ser la excusa" bajada="Somos un espacio de calistenia y fuerza. Nuestro principal objetivo es que tengas ganas de entrenar." />
       <section className="tinta"><div className="tres">{[fotos.pelota, fotos.comunidad, fotos.hollow].map((f) => <Foto key={f.alt} img={f} sizes="34vw" />)}</div></section>
-      <section className="sec blanco"><div className="caja">
+      <section className="sec papel"><div className="caja">
         <div className="manifiesto">
-          <h2 className="t-xl">Todo empezó en un <b>garage.</b></h2>
+          <h2 className="t-xl">Todo empezó en un <b><mark>garage.</mark></b></h2>
           <Corte img={fotos.origen} sizes="(min-width: 64rem) 40vw, 100vw" />
           <div className="texto">
             <p className="t-lead">Antes de tener dirección, La Cucha fue el garage de una casa.</p>
@@ -95,7 +95,7 @@ export function Nosotros() {
           </div>
         </div>
       </div></section>
-      <section className="papel sec"><div className="caja dos">
+      <section className="cemento sec"><div className="caja dos">
         <div className="historia-titulo"><h2 className="t-xl">Del garage <b>a dos sedes.</b></h2></div>
         <ol className="historia">
           {historia.map((h) => <li key={h.titulo}>{h.anio && <p className="anio">{h.anio}</p>}<h3>{h.titulo}</h3><p className="t-lead">{h.texto}</p></li>)}
@@ -124,7 +124,7 @@ export function Entrenamiento() {
     <>
       <Cabecera larga dibujo="soga" titulo="Empezá desde donde estás" bajada="Entrenamiento semipersonalizado, con seguimiento constante y un enfoque según tus gustos y objetivos. Si nunca entrenaste, este también es tu lugar." />
       <section className="tinta"><h2 className="sr-only">Disciplinas</h2><PanelesDisciplinas /></section>
-      <section className="sec blanco"><div className="caja dos">
+      <section className="sec papel"><div className="caja dos">
         <h2 className="t-xl">¿Cuál va <b>con vos?</b></h2>
         <ul className="lista">
           {getDisciplinas().map((d) => (
@@ -151,7 +151,7 @@ export function DisciplinaVista({ d }: { d: Disciplina }) {
   return (
     <>
       <Cabecera larga titulo={d.nombre} bajada={d.resumen}><Foto img={d.imagen} prioridad className="aspect-[16/10]" sizes="(min-width: 64rem) 58vw, 100vw" /></Cabecera>
-      <section className="sec blanco"><div className="caja dos">
+      <section className="sec papel"><div className="caja dos">
         <div className="grid content-start gap-10"><h2 className="t-xl">{d.bajada}.</h2><Dibujo nombre={d.id} className="max-w-md" /></div>
         <div className="texto"><p className="t-lead">{d.queEs}</p><p><strong>Cómo se entrena. </strong>{d.enfoque}</p><p><strong>Para quién. </strong>{d.niveles}</p><p><Boton href={`/contacto?disciplina=${d.id}`}>Probá una clase</Boton></p></div>
       </div></section>
@@ -159,7 +159,7 @@ export function DisciplinaVista({ d }: { d: Disciplina }) {
         <div><h2 className="t-l mb-6">Qué buscamos</h2><ul className="lista t-lead">{d.objetivos.map((x) => <li key={x}>{x}</li>)}</ul></div>
         <div><h2 className="t-l mb-6">Qué te llevás</h2><ul className="lista t-lead">{d.beneficios.map((x) => <li key={x}>{x}</li>)}</ul></div>
       </div></section>
-      <section className="sec blanco"><div className="caja">
+      <section className="sec papel"><div className="caja">
         <Galeria lista={d.galeria} />
         {profes.length > 0 && <div className="mt-16"><h2 className="t-l mb-8">Con quién entrenás</h2><div className="profes">{profes.map((p) => <FichaProfe key={p.id} p={p} />)}</div></div>}
         <div className="mt-16"><h2 className="t-l mb-5">También podés probar</h2><ul className="flex flex-wrap gap-x-8">{getDisciplinas().filter((x) => x.id !== d.id).map((x) => <li key={x.id}><Enlace href={`/entrenamiento/${x.id}`}>{x.nombre}</Enlace></li>)}</ul></div>
@@ -191,7 +191,7 @@ export function SedeVista({ s }: { s: Sede }) {
       <JsonLd data={sedeJsonLd(s)} />
       <Cabecera fondo={s.id === 'florida' ? 'tinta' : 'pared'} titulo={s.nombre} bajada={s.intro} />
       {s.fotos[0] && <Foto img={s.fotos[0]} prioridad className="h-[48vw] max-h-[42rem]" />}
-      <section className="sec blanco"><div className="caja dos">
+      <section className="sec papel"><div className="caja dos">
         <div className="grid content-start gap-8">
           <h2 className="t-l">Visitanos</h2>
           <dl className="grid gap-6 t-lead">
@@ -210,12 +210,12 @@ export function SedeVista({ s }: { s: Sede }) {
         <Galeria lista={s.fotos.length > 3 ? s.fotos.slice(1) : equipamiento} />
         <p className="t-lead mt-8 max-w-3xl">Barras, mancuernas, kettlebells y todo lo necesario para entrenar con tu propio peso.</p>
       </div></section>
-      <section className="blanco sec"><div className="caja dos">
+      <section className="papel sec"><div className="caja dos">
         <div><h2 className="t-xl">Qué podés <b>entrenar.</b></h2></div>
         <ul className="lista">{s.disciplinas.map((id) => { const d = getDisciplina(id)!; return <li key={id} className="grid gap-1 lg:grid-cols-2 lg:gap-8"><Enlace href={`/entrenamiento/${id}`}>{d.nombre}</Enlace><p>{d.resumen}</p></li>; })}</ul>
       </div></section>
-      {profes.length > 0 && <section className="blanco pb-[var(--aire)]"><div className="caja"><h2 className="t-xl mb-10">Los profes de {s.nombre}.</h2><div className="profes">{profes.map((p) => <FichaProfe key={p.id} p={p} />)}</div></div></section>}
-      <section className="blanco pb-[var(--aire)]"><div className="caja dos">
+      {profes.length > 0 && <section className="papel pb-[var(--aire)]"><div className="caja"><h2 className="t-xl mb-10">Los profes de {s.nombre}.</h2><div className="profes">{profes.map((p) => <FichaProfe key={p.id} p={p} />)}</div></div></section>}
+      <section className="papel pb-[var(--aire)]"><div className="caja dos">
         <div className="con-dibujo"><h2 className="t-xl">Antes de <b>venir.</b></h2><Dibujo nombre="duda" /></div>
         <Preguntas lista={[
           { p: '¿Tengo que tener experiencia?', r: 'No. Podés empezar desde cero: cada ejercicio tiene una versión para tu nivel.' },
@@ -237,7 +237,7 @@ export function Profes() {
   return (
     <>
       <Cabecera larga dibujo="profe" titulo="Los que están todos los días" bajada="Saben cuándo pedirte una más y cuándo decirte que pares." />
-      <section className="sec blanco"><div className="caja">
+      <section className="sec papel"><div className="caja">
         {lista.length > 0 ? <div className="profes">{lista.map((p) => <FichaProfe key={p.id} p={p} />)}</div>
           : <div className="dos dos-par items-center"><Foto img={fotos.correccion} className="aspect-[4/3]" sizes="(min-width: 64rem) 50vw, 100vw" /><div className="texto"><h2 className="t-xl">Vení a <b>conocerlos.</b></h2><p className="t-lead">Estamos armando la presentación de cada profe. Mientras tanto, la mejor forma de conocerlos es en una clase.</p><Boton href="/contacto">Reservá tu clase de prueba</Boton></div></div>}
       </div></section>
@@ -277,7 +277,7 @@ export function Eventos() {
   return (
     <>
       <Cabecera titulo="Eventos y talleres" larga dibujo="ronda" bajada="Workshops, clínicas, clases especiales y encuentros para aprender algo nuevo o simplemente juntarse." />
-      <section className="sec blanco"><div className="caja">
+      <section className="sec papel"><div className="caja">
         {proximos.length ? <><h2 className="t-xl mb-10">Lo que <b>se viene.</b></h2>{proximos.map((e) => <FilaEvento key={e.id} e={e} />)}</> : <SinEventos />}
       </div></section>
       {pasados.length > 0 && <section className="tinta sec"><div className="caja"><h2 className="t-xl mb-10">Ya <b>pasó.</b></h2>{pasados.map((e) => <FilaEvento key={e.id} e={e} pasado />)}</div></section>}
@@ -295,7 +295,7 @@ export function Beneficios() {
   return (
     <>
       <Cabecera dibujo="hueso" titulo="Beneficios" bajada={`${lista.length} marcas y profesionales con descuentos para quienes entrenan en La Cucha.`} />
-      <section className="sec blanco"><div className="caja">
+      <section className="sec papel"><div className="caja">
         {lista.length ? <DirectorioBeneficios lista={lista} /> : <div className="dos">
           <h2 className="t-xl">Estamos <b>actualizando</b> el listado.</h2>
           <div className="texto"><p className="t-lead">Preferimos mostrarte sólo beneficios vigentes. Si ya entrenás con nosotros, preguntá en tu sede cuáles están activos.</p>
@@ -315,8 +315,8 @@ export function Tienda() {
   return (
     <>
       <Cabecera dibujo="remera" titulo="Tienda" bajada="La ropa de La Cucha, para entrenar y para todo lo demás. Armá tu conjunto y consultanos." />
-      <section className="sec papel"><div className="caja"><ArmadorConjunto prendas={getPrendas()} /></div></section>
-      <section className="sec blanco"><div className="caja">
+      <section className="sec cemento"><div className="caja"><ArmadorConjunto prendas={getPrendas()} /></div></section>
+      <section className="sec papel"><div className="caja">
         <h2 className="t-xl">Prenda <b>por prenda.</b></h2>
         <CatalogoPrendas prendas={getPrendas()} />
         <p className="mt-10 max-w-2xl">Los diseños y colores son ilustrativos. Consultanos por modelos, talles, precios y stock.</p>
@@ -336,7 +336,7 @@ export function Contacto() {
   return (
     <>
       <Cabecera dibujo="pata" titulo="Vení a probar" bajada="Contanos quién sos y a qué sede querés venir. Coordinamos el resto por chat." />
-      <section className="sec blanco"><div className="caja grid gap-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] lg:gap-20">
+      <section className="sec papel"><div className="caja grid gap-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] lg:gap-20">
         <FormularioContacto />
         <aside className="grid content-start gap-10">
           <h2 className="t-l">O escribinos directo</h2>

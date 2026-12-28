@@ -28,9 +28,9 @@ export function Corte({ img, sizes = '50vw', prioridad = false, abre = true }: {
 
 export const Flecha = ({ size = 20 }: { size?: number }) => <ArrowDownRight size={size} strokeWidth={2.6} aria-hidden />;
 
-type Tono = 'rojo' | 'tinta' | 'blanco' | 'linea';
-export function Boton({ href, tono = 'rojo', children }: { href: string; tono?: Tono; children: ReactNode }) {
-  const c = `btn ${tono === 'rojo' ? '' : `btn-${tono}`}`;
+type Tono = 'principal' | 'tinta' | 'blanco' | 'linea';
+export function Boton({ href, tono = 'principal', children }: { href: string; tono?: Tono; children: ReactNode }) {
+  const c = `btn ${tono === 'principal' ? '' : `btn-${tono}`}`;
   return href.startsWith('http')
     ? <a className={c} href={href} target="_blank" rel="noopener">{children}</a>
     : <Link className={c} href={href}>{children}</Link>;
@@ -42,7 +42,7 @@ export function Enlace({ href, children }: { href: string; children: ReactNode }
     : <Link className="link" href={href}>{children}<Flecha size={18} /></Link>;
 }
 
-export function Cabecera({ titulo, bajada, fondo = 'tinta', larga = false, dibujo, children }: { titulo: ReactNode; bajada?: ReactNode; fondo?: 'tinta' | 'pared' | 'rojo'; larga?: boolean; dibujo?: NombreDibujo; children?: ReactNode }) {
+export function Cabecera({ titulo, bajada, fondo = 'tinta', larga = false, dibujo, children }: { titulo: ReactNode; bajada?: ReactNode; fondo?: 'tinta' | 'pared'; larga?: boolean; dibujo?: NombreDibujo; children?: ReactNode }) {
   return (
     <header className={`cab ${fondo} ${larga ? 'cab-larga' : ''} ${dibujo ? 'cab-con-dibujo' : ''}`}>
       <div className={`caja ${children ? 'cab-con-foto' : ''}`}>

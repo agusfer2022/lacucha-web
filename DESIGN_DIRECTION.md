@@ -10,18 +10,18 @@ No se toca. El componente `Logo` sólo acepta las cinco variantes oficiales y s�
 
 1. **El corte.** Una diagonal de 45° divide fotos, botones, opciones y la apertura del menú.
 2. **La palabra que se ensancha.** El titular del inicio entra angosto y termina ancho: mejora. Se hace con el eje de ancho de la tipografía.
-3. **La etiqueta.** Recuadro blanco y apodo sobre rojo, tomados de los posteos que la marca ya usaba.
+3. **La etiqueta.** Recuadro blanco y apodo sobre naranja, tomados de los posteos que la marca ya usaba.
 
 ## Color
 
 | Token | Valor | Uso |
 |---|---|---|
 | `tinta` | `#0D0B0B` | Fondo dominante y texto |
-| `pared` | `#F0522B` | Campos completos, siempre con texto negro |
-| `rojo` | `#E5100A` | Acción principal y Cuchame. Ajustado para texto blanco AA |
-| `blanco` | `#FFFFFF` | Lectura |
-| `papel` | `#F6F1E6` | Fondo de las ilustraciones y secciones claras |
-| `cemento` | `#DCDAD8` | Líneas |
+| `pared` | `#F0522B` | Campos completos, etiquetas y botón principal sobre tinta. Siempre con texto negro |
+| `rojo` | `#E5100A` | Sólo acentos: subrayado de una palabra, ítem actual del menú, errores. Nunca fondos ni botones |
+| `blanco` | `#FFFFFF` | Texto sobre tinta y campos de formulario |
+| `papel` | `#F6F1E6` | Fondo claro principal |
+| `cemento` | `#DCD6CA` | Segundo fondo claro y tarjetas |
 
 ## Tipografía y niveles de lectura
 

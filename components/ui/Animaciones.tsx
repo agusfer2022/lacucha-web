@@ -20,7 +20,7 @@ const recetas: Receta[] = [
   { que: '.sede:nth-child(even)', de: { clipPath: 'inset(0 0 0 100%)' }, a: { clipPath: 'inset(0)' }, ms: 900 },
   { que: '.mapa svg', de: { transform: 'scale(.2) rotate(-12deg)', opacity: 0 }, ms: 700, curva: rebote },
   { que: '.historia li', de: { clipPath: 'inset(0 0 100% 0)' }, a: { clipPath: 'inset(0 0 -1rem 0)' }, ms: 900 },
-  { que: '.links li', de: { transform: 'translateY(2.5rem) scale(.94)', opacity: 0 }, ms: 600 },
+  { que: '.links li', de: { transform: 'translateY(1rem)', opacity: 0 }, ms: 600 },
   { que: '.podcast-lista li', de: { transform: 'translateX(3rem)', opacity: 0 }, ms: 600 },
   { que: '.lista li, .tipos li, .pasos li, .evento, details', de: { clipPath: 'inset(-1px 100% -1px 0)' }, a: { clipPath: 'inset(-1px 0 -1px 0)' }, ms: 700 },
   { que: '.cupon', de: { transform: 'translateX(-12%) rotate(-3deg)', opacity: 0 }, ms: 800 },
