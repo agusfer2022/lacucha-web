@@ -125,11 +125,11 @@
   .nav-links > a:focus-visible, .desplegable > button:focus-visible { outline-color: #fff; outline-offset: 2px; }
   .nav .btn { min-height: 2.25rem; padding: .4rem .95rem; font-size: .875rem; }
   .nav-cta { display: none; }
-  /* Abrir y cerrar: tres barras sueltas, sin caja, alineadas al margen. Abierto, la cruz va en naranja. */
+  /* Abrir y cerrar: dos líneas corridas, como las dos piezas del isotipo. Al abrir se cruzan en naranja. */
   .nav-abrir { width: 2.75rem; height: 2.75rem; position: relative; z-index: 2; color: #fff; transition: color .3s; } .nav-abrir[aria-expanded="true"] { color: var(--color-pared); } .nav-abrir:focus-visible { outline-color: #fff; }
-  .nav-abrir i { position: absolute; right: 0; width: 1.875rem; top: calc(50% - 1.5px); height: 3px; background: currentColor; transition: transform .4s var(--ease), scale .3s var(--ease); transform-origin: center; }
-  .nav-abrir i:nth-child(1) { transform: translateY(-8px); } .nav-abrir i:nth-child(2) { transform-origin: right; } .nav-abrir i:nth-child(3) { transform: translateY(8px); } .nav-abrir:active i:nth-child(2) { scale: .6 1; }
-  .nav-abrir[aria-expanded="true"] i:nth-child(1) { transform: rotate(45deg); } .nav-abrir[aria-expanded="true"] i:nth-child(2) { scale: 0 1; } .nav-abrir[aria-expanded="true"] i:nth-child(3) { transform: rotate(-45deg); }
+  .nav-abrir i { position: absolute; right: 0; width: 1.5rem; top: calc(50% - 1.5px); height: 3px; background: currentColor; transition: transform .45s var(--ease); }
+  .nav-abrir i:first-child { transform: translate(-.5rem, -5px); } .nav-abrir i:last-child { transform: translate(0, 5px); } @media (hover: hover) { .nav-abrir:hover i { transform: translate(-.25rem, -5px); } .nav-abrir:hover i:last-child { transform: translate(-.25rem, 5px); } }
+  .nav-abrir[aria-expanded="true"] i:first-child { transform: translateX(-.15rem) rotate(45deg) scaleX(1.15); } .nav-abrir[aria-expanded="true"] i:last-child { transform: translateX(-.15rem) rotate(-45deg) scaleX(1.15); }
 
   .menu { position: fixed; inset: 0; height: 100dvh; z-index: 1; background: var(--color-tinta); color: #fff; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; padding: calc(var(--alto-nav) + .25rem) var(--gut) max(1.25rem, env(safe-area-inset-bottom)); }
   .menu li { position: relative; }
@@ -396,10 +396,11 @@
   .podcast-ficha { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem 1.5rem; padding: clamp(1.25rem, 2.6vw, 2.5rem); align-items: center; }
   .podcast-num { font-size: clamp(3.4rem, 8vw, 7.5rem); color: var(--color-pared); }
   .podcast-ficha blockquote { grid-column: 1 / -1; border-top: 2px solid #57504c; padding-top: 1.25rem; }
-  .podcast-lista > h3 { padding-bottom: 1rem; border-bottom: 4px solid; }
-  .podcast-lista li { border-bottom: 2px solid; }
-  .podcast-lista li button { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr) auto 2.75rem; gap: 1rem; align-items: center; width: 100%; padding: .7rem .5rem .7rem 0; text-align: left; line-height: 1.25; }
-  .podcast-lista .foto { aspect-ratio: 16/9; } .podcast-lista button > span > * { display: block; } .podcast-lista strong { font-size: 1.15rem; font-weight: 800; } .podcast-lista button > span > span { font-size: 1rem; }
+  .podcast-lista > h3 { padding-bottom: 1rem; }
+  /* Cada capítulo va en su tarjeta clara; el elegido, en tinta. */
+  .podcast-lista ol { display: grid; gap: .5rem; }
+  .podcast-lista li button { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr) auto 2.75rem; gap: 1rem; align-items: center; width: 100%; padding: .6rem; background: var(--color-papel); color: var(--color-tinta); text-align: left; line-height: 1.25; }
+  .podcast-lista .foto { aspect-ratio: 16/9; } .podcast-lista button > span > * { display: block; } .podcast-lista strong { font-size: 1.15rem; font-weight: 800; } .podcast-lista button > span > span { font-size: 1rem; font-weight: 500; }
   .podcast-n { font-weight: 900; font-stretch: 125%; font-size: 1.35rem; justify-self: end; }
   .podcast-oir { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; background: var(--color-tinta); color: #fff; transition: background .2s, color .2s; } .podcast-lista li button[aria-pressed="true"] .podcast-oir { background: var(--color-pared); color: var(--color-tinta); } .podcast-lista .podcast-oir .onda { display: flex; height: 1.3rem; } .podcast-oir .onda i { background: currentColor; }
   .podcast-lista li button[aria-pressed="true"] { background: var(--color-tinta); color: #fff; }
@@ -639,13 +640,13 @@
   .marca, .via, .prenda-img img { transition: transform .4s var(--ease); }
   .codigo button { transition: background .2s, transform .2s var(--ease); } .codigo button:active { transform: scale(.94); }
   .podcast-actual > * { animation: asomar .5s var(--ease) both; }
-  .podcast-lista li button { transition: background .25s, color .25s, padding .3s var(--ease); }
+  .podcast-lista li button { transition: background .25s, color .25s; }
   .puesta { animation: caer .55s var(--ease) both; }
   @keyframes caer { from { transform: translateY(-9%) rotate(-5deg); opacity: 0; } }
   .play { transition: transform .35s var(--ease), background .2s; }
   .pie li a, .pie address a { transition: transform .3s var(--ease); }
   @media (hover: hover) {
-    .podcast-lista li button:hover { padding-left: .6rem; background: var(--color-tinta); color: #fff; } .podcast-lista li button:hover .podcast-oir { background: var(--color-pared); color: var(--color-tinta); }
+    .podcast-lista li button:hover { background: var(--color-tinta); color: #fff; } .podcast-lista li button:hover .podcast-oir { background: var(--color-pared); color: var(--color-tinta); }
     .marca:hover, .via:hover { transform: translateY(-6px) rotate(-.6deg); } .prenda:hover .prenda-img img { transform: scale(1.06) rotate(-2deg); }
     .portada:hover .play { transform: scale(1.18) rotate(-6deg); } .portada:hover .ph { transform: scale(1.05); }
     .foto:hover > .ph, .foto:hover > img { transform: scale(1.05); }
@@ -673,7 +674,7 @@
   @media (max-width: 47.99rem) {
     .desliza-lista { margin-inline: calc(var(--gut) * -1); } .desliza-lista > * { position: relative; display: flex; align-items: stretch; gap: .75rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; padding-inline: var(--gut); scroll-padding-inline: var(--gut); scrollbar-width: none; }
     .desliza-lista > *::-webkit-scrollbar { display: none; } .desliza-lista > * > * { flex: 0 0 var(--ancho, 82%); min-width: 0; scroll-snap-align: start; } .desliza-lista > :focus-visible { outline-offset: -4px; }
-    .desliza-pie { display: flex; align-items: center; gap: .5rem; margin-top: 1rem; } .desliza-pie button { width: 2.75rem; height: 2.75rem; display: grid; place-items: center; border: 2px solid; transition: opacity .2s; } .desliza-pie button:disabled { opacity: .35; }
+    .desliza-pie { display: flex; align-items: center; gap: .5rem; margin-top: 1rem; } .desliza-pie button { width: 2.75rem; height: 2.75rem; display: grid; place-items: center; border: 2px solid; transition: opacity .2s; } .desliza-pie button:disabled { opacity: .5; }
     .desliza-barra { position: relative; flex: 1; height: 4px; background: color-mix(in srgb, currentColor 22%, transparent); } .desliza-barra i { position: absolute; inset: 0 auto 0 0; width: calc(var(--parte) * 100%); left: calc(var(--va) * (1 - var(--parte)) * 100%); background: currentColor; transition: left .35s var(--ease); }
     .desliza-n { min-width: 2.6rem; text-align: center; font-size: .9375rem; font-weight: 700; font-variant-numeric: tabular-nums; }
     .con-cucho .desliza-pie { margin-top: 2.5rem; } .con-cucho .desliza-barra i { left: 0; width: calc(var(--va) * 100%); background: var(--color-pared); transition: width .5s var(--ease); } .con-cucho .desliza-barra .dibujo { position: absolute; bottom: 0; left: calc(var(--va) * 100%); width: 2.75rem; margin-left: calc(var(--va) * -2.75rem); transition: left .5s var(--ease), margin .5s var(--ease); }
@@ -686,7 +687,7 @@
     .sede { gap: 1.4rem; padding-block: 2rem; } .sede .t-lead { margin-top: .75rem; } .sede { grid-template-columns: minmax(0, 1fr); } .sede h3 { font-size: clamp(1.7rem, 9vw, 2.6rem); white-space: nowrap; } .panel h3 { font-size: clamp(1.15rem, 5.8vw, 1.6rem); }
 
     .mural { display: grid; grid-template-columns: none; grid-template-rows: repeat(2, auto); grid-auto-flow: column; grid-auto-columns: 9.75rem; gap: 2.2rem 1rem; padding-block: 2.2rem 1.6rem; border-inline: 0; box-shadow: none; } .mural::before, .mural::after { display: none; }
-    .podcast { gap: 1.25rem; } .podcast-lista > h3 { padding-bottom: .5rem; border: 0; } .podcast-lista li { border: 0; } .podcast-lista li button { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr auto; align-items: start; gap: .6rem .5rem; height: 100%; padding: .5rem; } .podcast-lista :is(.foto, li button > span:not(.podcast-n, .podcast-oir)) { grid-column: 1/-1; } .podcast-lista .podcast-n { justify-self: start; align-self: center; } .podcast-lista strong { font-size: 1rem; } .podcast-lista button > span > span { font-size: .9375rem; }
+    .podcast { gap: 1.25rem; } .podcast-lista > h3 { padding-bottom: .75rem; } .podcast-lista ol { gap: .75rem; } .podcast-lista li button { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr auto; align-items: start; gap: .6rem .5rem; height: 100%; padding: .5rem; } .podcast-lista :is(.foto, li button > span:not(.podcast-n, .podcast-oir)) { grid-column: 1/-1; } .podcast-lista .podcast-n { justify-self: start; align-self: center; } .podcast-lista strong { font-size: 1rem; } .podcast-lista button > span > span { font-size: .9375rem; }
     .marca { align-content: stretch; } .valor { padding: 1rem 1.25rem .5rem; font-size: 2.75rem; } .marca-cuerpo { padding: .75rem 1.25rem 1.1rem; gap: .6rem; grid-template-rows: auto; align-content: start; }
     .bloque header .dibujo { width: 4.5rem; } .bloque header { border-bottom-width: 3px; margin-bottom: 1rem; } .bloque header h3 { padding-bottom: .7rem; }
     .via button { padding: 1.1rem 1.25rem; grid-template-columns: minmax(0, 1fr) 4.75rem; } .cupon-foto { display: none; } .cupon { gap: 1.1rem; }

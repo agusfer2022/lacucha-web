@@ -94,7 +94,7 @@ export function Nav() {
               {enlace('/tienda')}
             </nav>
             <Link className="btn nav-cta" href="/contacto">Clase de prueba</Link>
-            <button ref={boton} className="nav-abrir" onClick={() => setAbierto((x) => !x)} aria-label={abierto ? 'Cerrar menú' : 'Abrir menú'} aria-expanded={abierto} aria-controls="menu"><i /><i /><i /></button>
+            <button ref={boton} className="nav-abrir" onClick={() => setAbierto((x) => !x)} aria-label={abierto ? 'Cerrar menú' : 'Abrir menú'} aria-expanded={abierto} aria-controls="menu"><i /><i /></button>
           </div>
 
           <AnimatePresence>
