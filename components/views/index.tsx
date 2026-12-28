@@ -15,6 +15,7 @@ import { CierreCta, Comunidad, CuchameIntro, DosSedes, Equipo, EventosIntro, Fic
 import { Portada } from '@/components/sections/Portada';
 import { Reels } from '@/components/sections/Reels';
 import { Valores } from '@/components/sections/Valores';
+import { profes as equipo, profesEjemplo } from '@/data/coaches';
 import { Planilla } from '@/components/sections/Planilla';
 import { constancia, logros, planes, vigencia } from '@/data/planes';
 import { Podcast } from '@/components/sections/Podcast';
@@ -147,7 +148,7 @@ export function DisciplinaVista({ d }: { d: Disciplina }) {
       </div></section>
       <section className="sec papel"><div className="caja">
         <Galeria lista={d.galeria} />
-        {profes.length > 0 && <div className="mt-16"><h2 className="t-l mb-8">Con quién entrenás</h2><div className="profes">{profes.map((p) => <FichaProfe key={p.id} p={p} />)}</div></div>}
+        {profes.length > 0 && <div className="mt-16"><h2 className="t-l mb-8">Con quién entrenás</h2><div className="figus">{profes.map((p) => <FichaProfe key={p.id} p={p} />)}</div></div>}
         <div className="mt-16"><h2 className="t-l mb-5">También podés probar</h2><ul className="flex flex-wrap gap-x-8">{getDisciplinas().filter((x) => x.id !== d.id).map((x) => <li key={x.id}><Enlace href={`/entrenamiento/${x.id}`}>{x.nombre}</Enlace></li>)}</ul></div>
       </div></section>
       <CierreCta />
@@ -200,7 +201,7 @@ export function SedeVista({ s }: { s: Sede }) {
         <div><h2 className="t-xl">Qué podés <b>entrenar.</b></h2></div>
         <ul className="lista">{s.disciplinas.map((id) => { const d = getDisciplina(id)!; return <li key={id} className="grid gap-1 lg:grid-cols-2 lg:gap-8"><Enlace href={`/entrenamiento/${id}`}>{d.nombre}</Enlace><p>{d.resumen}</p></li>; })}</ul>
       </div></section>
-      {profes.length > 0 && <section className="papel pb-[var(--aire)]"><div className="caja"><h2 className="t-xl mb-10">Los profes de {s.nombre}.</h2><div className="profes">{profes.map((p) => <FichaProfe key={p.id} p={p} />)}</div></div></section>}
+      {profes.length > 0 && <section className="papel pb-[var(--aire)]"><div className="caja"><h2 className="t-xl mb-10">Los profes de {s.nombre}.</h2><div className="figus">{profes.map((p) => <FichaProfe key={p.id} p={p} />)}</div></div></section>}
       <section className="papel pb-[var(--aire)]"><div className="caja dos">
         <div className="con-dibujo"><h2 className="t-xl">Antes de <b>venir.</b></h2><Dibujo nombre="duda" /></div>
         <Preguntas lista={[
@@ -219,13 +220,22 @@ export function SedeVista({ s }: { s: Sede }) {
 
 /* ═════════ Profes ═════════ */
 export function Profes() {
-  const lista = getProfes();
+  const lista = [...equipo, ...profesEjemplo];
   return (
     <>
       <Cabecera larga dibujo="profe" titulo="Los que están todos los días" bajada="Saben cuándo pedirte una más y cuándo decirte que pares." />
       <section className="sec papel"><div className="caja">
-        {lista.length > 0 ? <div className="profes">{lista.map((p) => <FichaProfe key={p.id} p={p} />)}</div>
-          : <div className="dos dos-par items-center"><Foto img={fotos.correccion} className="aspect-[4/3]" sizes="(min-width: 64rem) 50vw, 100vw" /><div className="texto"><h2 className="t-xl">Vení a <b>conocerlos.</b></h2><p className="t-lead">Estamos armando la presentación de cada profe. Mientras tanto, la mejor forma de conocerlos es en una clase.</p><Boton href="/contacto">Reservá tu clase de prueba</Boton></div></div>}
+        <div className="titulo-fila"><h2 className="t-xl">Conocelos por <b><mark>su apodo.</mark></b></h2><p className="t-lead max-w-md">Qué les sale mejor, dónde encontrarlos y a qué hora.</p></div>
+        <div className="figus">{lista.map((p, n) => <FichaProfe key={p.id} p={p} n={n} />)}</div>
+        <p className="mt-10 max-w-2xl">Estamos completando las fichas del equipo. Las que dicen “Ejemplo” muestran cómo van a quedar.</p>
+      </div></section>
+      <section className="tinta sec"><div className="caja">
+        <h2 className="t-xl">Divertirse también es <b><mark className="raya">en serio.</mark></b></h2>
+        <dl className="logros">
+          <div><dt>Con planificación</dt><dd>Cada plan se arma según tu objetivo y tu nivel.</dd></div>
+          <div><dt>En grupos semipersonalizados</dt><dd>Entrenás con otros cuchistas, cada uno con su plan.</dd></div>
+          <div><dt>Con seguimiento</dt><dd>Hay un profe mirando cómo te movés, de la entrada en calor a la última serie.</dd></div>
+        </dl>
       </div></section>
       <CierreCta />
     </>

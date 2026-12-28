@@ -6,7 +6,7 @@ import { site } from '@/data/site';
 import { getDisciplinas, getEpisodios, getEventos, getSede, getSedes } from '@/lib/content';
 import { ImagenPrenda } from '@/components/sections/Tienda';
 import { Podcast } from '@/components/sections/Podcast';
-import { Dibujo } from '@/components/ui/Dibujo';
+import { Dibujo, type NombreDibujo } from '@/components/ui/Dibujo';
 import { Boton, Enlace, Foto } from '@/components/ui';
 import { Play, Plus } from '@/components/ui/iconos';
 import { Tira } from '@/components/media/Tira';
@@ -111,19 +111,28 @@ export const FichaVideo = ({ v }: { v: VideoCorto }) => (
 );
 
 /* ───────── Profes ───────── */
-export function FichaProfe({ p }: { p: Profe }) {
+const dibujosProfe: NombreDibujo[] = ['profe', 'correr', 'soga', 'calistenia', 'pesa', 'acondicionamiento'];
+/** Ficha tipo figurita. Sin foto, la reemplaza un dibujo; sin dato, dice "A confirmar". */
+export function FichaProfe({ p, n = 0 }: { p: Profe; n?: number }) {
+  const datos: [string, string | undefined][] = [
+    ['Habilidad', p.habilidad],
+    ['Sede', p.sedes.map((s) => getSede(s)?.nombre).join(' y ')],
+    ['Horarios', p.horarios],
+    ['Formación', p.formacion.join(', ')],
+    ['Instagram', p.ejemplo && p.instagram ? `@${p.instagram}` : undefined],
+  ];
   return (
-    <article className="profe">
-      {p.retrato && <Foto img={p.retrato} sizes="(min-width: 64rem) 30vw, 100vw">
-        {p.apodo && <div className="etiqueta" style={{ left: 0, bottom: 0 }}><b style={{ fontSize: '1.125rem', padding: '.4rem .9rem' }}>{p.apodo}</b></div>}
-      </Foto>}
-      <h3 className="t-m mt-4">{p.nombre}</h3>
-      {p.rol && <p>{p.rol}</p>}
-      {p.especialidades.length > 0 && <p className="t-chico mt-1">{p.especialidades.join(', ')}</p>}
-      {p.formacion.length > 0 && <ul className="t-chico mt-2">{p.formacion.map((f) => <li key={f}>{f}</li>)}</ul>}
-      {p.filosofia && <p className="mt-3">{p.filosofia}</p>}
-      {p.sedes.length > 0 && <p className="t-chico mt-2 font-semibold">{p.sedes.map((s) => getSede(s)?.nombre).join(' y ')}</p>}
-      {p.instagram && <Enlace href={`https://www.instagram.com/${p.instagram}/`}>Instagram de {p.apodo ?? p.nombre}</Enlace>}
+    <article className="figu">
+      <div className={`figu-cara ${['pared', 'cemento', 'tinta'][n % 3]}`}>
+        {p.retrato?.src ? <Foto img={p.retrato} sizes="(min-width: 64rem) 30vw, 100vw" /> : <Dibujo nombre={dibujosProfe[n % dibujosProfe.length]} />}
+        {p.ejemplo && <span className="figu-ejemplo">Ejemplo</span>}
+        {p.apodo && <p className="t-poster">{p.apodo}</p>}
+      </div>
+      <h3 className="t-m">{p.nombre}</h3>
+      {p.filosofia && <p>{p.filosofia}</p>}
+      <dl>{datos.map(([t, v]) => <div key={t}><dt>{t}</dt><dd>{t === 'Instagram' && p.instagram && !p.ejemplo
+        ? <a className="link" href={`https://www.instagram.com/${p.instagram}/`} target="_blank" rel="noopener">@{p.instagram}</a>
+        : v || <i>A confirmar</i>}</dd></div>)}</dl>
     </article>
   );
 }

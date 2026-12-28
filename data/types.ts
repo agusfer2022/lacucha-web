@@ -86,6 +86,11 @@ export interface Profe extends Verificable {
   disciplinas: DisciplinaId[];
   instagram?: string;
   retrato?: Imagen;
+  /** Lo que mejor le sale o lo que más enseña. */
+  habilidad?: string;
+  horarios?: string;
+  /** Ficha de muestra: se ve en la página con la marca "Ejemplo". */
+  ejemplo?: boolean;
 }
 
 export interface Episodio extends Verificable {
