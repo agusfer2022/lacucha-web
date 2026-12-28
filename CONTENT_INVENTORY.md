@@ -30,6 +30,7 @@ Exportados de `LaCucha_090919_Editable.ai` sin modificar los trazos: isotipo neg
 | 5 Reels, con video | Instagram @lacuchateam (uno en colaboración con @chinalocutora) | Portada y Cuchame |
 | Cucho y Cucha | Personajes de lacuchateam.com, redibujados | Todo el sitio (`scripts/ilustraciones.mjs`) |
 | Valores mensuales | Flyer oficial "Conocé nuestros planes de pago", vigente desde noviembre de 2026 | Planes |
+| Foto de la sede Villa Urquiza | Reel de la marca, se ve el 2759 en el frente | Verificado |
 | Foto de la sede Florida | Patio con el mural, de sus redes | A confirmar que sea Florida (`data/locations.ts`) |
 | Mural de perros | Dibujos de Cucho y Cucha y lugares libres, hasta tener fotos reales. "Pet friendly": dato del cliente | Inicio y Mural |
 | Fichas de profes | Tres nombres y apodos de una pieza de 2019, sin confirmar si siguen; el resto son fichas marcadas "Ejemplo" | Profes |

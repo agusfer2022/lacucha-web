@@ -37,7 +37,7 @@ export function Inicio() {
       <section className="sec papel">
         <div className="caja manifiesto">
           <h2 className="t-xl">No se trata <b><mark>solamente</mark></b> de entrenar.</h2>
-          <Corte img={fotos.comunidad} sizes="(min-width: 64rem) 40vw, 100vw" />
+          <Corte img={fotos.bandas} sizes="(min-width: 64rem) 40vw, 100vw" />
           <div className="texto">
             <p className="t-lead">Nacimos en el garage de una casa. Por eso sabemos lo que significa mejorar.</p>
             <p>Crecimos en Florida y después abrimos una segunda casa en Villa Urquiza. Lo que no cambió es el objetivo: que tengas ganas de entrenar, en un lugar cómodo y entre gente amiga.</p>
@@ -82,7 +82,7 @@ export function Nosotros() {
   return (
     <>
       <Cabecera larga dibujo="cucha" titulo="Entrenar va a ser la excusa" bajada="Somos un espacio de calistenia y fuerza. Nuestro principal objetivo es que tengas ganas de entrenar." />
-      <section className="tinta"><div className="tres">{[fotos.pelota, fotos.comunidad, fotos.hollow].map((f) => <Foto key={f.alt} img={f} sizes="34vw" />)}</div></section>
+      <section className="tinta"><div className="tres">{[fotos.bulgaraKettlebell, fotos.lagartija, fotos.remo].map((f) => <Foto key={f.alt} img={f} sizes="34vw" />)}</div></section>
       <section className="sec papel"><div className="caja">
         <div className="manifiesto">
           <h2 className="t-xl">Todo empezó en un <b><mark className="en-tinta">garage.</mark></b></h2>
@@ -100,8 +100,8 @@ export function Nosotros() {
       </div></section>
       <section className="pared sec"><div className="caja"><h2 className="t-xl">En qué <b>creemos.</b></h2><Valores /></div></section>
       <Banda texto={site.lemaSecundario} />
-      <Comunidad titulo={<>Un día cualquiera entre <b><mark className="raya">cuchistas.</mark></b></>} bajada="Fierros, anillas, charla entre series y alguien que siempre te pide una más." />
-      <Equipo />
+      <Comunidad fotos={[fotos.mancuernas, fotos.planchaMancuernas, fotos.fondos, fotos.press, fotos.superman, fotos.swing]} titulo={<>Un día cualquiera entre <b><mark className="raya">cuchistas.</mark></b></>} bajada="Fierros, anillas, charla entre series y alguien que siempre te pide una más." />
+      <Equipo foto={fotos.seguimiento} />
       <CierreCta />
     </>
   );
@@ -174,12 +174,11 @@ export function SedeVista({ s }: { s: Sede }) {
   const c = canal(s, mensajePrueba(s));
   const profes = getProfes({ sede: s.id });
   const otra = getSedes().find((x) => x.id !== s.id)!;
-  const equipamiento = [fotos.equipamiento, fotos.anillas, fotos.acondicionamiento];
   return (
     <>
       <JsonLd data={sedeJsonLd(s)} />
       <Cabecera fondo={s.id === 'florida' ? 'tinta' : 'pared'} titulo={s.nombre} bajada={s.intro} />
-      {s.fotos[0] && <Foto img={s.fotos[0]} prioridad className="h-[48vw] max-h-[42rem]" />}
+      {s.fotos[1] && <Foto img={s.fotos[1]} prioridad className="h-[48vw] max-h-[42rem]" />}
       <section className="sec papel"><div className="caja dos">
         <div className="grid content-start gap-8">
           <h2 className="t-l">Visitanos</h2>
@@ -196,7 +195,7 @@ export function SedeVista({ s }: { s: Sede }) {
       </div></section>
       <section className="tinta sec"><div className="caja">
         <div className="titulo-fila"><h2 className="t-xl">Lo que vas a <b>usar.</b></h2></div>
-        <Galeria lista={s.fotos.length > 3 ? s.fotos.slice(1) : equipamiento} />
+        <Galeria lista={s.fotos.filter((_, i) => i !== 1)} />
         <p className="t-lead mt-8 max-w-3xl">Barras, mancuernas, kettlebells y todo lo necesario para entrenar con tu propio peso.</p>
       </div></section>
       <section className="papel sec"><div className="caja dos">

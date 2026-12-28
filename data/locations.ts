@@ -25,7 +25,8 @@ export const sedes: Sede[] = [
     disciplinas: ['acondicionamiento', 'calistenia', 'bienestar-y-salud', 'preparacion-fisica'],
     disciplinasEstado,
     whatsapp,
-    fotos: [fotos.salon],
+    // La primera va en la tarjeta; la segunda abre la página de la sede; el resto, en su galería.
+    fotos: [fotos.fachada, fotos.bulgara, fotos.anillas, fotos.landmine],
   },
   {
     id: 'florida',
@@ -42,6 +43,6 @@ export const sedes: Sede[] = [
     disciplinasEstado,
     whatsapp,
     // A confirmar: que el patio del mural sea el de Florida.
-    fotos: [fotos.patio],
+    fotos: [fotos.patio, fotos.remoMural, fotos.swingMural, fotos.vertical],
   },
 ];

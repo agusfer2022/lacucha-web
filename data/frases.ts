@@ -9,8 +9,8 @@ export interface FrasePortada { renglones: string[][]; foto: Imagen; video?: str
 
 export const frasesPortada: FrasePortada[] = [
   { renglones: [['Se', 'mejora'], ['o se', 'mejora']], foto: fotos.hero },
-  { renglones: [['Entrenar'], ['va a ser'], ['la excusa']], foto: fotos.salon, video: '/videos/hero-grupo.mp4' },
-  { renglones: [['Cuchista'], ['no se nace,'], ['se entrena']], foto: fotos.comunidad },
+  { renglones: [['Entrenar'], ['va a ser'], ['la excusa']], foto: fotos.emblema, video: '/videos/hero-grupo.mp4' },
+  { renglones: [['Cuchista'], ['no se nace,'], ['se entrena']], foto: fotos.ronda, video: '/videos/hero-ronda.mp4' },
   { renglones: [['La constancia'], ['le gana a la'], ['motivación']], foto: fotos.dominadas, video: '/videos/hero-dominadas.mp4' },
-  { renglones: [['Avisale a'], ['tu perro que'], ['hay lugar']], foto: fotos.bienestar },
+  { renglones: [['Avisale a'], ['tu perro que'], ['hay lugar']], foto: fotos.muralPerro },
 ];

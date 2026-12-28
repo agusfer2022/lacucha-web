@@ -15,7 +15,7 @@ export const disciplinas: Disciplina[] = [
     niveles: paraTodos,
     enfoque: 'Primero la técnica, después la carga. Se progresa de a poco y con alguien mirando cómo te movés.',
     imagen: fotos.acondicionamiento,
-    galeria: [fotos.equipamiento, fotos.correccion, fotos.detalle],
+    galeria: [fotos.hollow, fotos.kettlebellLado, fotos.estocadaSwing],
   },
   {
     id: 'calistenia',
@@ -28,7 +28,7 @@ export const disciplinas: Disciplina[] = [
     niveles: paraTodos,
     enfoque: 'Cada movimiento tiene versiones más simples y más difíciles. No hace falta que te salga una dominada para empezar.',
     imagen: fotos.calistenia,
-    galeria: [fotos.colgada, fotos.anillas, fotos.comunidad],
+    galeria: [fotos.colgada, fotos.pelota, fotos.dominadaSalon],
   },
   {
     id: 'bienestar-y-salud',
@@ -41,7 +41,7 @@ export const disciplinas: Disciplina[] = [
     niveles: paraTodos,
     enfoque: 'Se parte de cómo estás hoy. Si tenés una lesión o una indicación médica, contalo antes de empezar.',
     imagen: fotos.bienestar,
-    galeria: [fotos.oso, fotos.detalle, fotos.pelota],
+    galeria: [fotos.oso, fotos.espalda, fotos.lagartijaMural],
   },
   {
     id: 'preparacion-fisica',
@@ -54,6 +54,6 @@ export const disciplinas: Disciplina[] = [
     niveles: 'Para quienes ya practican un deporte, a nivel recreativo o competitivo.',
     enfoque: 'Se entrena en función de lo que tu deporte te pide y del momento del año en el que estás.',
     imagen: fotos.preparacion,
-    galeria: [fotos.hollow, fotos.equipamiento, fotos.oso],
+    galeria: [fotos.escalera, fotos.fondosCajon, fotos.detalle],
   },
 ];

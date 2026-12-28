@@ -4,9 +4,12 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, LazyMotion, MotionConfig, domAnimation } from 'motion/react';
 import * as m from 'motion/react-m';
-import { ChevronDown, Instagram } from '@/components/ui/iconos';
+import { ChevronDown } from '@/components/ui/iconos';
 import { IsotipoVivo } from '@/components/ui/IsotipoVivo';
-import { nav, site } from '@/data/site';
+import { Redes } from '@/components/ui/Redes';
+import { nav } from '@/data/site';
+import { canal } from '@/lib/contacto';
+import { getSedes } from '@/lib/content';
 
 const ease = [0.2, 0.8, 0.2, 1] as const;
 const lista = { cerrado: {}, abierto: { transition: { staggerChildren: 0.045, delayChildren: 0.16 } } };
@@ -91,7 +94,7 @@ export function Nav() {
               {enlace('/tienda')}
             </nav>
             <Link className="btn nav-cta" href="/contacto">Clase de prueba</Link>
-            <button ref={boton} className="nav-abrir" onClick={() => setAbierto((x) => !x)} aria-label={abierto ? 'Cerrar menú' : 'Abrir menú'} aria-expanded={abierto} aria-controls="menu"><span aria-hidden>{abierto ? 'Cerrar' : 'Menú'}</span><b aria-hidden><i /><i /></b></button>
+            <button ref={boton} className="nav-abrir" onClick={() => setAbierto((x) => !x)} aria-label={abierto ? 'Cerrar menú' : 'Abrir menú'} aria-expanded={abierto} aria-controls="menu"><i /><i /><i /></button>
           </div>
 
           <AnimatePresence>
@@ -103,20 +106,21 @@ export function Nav() {
                 transition={{ duration: 0.6, ease }}>
                 <nav aria-label="Menú">
                   <m.ul variants={lista} initial="cerrado" animate="abierto">
-                    {['/', '/entrenamiento', '/planes', '/sedes'].map(fila)}
+                    {['/', '/entrenamiento', '/planes', '/sedes', '/tienda'].map(fila)}
                     <m.li className="menu-grupo">
                       <m.p id="menu-comunidad" variants={nota}>Comunidad</m.p>
                       <ul aria-labelledby="menu-comunidad">
-                        {comunidad.map((n) => <li key={n.href}><Link href={n.href} aria-current={actual(n.href)} onClick={cerrarMenu}><span className="menu-nombre"><m.span variants={palabra}>{n.label}</m.span></span></Link></li>)}
+                        {[...comunidad, ...nav.filter((n) => n.href === '/beneficios')].map((n) => <li key={n.href}><Link href={n.href} aria-current={actual(n.href)} onClick={cerrarMenu}><m.span variants={nota}>{n.label}</m.span></Link></li>)}
                       </ul>
-                      <m.i variants={linea} />
                     </m.li>
-                    {['/beneficios', '/tienda'].map(fila)}
                   </m.ul>
                 </nav>
                 <m.div className="menu-pie" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5, duration: 0.4, ease }}>
-                  <Link className="btn" href="/contacto" onClick={cerrarMenu}>Reservá tu clase de prueba</Link>
-                  <div><Link href="/contacto" aria-current={actual('/contacto')} onClick={cerrarMenu}>Contacto</Link><a href={site.instagram.url} target="_blank" rel="noopener"><Instagram size={22} /> @{site.instagram.usuario}</a></div>
+                  <div className="botones">
+                    <Link className="btn" href="/contacto" onClick={cerrarMenu}>Clase de prueba</Link>
+                    <a className="btn btn-linea" href={canal(getSedes()[0], '¡Hola! Quiero hacer una consulta.').url} target="_blank" rel="noopener">Escribinos</a>
+                  </div>
+                  <Redes sinWhatsApp />
                 </m.div>
               </m.div>
             )}

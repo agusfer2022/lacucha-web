@@ -89,7 +89,7 @@ export function DirectorioBeneficios({ lista }: { lista: Beneficio[] }) {
           <div><p className="t-m">El cupón de La Cucha</p><Cupon codigo={cupones[0]?.cupon ?? ''} /></div>
           <p>Sirve en {new Intl.ListFormat('es').format(cupones.map((b) => b.marca.split(':')[0]))}.</p>
         </div>
-        <Foto img={fotos.oso} sizes="(min-width: 64rem) 36vw, 100vw" className="cupon-foto" />
+        <Foto img={fotos.estocada} sizes="(min-width: 64rem) 36vw, 100vw" className="cupon-foto" />
       </div>
       <ul className="vias">
         {(Object.keys(vias) as Via[]).map((v) => (

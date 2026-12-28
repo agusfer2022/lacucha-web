@@ -80,21 +80,15 @@ export function PrimeraVez() {
 }
 
 /* ───────── Comunidad ───────── */
-const piezas: { img: Imagen; ancho: string }[] = [
-  { img: fotos.primeraDominada, ancho: '4/5' },
-  { img: fotos.pelota, ancho: '4/5' },
-  { img: fotos.colgada, ancho: '1/1' },
-  { img: fotos.hollow, ancho: '4/5' },
-  { img: fotos.oso, ancho: '1/1' },
-  { img: fotos.detalle, ancho: '4/5' },
-];
+const formatos = ['4/5', '4/5', '1/1', '4/5', '1/1', '4/5'];
+const deInicio = [fotos.pullover, fotos.fitball, fotos.bancoBrazo, fotos.giro, fotos.kettlebell, fotos.osoBrazo];
 
-export function Comunidad({ titulo, bajada }: { titulo: ReactNode; bajada: ReactNode }) {
+export function Comunidad({ titulo, bajada, fotos: lista = deInicio }: { titulo: ReactNode; bajada: ReactNode; fotos?: Imagen[] }) {
   return (
     <section className="sec papel">
       <Tira etiqueta="Fotos de La Cucha" encabezado={<div><h2 className="t-xl">{titulo}</h2><p className="t-lead mt-6 max-w-2xl">{bajada}</p></div>}>
-        {piezas.map((p) => (
-          <li key={p.img.alt} style={{ aspectRatio: p.ancho }}><Foto img={p.img} sizes="(min-width: 64rem) 40vw, 85vw" /></li>
+        {lista.map((img, i) => (
+          <li key={img.alt} style={{ aspectRatio: formatos[i % 6] }}><Foto img={img} sizes="(min-width: 64rem) 40vw, 85vw" /></li>
         ))}
       </Tira>
     </section>
@@ -119,8 +113,9 @@ export function FichaProfe({ p, n = 0 }: { p: Profe; n?: number }) {
     ['Sede', p.sedes.map((s) => getSede(s)?.nombre).join(' y ')],
     ['Horarios', p.horarios],
     ['Formación', p.formacion.join(', ')],
-    ['Instagram', p.ejemplo && p.instagram ? `@${p.instagram}` : undefined],
+    ['Instagram', p.instagram && `@${p.instagram}`],
   ];
+  const faltan = datos.filter(([, v]) => !v).map(([t]) => (t === 'Instagram' ? t : t.toLowerCase()));
   return (
     <article className="figu">
       <div className={`figu-cara ${['pared', 'cemento', 'tinta'][n % 3]}`}>
@@ -130,17 +125,18 @@ export function FichaProfe({ p, n = 0 }: { p: Profe; n?: number }) {
       </div>
       <h3 className="t-m">{p.nombre}</h3>
       {p.filosofia && <p>{p.filosofia}</p>}
-      <dl>{datos.map(([t, v]) => <div key={t}><dt>{t}</dt><dd>{t === 'Instagram' && p.instagram && !p.ejemplo
+      <dl>{datos.filter(([, v]) => v).map(([t, v]) => <div key={t}><dt>{t}</dt><dd>{t === 'Instagram' && p.instagram && !p.ejemplo
         ? <a className="link" href={`https://www.instagram.com/${p.instagram}/`} target="_blank" rel="noopener">@{p.instagram}</a>
-        : v || <i>A confirmar</i>}</dd></div>)}</dl>
+        : v}</dd></div>)}
+        {faltan.length > 0 && <div className="figu-falta"><dt>A confirmar</dt><dd>{new Intl.ListFormat('es').format(faltan)}</dd></div>}</dl>
     </article>
   );
 }
 
-export function Equipo() {
+export function Equipo({ foto = fotos.equipo }: { foto?: Imagen }) {
   return (
     <section className="tinta equipo">
-      <Foto img={fotos.equipo} />
+      <Foto img={foto} />
       <div className="caja equipo-txt">
         <div>
           <h2 className="t-xl">Alguien <b><mark>te mira</mark></b> entrenar.</h2>

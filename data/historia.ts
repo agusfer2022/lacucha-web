@@ -12,11 +12,11 @@ export const historia: Hito[] = [
     dibujo: { nombre: 'cucha', fondo: 'pared' },
     frase: { texto: 'Se mejora o se mejora.' },
   },
-  { titulo: 'Florida', texto: 'El barrio donde la comunidad se hizo grande. Vinieron por la barra y se quedaron por la gente.', foto: fotos.colgada },
+  { titulo: 'Florida', texto: 'El barrio donde la comunidad se hizo grande. Vinieron por la barra y se quedaron por la gente.', foto: fotos.patioBarra },
   {
     titulo: 'Villa Urquiza',
     texto: 'Cuando Florida quedó chico, llegó la segunda sede. La misma cucha, ahora también en la Ciudad.',
-    foto: fotos.salon,
+    foto: fotos.salonLleno,
     frase: { texto: 'Avisale a tu perro que hay lugar.' },
   },
   {
