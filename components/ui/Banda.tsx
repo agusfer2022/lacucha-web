@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 
-/** Cinta de texto que corre sola, sin cortes. Frena con el mouse encima y se pausa al tocarla. */
+/** Cinta de texto que corre sola, sin cortes. No frena con el mouse encima; se pausa al tocarla. */
 export function Banda({ texto, tono = 'pared' }: { texto: string; tono?: 'pared' | 'tinta' }) {
   const [pausa, setPausa] = useState(false);
   const mitad = (n: number) => <span className="cinta-mitad" key={n}>{Array.from({ length: 4 }, (_, i) => <span key={i}>{texto}</span>)}</span>;

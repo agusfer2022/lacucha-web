@@ -66,7 +66,7 @@ export function Inicio() {
       <EventosIntro />
 
       <section className="tinta sec"><div className="caja">
-        <div className="titulo-fila"><h2 className="t-xl max-w-5xl">Ser parte de La Cucha tiene sus <b>beneficios.</b></h2></div>
+        <div className="titulo-fila"><h2 className="t-xl max-w-5xl">Ser parte de La Cucha tiene sus <b><mark className="en-cemento">beneficios.</mark></b></h2></div>
         <p className="t-lead mb-10 max-w-2xl">{getBeneficios().length} marcas y profesionales con descuentos para cuchistas.</p>
         <ul className="rubros t-poster" aria-label="Rubros">{getRubros().map((r, i, l) => <li key={r}>{r}{i < l.length - 1 && ','}</li>)}</ul>
         <div className="mt-10"><Boton href="/beneficios" tono="blanco">Descubrí todos los beneficios</Boton></div>
@@ -85,7 +85,7 @@ export function Nosotros() {
       <section className="tinta"><div className="tres">{[fotos.pelota, fotos.comunidad, fotos.hollow].map((f) => <Foto key={f.alt} img={f} sizes="34vw" />)}</div></section>
       <section className="sec papel"><div className="caja">
         <div className="manifiesto">
-          <h2 className="t-xl">Todo empezó en un <b><mark>garage.</mark></b></h2>
+          <h2 className="t-xl">Todo empezó en un <b><mark className="en-tinta">garage.</mark></b></h2>
           <Corte img={fotos.origen} sizes="(min-width: 64rem) 40vw, 100vw" />
           <div className="texto">
             <p className="t-lead">Antes de tener dirección, La Cucha fue el garage de una casa.</p>

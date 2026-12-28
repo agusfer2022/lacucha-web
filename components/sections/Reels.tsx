@@ -32,7 +32,7 @@ export function Reels({ videos }: { videos: VideoCorto[] }) {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const io = new IntersectionObserver((es) => es.forEach(({ target, isIntersecting }) => {
       const v = target as HTMLVideoElement;
-      if (isIntersecting) v.play().catch(() => {}); else v.pause();
+      if (isIntersecting) v.play().catch(() => {}); else if (!v.paused) v.pause();
     }), { threshold: 0.35 });
     caja.current?.querySelectorAll('.reel-previa').forEach((v) => io.observe(v));
     return () => io.disconnect();
@@ -61,7 +61,7 @@ export function Reels({ videos }: { videos: VideoCorto[] }) {
     <div ref={caja}>
       <Tira etiqueta="Reels de La Cucha" copia={items(true)} encabezado={
         <div>
-          <h2 className="t-xl">Mirá, probá y <b><mark>compartí.</mark></b></h2>
+          <h2 className="t-xl">Mirá, probá y <b><mark className="en-papel">compartí.</mark></b></h2>
           <div className="reels-temas" role="group" aria-label="Filtrar videos">
             {[undefined, ...temas].map((t) => <button key={t ?? 'todos'} aria-pressed={tema === t} onClick={() => elegir(t)}>{t ?? 'Todos'}</button>)}
           </div>

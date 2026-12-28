@@ -46,6 +46,8 @@
   mark { color: inherit; background: none; position: relative; display: inline-block; isolation: isolate; }
   mark::before { content: ""; position: absolute; z-index: -1; inset: -.04em -.16em -.02em; background: var(--color-pared); transform-origin: left; rotate: -1.2deg; clip-path: polygon(.6% 14%, 2% 3%, 34% 0, 68% 5%, 98% 1%, 100% 20%, 99% 52%, 99.7% 92%, 71% 97%, 38% 94%, 1.4% 100%, 0 61%); transition: scale .8s .35s var(--ease); }
   :is(.pared) mark::before { background: var(--color-papel); } .tinta mark { color: var(--color-tinta); }
+  /* El resaltador en los otros colores de la marca. */
+  mark.en-tinta { color: var(--color-papel); } mark.en-tinta::before { background: var(--color-tinta); rotate: .4deg; inset-block: -.07em -.05em; } mark.en-papel { margin-top: .16em; } mark.en-papel::before { background: var(--color-papel); rotate: .4deg; inset-block: -.2em -.05em; } mark.en-cemento::before { background: var(--color-cemento); rotate: -.5deg; inset-block: -.06em -.06em; }
   mark.raya::before { inset: auto 0 -.06em; height: .14em; background: var(--color-rojo); rotate: 0deg; } .tinta mark.raya { color: inherit; }
   .espera mark::before { scale: 0 1; }
   .saltar { position: fixed; left: 1rem; top: -5rem; z-index: 99; background: #fff; color: #000; padding: .75rem 1rem; }
@@ -539,10 +541,9 @@
   .banda p { display: flex; width: max-content; font-size: clamp(1.6rem, 4.4vw, 4rem); white-space: nowrap; }
   .cinta-mitad { display: flex; flex: none; } .cinta-mitad > span { padding-right: .7em; }
   .banda p { animation: cinta 36s linear infinite; }
-  .banda:hover p, .banda[data-pausa] p { animation-play-state: paused; }
+  .banda[data-pausa] p { animation-play-state: paused; }
   .banda button { position: absolute; inset: 0; width: 100%; } .banda button:focus-visible { outline-offset: -6px; }
   @media (max-width: 47.99rem) { .banda p { animation-duration: 24s; } }
-  @media (hover: none) { .banda:not([data-pausa]):hover p { animation-play-state: running; } }
   @media (prefers-reduced-motion: reduce) { .banda p { animation: none !important; } .banda button { display: none; } }
   @keyframes cinta { to { transform: translateX(-50%); } }
 
