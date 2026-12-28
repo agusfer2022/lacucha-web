@@ -35,3 +35,6 @@ export const nav: ItemNav[] = [
   { href: '/beneficios', label: 'Beneficios', nota: 'Para cuchistas' },
   { href: '/tienda', label: 'Tienda', nota: 'Ropa de La Cucha' },
 ];
+
+/** Etiqueta "Nuevo" del link tree. */
+export const avisos = { talleresNuevo: true };

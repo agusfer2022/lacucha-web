@@ -3,13 +3,14 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { ArrowDownRight, Image as IconoFoto } from 'lucide-react';
 import type { Imagen } from '@/data/types';
+import { archivo } from '@/lib/archivo';
 import { Dibujo, type NombreDibujo } from '@/components/ui/Dibujo';
 
 export function Foto({ img, sizes = '100vw', prioridad = false, className = '', children }: { img: Imagen; sizes?: string; prioridad?: boolean; className?: string; children?: ReactNode }) {
   return (
     <div className={`foto ${className}`}>
       {img.src
-        ? <Image src={`${process.env.NEXT_PUBLIC_BASE ?? ''}${img.src}`} alt={img.alt} fill sizes={sizes} preload={prioridad} quality={82} style={{ objectPosition: img.foco }} />
+        ? <Image src={archivo(img.src)} unoptimized={!img.src.startsWith('/') || undefined} alt={img.alt} fill sizes={sizes} preload={prioridad} quality={82} style={{ objectPosition: img.foco }} />
         : <div className="ph" aria-hidden><IconoFoto strokeWidth={1.25} /></div>}
       {children}
     </div>

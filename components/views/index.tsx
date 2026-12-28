@@ -17,7 +17,7 @@ import { Reels } from '@/components/sections/Reels';
 import { Valores } from '@/components/sections/Valores';
 import { profes as equipo, profesEjemplo } from '@/data/coaches';
 import { Planilla } from '@/components/sections/Planilla';
-import { constancia, logros, planes, vigencia } from '@/data/planes';
+import { constancia, logros, planes, valores } from '@/data/planes';
 import { Mural } from '@/components/sections/Mural';
 import { Podcast } from '@/components/sections/Podcast';
 import { DirectorioBeneficios } from '@/components/sections/DirectorioBeneficios';
@@ -373,7 +373,7 @@ export function Planes() {
           <thead><tr><th scope="col">Por semana</th><th scope="col">En efectivo</th><th scope="col">Precio de lista</th></tr></thead>
           <tbody>{planes.map((p) => <tr key={p.dias}><th scope="row"><b>{p.dias}</b> veces</th><td>{pesos(p.efectivo)}</td><td>{pesos(p.lista)}</td></tr>)}</tbody>
         </table>
-        <div className="valores-pie"><p>Valores vigentes desde {vigencia}.</p><Boton href="/contacto">Reservá tu clase de prueba</Boton></div>
+        <div className="valores-pie"><p>Valores vigentes desde {valores.vigencia}.</p><Boton href="/contacto">Reservá tu clase de prueba</Boton></div>
       </div></section>
       <section className="cemento sec"><div className="caja">
         <div className="titulo-fila"><h2 className="t-xl">Venís y ya sabés <b><mark>qué hacer.</mark></b></h2><p className="t-lead max-w-md">Tu plan llega en una planilla. Está dividido por días, y cada ejercicio tiene su video.</p></div>

@@ -5,7 +5,7 @@ import { Logo } from '@/components/ui/Logo';
 import { Redes } from '@/components/ui/Redes';
 import { Dibujo } from '@/components/ui/Dibujo';
 import { ArrowRight, CalendarDays, Dumbbell, Headphones, Ubicacion, WhatsApp } from '@/components/ui/iconos';
-import { enlaces, site } from '@/data/site';
+import { avisos, enlaces, site } from '@/data/site';
 import { canal, urlLlegar } from '@/lib/contacto';
 import { getEpisodios, getSedes } from '@/lib/content';
 
@@ -37,7 +37,7 @@ export function Links() {
         <h2>Para entrenar</h2>
         <ul className="links-fuerte">
           <Fila href={enlaces.planes} titulo="Planes mensuales" icono={<Dumbbell size={24} aria-hidden />} />
-          <Fila href={enlaces.talleres} titulo="Próximos talleres" tag="Nuevo" icono={<CalendarDays size={24} aria-hidden />} />
+          <Fila href={enlaces.talleres} titulo="Próximos talleres" tag={avisos.talleresNuevo ? 'Nuevo' : undefined} icono={<CalendarDays size={24} aria-hidden />} />
         </ul>
       </section>
       <section className="links-sedes">

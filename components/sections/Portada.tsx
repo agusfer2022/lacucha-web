@@ -3,9 +3,9 @@ import { useEffect, useRef, useState, type CSSProperties, type TouchEvent } from
 import { Boton, Foto } from '@/components/ui';
 import { ArrowLeft, ArrowRight } from '@/components/ui/iconos';
 import { frasesPortada as frases } from '@/data/frases';
+import { archivo } from '@/lib/archivo';
 import { site } from '@/data/site';
 
-const base = process.env.NEXT_PUBLIC_BASE ?? '';
 const largo = (l: string[]) => Math.max(...l.map((x) => x.length));
 
 /** Portada: las frases de La Cucha rotan a todo el ancho, cada una con su foto o video. La barra de progreso marca el ritmo. */
@@ -42,7 +42,7 @@ export function Portada() {
         {frases.map((f, n) => (n === 0 || listo) && (
           <div key={n} className="hero-capa" data-activa={n === i || undefined}>
             <Foto img={{ ...f.foto, alt: '' }} sizes="(min-width: 48rem) 64vw, 100vw" prioridad={n === 0} />
-            {f.video && <video src={base + f.video} data-n={n} muted loop playsInline preload="none" />}
+            {f.video && <video src={archivo(f.video)} data-n={n} muted loop playsInline preload="none" />}
           </div>
         ))}
       </div>

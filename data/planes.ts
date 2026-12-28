@@ -1,5 +1,5 @@
-/** Valores del flyer oficial "Conocé nuestros planes de pago". Al actualizarlos, cambiar también `vigencia`. */
-export const vigencia = 'noviembre de 2026';
+/** Valores del flyer oficial "Conocé nuestros planes de pago". Al actualizarlos, cambiar también la vigencia. */
+export const valores = { vigencia: 'noviembre de 2026' };
 export const planes = [
   { dias: 2, efectivo: 75000, lista: 83000 },
   { dias: 3, efectivo: 93000, lista: 103000 },
