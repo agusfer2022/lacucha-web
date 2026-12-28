@@ -4,7 +4,7 @@ import type { Disciplina, Evento, Imagen, Profe, Remera, Sede, VideoCorto } from
 import { fotos } from '@/data/images';
 import { site } from '@/data/site';
 import { getDisciplinas, getEpisodios, getEventos, getSede, getSedes } from '@/lib/content';
-import { ImagenPrenda } from '@/components/sections/Tienda';
+import Image from 'next/image';
 import { Podcast } from '@/components/sections/Podcast';
 import { Dibujo, type NombreDibujo } from '@/components/ui/Dibujo';
 import { Boton, Enlace, Foto } from '@/components/ui';
@@ -227,8 +227,8 @@ export const FichaRemera = ({ r }: { r: Remera }) => (
 export const TiendaIntro = () => (
   <section className="cemento sec tienda-intro">
     <div className="caja">
-      <div><h2 className="t-xl">La Cucha se lleva <b><mark className="raya">puesta.</mark></b></h2><p className="t-lead">Remeras, buzos, shorts, medias. Armá tu conjunto y consultanos.</p><Boton href="/tienda" tono="tinta">Entrá a la tienda</Boton></div>
-      <div className="percha" aria-hidden>{(['musculosa', 'buzo', 'short'] as const).map((p, i) => <ImagenPrenda key={p} prenda={p} color={i === 1 ? 'negro' : 'naranja'} />)}</div>
+      <div><h2 className="t-xl">La Cucha se lleva <b><mark className="raya">puesta.</mark></b></h2><p className="t-lead">Remeras, buzos, shorts, medias. Elegí la tuya y consultanos.</p><Boton href="/tienda" tono="tinta">Entrá a la tienda</Boton></div>
+      <div className="percha" aria-hidden>{(['musculosa', 'buzo', 'short'] as const).map((p, i) => <span key={p} className="prenda-img"><Image src={`${process.env.NEXT_PUBLIC_BASE ?? ''}/tienda/tela-${p}-${['blanca-lema', 'negra', 'blanca'][i]}.webp`} alt="" fill sizes="(min-width: 64rem) 24vw, 45vw" /></span>)}</div>
     </div>
   </section>
 );

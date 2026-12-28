@@ -37,4 +37,4 @@ export const nav: ItemNav[] = [
 ];
 
 /** Etiqueta "Nuevo" del link tree. */
-export const avisos = { talleresNuevo: true };
+export const avisos = { talleresNuevo: true, armarConjunto: false };

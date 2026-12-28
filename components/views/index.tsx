@@ -1,7 +1,7 @@
 import { fotos } from '@/data/images';
 import { historia } from '@/data/historia';
 import { Historia } from '@/components/sections/Historia';
-import { site } from '@/data/site';
+import { avisos, site } from '@/data/site';
 import type { Disciplina, Sede } from '@/data/types';
 import { getBeneficios, getDisciplina, getDisciplinas, getEpisodios, getEventos, getProfes, getPrendas, getRemeras, getSede, getSedes, getVideosCortos } from '@/lib/content';
 import { canal, mensajePrueba } from '@/lib/contacto';
@@ -319,16 +319,17 @@ export function Tienda() {
   const colgadas = prendas.filter(cuelga), resto = prendas.filter((p) => !cuelga(p));
   return (
     <>
-      <Cabecera dibujo="remera" titulo="Tienda" bajada="La ropa de La Cucha, para entrenar y para todo lo demás. Armá tu conjunto y consultanos." />
-      {colgadas.length > 0 && <section className="sec pared"><div className="caja">
+      <Cabecera dibujo="remera" titulo="Tienda" bajada="La ropa de La Cucha, para entrenar y para todo lo demás. Tocá la tela, elegí la tuya y consultanos." />
+      {colgadas.length > 0 && <section className="sec cemento"><div className="caja">
         <div className="titulo-fila"><h2 className="t-xl">Agarralas, <b>no muerden.</b></h2><p className="t-lead max-w-md">Tirá de la tela con el dedo o con el mouse.</p></div>
         <Perchero prendas={colgadas} />
+        <p className="mt-10 max-w-2xl">Los diseños y colores son de muestra. Consultanos por modelos, talles, precios y stock.</p>
       </div></section>}
-      {dibujadas.length > 0 && <section className="sec cemento"><div className="caja"><ArmadorConjunto prendas={dibujadas} /></div></section>}
+      {avisos.armarConjunto && dibujadas.length > 0 && <section className="sec pared"><div className="caja"><ArmadorConjunto prendas={dibujadas} /></div></section>}
       {resto.length > 0 && <section className="sec papel"><div className="caja">
         <h2 className="t-xl">Prenda <b>por prenda.</b></h2>
         <CatalogoPrendas prendas={resto} />
-        <p className="mt-10 max-w-2xl">{resto.some((p) => !p.foto?.src) && 'Los diseños y colores son ilustrativos. '}Consultanos por modelos, talles, precios y stock.</p>
+        <p className="mt-10 max-w-2xl">Consultanos por modelos, talles, precios y stock.</p>
       </div></section>}
       {remeras.length > 0 && <section className="sec tinta">
         <Tira etiqueta="Remeras de otros años" encabezado={<div><h2 className="t-xl">Las de <b>otros años.</b></h2><p className="t-lead mt-6 max-w-2xl">Un archivo de remeras transpiradas.</p></div>}>

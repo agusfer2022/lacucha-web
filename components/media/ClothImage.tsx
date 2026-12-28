@@ -279,6 +279,8 @@ class Escena {
   private trabados = 0;
   private nitidez = 2; // tope de devicePixelRatio. Baja sola si el equipo no llega
   private visible = false;
+  private alAparecer!: () => void;
+  private readonly aparece = new Promise<void>((ok) => { this.alAparecer = ok; });
   private perdida = false;
   private dedo: number | null = null;
   private readonly fin = new AbortController();
@@ -306,7 +308,7 @@ class Escena {
     document.addEventListener('visibilitychange', this.despertar, { signal });
     this.calma.addEventListener('change', this.despertar, { signal });
     this.tamano = new ResizeObserver(() => this.medir()); this.tamano.observe(caja);
-    this.vista = new IntersectionObserver(([e]) => { this.visible = e.isIntersecting; this.despertar(); }, { rootMargin: '80px' }); this.vista.observe(caja);
+    this.vista = new IntersectionObserver(([e]) => { this.visible = e.isIntersecting; if (this.visible) this.alAparecer(); this.despertar(); }, { rootMargin: '80px' }); this.vista.observe(caja);
   }
 
   private preparar() {
@@ -330,6 +332,7 @@ class Escena {
     if (/^https?:/.test(src) && new URL(src).origin !== location.origin) img.crossOrigin = 'anonymous';
     this.pidiendo = img; img.src = src;
     await img.decode();
+    await this.aparece; // lo que está lejos de la pantalla no gasta nada
     // Si mientras tanto se pidió otra, vale la última.
     if (this.fin.signal.aborted || this.pidiendo !== img) return;
     const aspecto = img.naturalWidth / img.naturalHeight, igual = this.tela && Math.abs(this.tela.aspecto - aspecto) < 0.01;
@@ -343,7 +346,7 @@ class Escena {
   }
 
   private armar() {
-    const chica = matchMedia('(max-width: 47.99rem), (pointer: coarse)').matches;
+    const chica = this.caja.clientWidth < 480 || matchMedia('(pointer: coarse)').matches;
     this.soltar();
     this.tela = new Tela(chica ? 28 : 40, chica ? 38 : 56, this.img!.naturalWidth / this.img!.naturalHeight, this.op.pins);
     // Arranca ya asentada, sin el sacudón del primer instante.

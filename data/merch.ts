@@ -30,9 +30,18 @@ export const remeras: Remera[] = [
 ];
 
 /** Mockups para la tela en 3D (scripts/telas.mjs). `clips`: de dónde cuelga, en milésimos del ancho. */
-export const telas: Record<string, { clips: [number, number]; alto: number }> = {
-  remera: { clips: [385, 615], alto: 1000 },
-  musculosa: { clips: [307, 693], alto: 1120 },
+export const telas: Record<string, { clips: [number, number]; alto: number; lema?: boolean }> = {
+  remera: { clips: [385, 615], alto: 1000, lema: true },
+  musculosa: { clips: [307, 693], alto: 1120, lema: true },
+  buzo: { clips: [452, 548], alto: 1000 },
+  short: { clips: [260, 740], alto: 1120 },
+  pantalon: { clips: [325, 675], alto: 1120 },
+  medias: { clips: [213, 643], alto: 1120 },
+};
+/** Colores de los mockups, por género de la prenda. La clave es el nombre del archivo. */
+export const coloresTela = {
+  negra: { m: 'negro', f: 'negra', fp: 'negras' },
+  blanca: { m: 'blanco', f: 'blanca', fp: 'blancas' },
 };
 /** Cuelgan las prendas con mockup, salvo que ya tengan una foto real. */
 export const cuelga = (p: Prenda) => p.id in telas && !p.foto?.src;

@@ -122,11 +122,11 @@ export function Tienda({ v, set }: Editor<'tienda'>) {
       {v.prendas.map((p, i) => {
         const nombre = p.nombre || 'Prenda sin nombre';
         return (
-          <Ficha key={p.id} id={p.id} abierta={abierta} abrir={abrir} img={p.foto?.src ? p.foto : p.zona && { src: `/tienda/${p.id}-negro.webp`, alt: '' }} titulo={nombre}
+          <Ficha key={p.id} id={p.id} abierta={abierta} abrir={abrir} img={p.foto?.src ? p.foto : p.zona && { src: `/tienda/tela-${p.id}-negra.webp`, alt: '' }} titulo={nombre}
             nota={!prendaLista(p) ? 'Faltan el nombre o la foto para que se vea' : p.oculto ? 'Oculta en la web' : p.precio ? `$${plata(p.precio)}` : 'Sin precio: se consulta'}
             acciones={<Acciones nombre={nombre} i={i} total={v.prendas.length} onMover={(d) => set({ ...v, prendas: mover(v.prendas, i, d) })} onBorrar={() => set((a) => ({ ...a, prendas: a.prendas.filter((x) => x.id !== p.id) }), 'Prenda quitada')} />}>
             <FotoFicha img={p.foto} texto="Subir foto real" onChange={(foto) => prenda(p.id, { foto })} />
-            {p.zona && (p.foto?.src ? <button type="button" className="link" onClick={() => prenda(p.id, { foto: undefined })}>Volver a la ilustración</button> : <p className="pn-ayuda">Hoy se ve una ilustración. Con una foto real, se deja de elegir el color.</p>)}
+            {p.zona && (p.foto?.src ? <button type="button" className="link" onClick={() => prenda(p.id, { foto: undefined })}>Volver al mockup</button> : <p className="pn-ayuda">Hoy cuelga un mockup con efecto de tela. Con una foto real, pasa al catálogo y se deja de elegir el color.</p>)}
             <div className="pn-dos"><Campo label="Nombre" value={p.nombre} onChange={(x) => prenda(p.id, { nombre: x })} /><Campo label="Precio" className="pn-plata" inputMode="numeric" value={plata(p.precio ?? 0)} onChange={(x) => prenda(p.id, { precio: numero(x) || undefined })} ayuda="Opcional." /></div>
             <Campo label="Descripción corta" value={p.bajada} onChange={(bajada) => prenda(p.id, { bajada })} />
             <Mostrar x={p} cambiar={(n) => prenda(p.id, n)} />

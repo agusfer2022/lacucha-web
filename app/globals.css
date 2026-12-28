@@ -510,9 +510,10 @@
   .colgada-gancho { position: absolute; z-index: 1; top: 0; left: 50%; height: 7%; translate: -50% 0; overflow: visible; pointer-events: none; }
   .colgada-pie { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.25rem; margin-top: .75rem; }
   .colgada-pie .link { margin-right: auto; } .colgada-pie::after { content: ""; order: 1; width: 100%; } .colgada-pie .link { order: 2; }
-  .perchero-tipo { display: none; }
+  .perchero-tipo { display: none; } .tienda-intro .prenda-img img { filter: drop-shadow(.4rem .8rem .8rem rgb(13 11 11 / .28)); }
   @media (max-width: 47.99rem) { .perchero-tipo { display: flex; } .colgada:not([data-visible]) { display: none; } }
-  @media (min-width: 48rem) { .perchero { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 2rem; } .colgada-escena { --fuga: 1rem; height: clamp(26rem, 44vw, 42rem); } }
+  @media (min-width: 48rem) { .perchero { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem 2rem; } .colgada-escena { --fuga: 1rem; height: 43vw; } }
+  @media (min-width: 64rem) { .perchero { grid-template-columns: repeat(3, minmax(0, 1fr)); } .colgada-escena { height: clamp(18rem, 31vw, 34rem); } }
   .catalogo { display: grid; gap: clamp(2.5rem, 4vw, 4rem) clamp(1rem, 2vw, 2rem); margin-top: clamp(2.5rem, 5vw, 4.5rem); }
   .prenda-foto { background: var(--color-cemento); padding: 8%; overflow: hidden; transition: background .4s; } .prenda-foto[data-color="crudo"] { background: var(--color-pared); } .prenda-foto[data-color="naranja"] { background: var(--color-tinta); }
   .prenda-real { padding: 0; aspect-ratio: 1; } .prenda-real .foto { height: 100%; }
