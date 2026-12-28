@@ -27,10 +27,39 @@ export function Reels({ videos }: { videos: VideoCorto[] }) {
     return () => io.disconnect();
   }, [activo]);
 
+  // Los que se ven en pantalla muestran un adelanto mudo de seis segundos.
+  useEffect(() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const io = new IntersectionObserver((es) => es.forEach(({ target, isIntersecting }) => {
+      const v = target as HTMLVideoElement;
+      if (isIntersecting) v.play().catch(() => {}); else v.pause();
+    }), { threshold: 0.35 });
+    caja.current?.querySelectorAll('.reel-previa').forEach((v) => io.observe(v));
+    return () => io.disconnect();
+  }, [tema]);
+
   const elegir = (t?: string) => { setTema(t); setActivo(undefined); caja.current?.querySelector('.tira')?.scrollTo({ left: 0 }); };
+  const items = (copia: boolean) => lista.map((v) => {
+          const id = copia ? `${v.id}-copia` : v.id;
+          const on = activo === id;
+          return (
+            <li key={id} className={`tira-reel tira-video${copia ? ' copia' : ''}`} aria-hidden={copia || undefined}>
+              <article className="reel tinta" data-on={on || undefined}>
+                {v.miniatura && <Foto img={v.miniatura} sizes="(min-width: 48rem) 22vw, 62vw" />}
+                {v.video && <video className="reel-previa" src={base + v.video.replace('/videos/', '/videos/previa-')} muted loop playsInline preload="none" aria-hidden tabIndex={-1} onPlaying={(e) => { e.currentTarget.dataset.anda = ''; }} />}
+                {v.video && <video src={base + v.video} data-id={id} muted={mudo} loop playsInline preload="none" />}
+                {v.video
+                  ? <button className="reel-tapa" onClick={() => setActivo(on ? undefined : id)} aria-label={`${on ? 'Pausar' : 'Reproducir'}: ${v.titulo}`}><span className="reel-play">{on ? <Pause fill="currentColor" size={13} aria-hidden /> : <Play fill="currentColor" size={13} aria-hidden />}</span></button>
+                  : <a className="reel-tapa" href={v.url} target="_blank" rel="noopener" aria-label={`${v.titulo}, se abre en YouTube`}><span className="reel-play"><ArrowRight size={15} aria-hidden /></span></a>}
+                {on && <button className="reel-mudo" onClick={() => setMudo((x) => !x)} aria-label={mudo ? 'Activar sonido' : 'Silenciar'}>{mudo ? <VolumeX size={20} aria-hidden /> : <Volume2 size={20} aria-hidden />}</button>}
+                <div className="reel-texto"><strong>{v.titulo}</strong><span>{v.autor ? `Con ${v.autor}` : v.categoria}</span></div>
+              </article>
+            </li>
+          );
+        });
   return (
     <div ref={caja}>
-      <Tira etiqueta="Reels de La Cucha" encabezado={
+      <Tira etiqueta="Reels de La Cucha" copia={items(true)} encabezado={
         <div>
           <h2 className="t-xl">Mirá, probá y <b><mark>compartí.</mark></b></h2>
           <div className="reels-temas" role="group" aria-label="Filtrar videos">
@@ -38,22 +67,7 @@ export function Reels({ videos }: { videos: VideoCorto[] }) {
           </div>
         </div>
       }>
-        {lista.map((v) => {
-          const on = activo === v.id;
-          return (
-            <li key={v.id} className="tira-reel tira-video">
-              <article className="reel tinta" data-on={on || undefined}>
-                {v.miniatura && <Foto img={v.miniatura} sizes="(min-width: 48rem) 22vw, 62vw" />}
-                {v.video && <video src={base + v.video} data-id={v.id} muted={mudo} loop playsInline preload="none" />}
-                {v.video
-                  ? <button className="reel-tapa" onClick={() => setActivo(on ? undefined : v.id)} aria-label={`${on ? 'Pausar' : 'Reproducir'}: ${v.titulo}`}><span className="reel-play">{on ? <Pause fill="currentColor" size={18} aria-hidden /> : <Play fill="currentColor" size={18} aria-hidden />}</span></button>
-                  : <a className="reel-tapa" href={v.url} target="_blank" rel="noopener" aria-label={`${v.titulo}, se abre en YouTube`}><span className="reel-play"><ArrowRight size={20} aria-hidden /></span></a>}
-                {on && <button className="reel-mudo" onClick={() => setMudo((x) => !x)} aria-label={mudo ? 'Activar sonido' : 'Silenciar'}>{mudo ? <VolumeX size={20} aria-hidden /> : <Volume2 size={20} aria-hidden />}</button>}
-                <div className="reel-texto"><strong>{v.titulo}</strong><span>{v.autor ? `Con ${v.autor}` : v.categoria}</span></div>
-              </article>
-            </li>
-          );
-        })}
+        {items(false)}
       </Tira>
     </div>
   );

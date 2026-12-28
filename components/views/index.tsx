@@ -125,7 +125,7 @@ export function Entrenamiento() {
         </ul>
       </div></section>
       <section className="tinta sec">
-        <Tira etiqueta="Videos de ejercicios" encabezado={<div><h2 className="t-xl">Mirá <b>cómo se hace.</b></h2><p className="t-lead mt-6 max-w-2xl">Ejercicios explicados en nuestro canal, grabados en La Cucha.</p></div>}>
+        <Tira etiqueta="Videos de ejercicios" copia={getVideosCortos('youtube').map((v) => <li key={`${v.id}-copia`} className="tira-reel copia" aria-hidden><FichaVideo v={v} /></li>)} encabezado={<div><h2 className="t-xl">Mirá <b>cómo se hace.</b></h2><p className="t-lead mt-6 max-w-2xl">Ejercicios explicados en nuestro canal, grabados en La Cucha.</p></div>}>
           {getVideosCortos('youtube').map((v) => <li key={v.id} className="tira-reel"><FichaVideo v={v} /></li>)}
         </Tira>
         <div className="caja mt-8"><Boton href={`${site.youtube}/shorts`} tono="blanco">Ver todos en YouTube</Boton></div>

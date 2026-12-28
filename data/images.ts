@@ -9,6 +9,7 @@ const f = (archivo: string, alt: string, foco?: string): Imagen => ({ src: `/fot
 export const fotos = {
   hero: f('neon-anillas', 'Una mujer colgada de las anillas, al lado del neón que dice Se mejora o se mejora', '50% 46%'),
   comunidad: f('patio-barra', 'Entrenamiento en la barra del patio, con el mural de La Cucha atrás', '50% 60%'),
+  patio: f('patio-barra', 'Gente entrenando en la barra del patio, con el mural de La Cucha atrás', '50% 38%'),
   origen: f('vertical-isotipo', 'Una vertical contra la pared negra con el isotipo de La Cucha', '50% 45%'),
   equipo: f('dominada-salon', 'Una mujer haciendo una dominada en el salón', '50% 35%'),
   acondicionamiento: f('disco', 'Un hombre entrenando con un disco', '50% 35%'),

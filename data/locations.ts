@@ -41,6 +41,7 @@ export const sedes: Sede[] = [
     disciplinas: ['acondicionamiento', 'calistenia', 'bienestar-y-salud', 'preparacion-fisica'],
     disciplinasEstado,
     whatsapp,
-    fotos: [],
+    // A confirmar: que el patio del mural sea el de Florida.
+    fotos: [fotos.patio],
   },
 ];

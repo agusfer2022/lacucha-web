@@ -105,7 +105,7 @@ export function Comunidad({ titulo, bajada }: { titulo: ReactNode; bajada: React
 export const FichaVideo = ({ v }: { v: VideoCorto }) => (
   <a className="reel tinta" href={v.url} target="_blank" rel="noopener">
     {v.miniatura && <Foto img={v.miniatura} sizes="(min-width: 48rem) 20vw, 50vw" />}
-    <span className="reel-play"><Play fill="currentColor" size={18} aria-hidden /></span>
+    <span className="reel-play"><Play fill="currentColor" size={13} aria-hidden /></span>
     <strong>{v.titulo}</strong>
   </a>
 );

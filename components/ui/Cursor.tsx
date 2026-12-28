@@ -31,7 +31,7 @@ export function Cursor() {
       if (!visto) { visto = true; cx = x; cy = y; }
       const t = e.target as Element;
       const palabra = palabras.find(([q]) => t.closest?.(q))?.[1] ?? '';
-      el.dataset.estado = palabra ? 'palabra' : t.closest?.('input, textarea') && !t.closest('label') ? 'oculto' : t.closest?.(activo) ? 'activo' : 'libre';
+      el.dataset.estado = palabra ? 'palabra' : t.closest?.('input, textarea') && !t.closest('label') ? 'oculto' : t.closest?.(activo) && !t.closest('.nav') ? 'activo' : 'libre';
       if (palabra) el.querySelector('span')!.textContent = palabra;
       pedido ||= requestAnimationFrame(paso);
     };

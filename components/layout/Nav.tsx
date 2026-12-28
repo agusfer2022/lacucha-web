@@ -20,23 +20,6 @@ export function Nav() {
   const [bajo, setBajo] = useState(false);
   const cabecera = useRef<HTMLElement>(null);
   const boton = useRef<HTMLButtonElement>(null);
-  const barra = useRef<HTMLElement>(null);
-  // La marca viaja al ítem que mirás y vuelve al de la página en la que estás.
-  const marcar = (el?: Element | null) => {
-    const b = barra.current;
-    const e = (el ?? b?.querySelector(':scope > [aria-current], :scope > .desplegable:has([data-actual])')) as HTMLElement | null | undefined;
-    b?.querySelectorAll('[data-marca]').forEach((x) => x.removeAttribute('data-marca'));
-    e?.setAttribute('data-marca', '');
-    b?.style.setProperty('--mx', `${e?.offsetLeft ?? 0}px`);
-    b?.style.setProperty('--mw', `${e?.offsetWidth ?? 0}px`);
-  };
-  useEffect(() => {
-    marcar();
-    const f = () => marcar();
-    document.fonts?.ready.then(f);
-    addEventListener('resize', f);
-    return () => removeEventListener('resize', f);
-  }, [ruta]);
 
   useEffect(() => {
     const f = () => setBajo(window.scrollY > 40);
@@ -71,7 +54,7 @@ export function Nav() {
 
   const actual = (h: string) => (ruta === h || ruta.startsWith(`${h}/`) ? 'page' as const : undefined);
   const comunidad = nav.filter((n) => n.comunidad);
-  const enlace = (h: string) => { const n = nav.find((x) => x.href === h)!; return <Link href={n.href} aria-current={actual(n.href)}><span>{n.label}</span></Link>; };
+  const enlace = (h: string) => { const n = nav.find((x) => x.href === h)!; return <Link href={n.href} aria-current={actual(n.href)}><Rueda>{n.label}</Rueda></Link>; };
 
   const cerrarMenu = () => setAbierto(false);
   // Tocar la página en la que ya estás no navega: te lleva arriba.
@@ -97,9 +80,8 @@ export function Nav() {
       <MotionConfig reducedMotion="user">
         <header ref={cabecera} className="nav" data-solida={bajo || abierto} onClick={subir}>
           <div className="nav-in">
-            <Link href="/" className="nav-logo" onClick={cerrarMenu} aria-label="La Cucha, ir al inicio"><IsotipoVivo key={ruta} alto={42} /></Link>
-            <nav ref={barra} className="nav-links" aria-label="Principal" onPointerOver={(e) => marcar((e.target as Element).closest('.nav-links > a, .desplegable'))} onPointerLeave={() => marcar()} onFocus={(e) => marcar(e.target.closest('.nav-links > a, .desplegable'))} onBlur={() => marcar()}>
-              <i className="nav-marca" aria-hidden />
+            <Link href="/" className="nav-logo" onClick={cerrarMenu} aria-label="La Cucha, ir al inicio"><IsotipoVivo key={ruta} alto={36} /></Link>
+            <nav className="nav-links" aria-label="Principal">
               {enlace('/')}
               {enlace('/entrenamiento')}
               {enlace('/planes')}
@@ -145,24 +127,39 @@ export function Nav() {
   );
 }
 
+/** La palabra gira y aparece en naranja. No cambia ni la fuente ni el ancho. */
+const Rueda = ({ children }: { children: string }) => <span className="rueda"><span data-t={children}>{children}</span></span>;
+
 function Desplegable({ items, actual }: { items: typeof nav; actual: (h: string) => 'page' | undefined }) {
   const [ver, setVer] = useState(false);
-  const mouse = (v: boolean) => (e: React.PointerEvent) => { if (e.pointerType === 'mouse') setVer(v); };
+  const caja = useRef<HTMLDivElement>(null);
+  const fijo = useRef(false);
+  const espera = useRef(0);
+  const cerrar = () => { fijo.current = false; setVer(false); };
+  // Con el mouse se abre al pasar y se cierra al salir, con un margen para no perderlo en el camino.
+  // Un clic lo deja fijo hasta tocar afuera, elegir una página o apretar Escape.
+  const entrar = (e: React.PointerEvent) => { if (e.pointerType === 'mouse') { clearTimeout(espera.current); setVer(true); } };
+  const salir = (e: React.PointerEvent) => { if (e.pointerType === 'mouse' && !fijo.current) { clearTimeout(espera.current); espera.current = window.setTimeout(() => { if (!fijo.current) setVer(false); }, 220); } };
+  useEffect(() => {
+    const afuera = (e: PointerEvent) => { if (!caja.current?.contains(e.target as Node)) cerrar(); };
+    addEventListener('pointerdown', afuera);
+    return () => { removeEventListener('pointerdown', afuera); clearTimeout(espera.current); };
+  }, []);
   return (
-    <div className="desplegable" onPointerEnter={mouse(true)} onPointerLeave={mouse(false)}
-      onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setVer(false); }}
-      onKeyDown={(e) => { if (e.key === 'Escape') { setVer(false); e.currentTarget.querySelector('button')?.focus(); }
+    <div ref={caja} className="desplegable" onPointerEnter={entrar} onPointerLeave={salir}
+      onBlur={(e) => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) cerrar(); }}
+      onKeyDown={(e) => { if (e.key === 'Escape') { cerrar(); e.currentTarget.querySelector('button')?.focus(); }
         if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
         e.preventDefault(); setVer(true);
-        const caja = e.currentTarget;
-        requestAnimationFrame(() => { const l = [...caja.querySelectorAll('a')]; const n = l.indexOf(document.activeElement as HTMLAnchorElement); l.at(e.key === 'ArrowDown' ? (n + 1) % l.length : n <= 0 ? -1 : n - 1)?.focus(); });
+        const c = e.currentTarget;
+        requestAnimationFrame(() => { const l = [...c.querySelectorAll('a')]; const n = l.indexOf(document.activeElement as HTMLAnchorElement); l.at(e.key === 'ArrowDown' ? (n + 1) % l.length : n <= 0 ? -1 : n - 1)?.focus(); });
       }}>
       <button aria-expanded={ver} aria-controls="comunidad" data-actual={items.some((n) => actual(n.href)) || undefined}
-        onClick={(e) => setVer((x) => (e.detail && matchMedia('(hover: hover)').matches ? true : !x))}><span>Comunidad</span> <ChevronDown size={18} strokeWidth={2.6} aria-hidden /></button>
+        onClick={(e) => { if ((e.nativeEvent as PointerEvent).pointerType === 'mouse' || !ver) { fijo.current = true; setVer(true); } else cerrar(); }}><Rueda>Comunidad</Rueda><ChevronDown size={15} strokeWidth={2.6} aria-hidden /></button>
       <AnimatePresence>
         {ver && (
           <m.div id="comunidad" className="desplegable-panel" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.2, ease }}>
-            <ul>{items.map((n) => <li key={n.href}><Link href={n.href} aria-current={actual(n.href)}><strong>{n.label}</strong><span>{n.nota}</span></Link></li>)}</ul>
+            <ul>{items.map((n) => <li key={n.href}><Link href={n.href} aria-current={actual(n.href)} onClick={cerrar}><strong>{n.label}</strong><span>{n.nota}</span></Link></li>)}</ul>
           </m.div>
         )}
       </AnimatePresence>
