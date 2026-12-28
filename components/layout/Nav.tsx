@@ -4,9 +4,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, LazyMotion, MotionConfig, domAnimation } from 'motion/react';
 import * as m from 'motion/react-m';
-import { ChevronDown, Instagram, WhatsApp } from '@/components/ui/iconos';
-import { canal } from '@/lib/contacto';
-import { getSedes } from '@/lib/content';
+import { ChevronDown, Instagram } from '@/components/ui/iconos';
 import { IsotipoVivo } from '@/components/ui/IsotipoVivo';
 import { nav, site } from '@/data/site';
 
@@ -110,7 +108,6 @@ export function Nav() {
               {enlace('/beneficios')}
               {enlace('/tienda')}
             </nav>
-            <a className="nav-wa" href={canal(getSedes()[0], '¡Hola! Quiero hacer una consulta.').url} target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp, se abre en otra pestaña"><WhatsApp size={24} /></a>
             <Link className="btn nav-cta" href="/contacto">Clase de prueba</Link>
             <button ref={boton} className="nav-abrir" onClick={() => setAbierto((x) => !x)} aria-label={abierto ? 'Cerrar menú' : 'Abrir menú'} aria-expanded={abierto} aria-controls="menu"><span aria-hidden>{abierto ? 'Cerrar' : 'Menú'}</span><b aria-hidden><i /><i /></b></button>
           </div>
