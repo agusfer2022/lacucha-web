@@ -1,6 +1,6 @@
-:HL["/lacucha-web/_next/static/chunks/0an2btdfs6nar.css","style"]
+:HL["/lacucha-web/_next/static/chunks/25umy5cg_c1u0.css","style"]
 :HL["/lacucha-web/_next/static/media/archivo-s.p.2oj2kfsmwdoku.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/lacucha-web/logos/isotipo-blanco.svg","image"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"remeras","h":64,"c":"$Q2"}]]
-0:{"b":"wwnBqRT8esnaeZFPab0hV","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"c0WH7vrmal-By0vsfygq0","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
