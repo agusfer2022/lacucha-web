@@ -7,7 +7,7 @@ import * as m from 'motion/react-m';
 import { ChevronDown, Instagram, WhatsApp } from '@/components/ui/iconos';
 import { canal } from '@/lib/contacto';
 import { getSedes } from '@/lib/content';
-import { Logo } from '@/components/ui/Logo';
+import { IsotipoVivo } from '@/components/ui/IsotipoVivo';
 import { nav, site } from '@/data/site';
 
 const ease = [0.2, 0.8, 0.2, 1] as const;
@@ -23,12 +23,14 @@ export function Nav() {
   const cabecera = useRef<HTMLElement>(null);
   const boton = useRef<HTMLButtonElement>(null);
   const barra = useRef<HTMLElement>(null);
-  // La marca naranja viaja al ítem que mirás y vuelve al de la página en la que estás.
+  // La marca viaja al ítem que mirás y vuelve al de la página en la que estás.
   const marcar = (el?: Element | null) => {
     const b = barra.current;
     const e = (el ?? b?.querySelector(':scope > [aria-current], :scope > .desplegable:has([data-actual])')) as HTMLElement | null | undefined;
+    b?.querySelectorAll('[data-marca]').forEach((x) => x.removeAttribute('data-marca'));
+    e?.setAttribute('data-marca', '');
     b?.style.setProperty('--mx', `${e?.offsetLeft ?? 0}px`);
-    b?.style.setProperty('--mw', `${e?.offsetWidth ?? 0}`);
+    b?.style.setProperty('--mw', `${e?.offsetWidth ?? 0}px`);
   };
   useEffect(() => {
     marcar();
@@ -71,7 +73,7 @@ export function Nav() {
 
   const actual = (h: string) => (ruta === h || ruta.startsWith(`${h}/`) ? 'page' as const : undefined);
   const comunidad = nav.filter((n) => n.comunidad);
-  const enlace = (h: string) => { const n = nav.find((x) => x.href === h)!; return <Link href={n.href} aria-current={actual(n.href)} data-t={n.label}><span>{n.label}</span></Link>; };
+  const enlace = (h: string) => { const n = nav.find((x) => x.href === h)!; return <Link href={n.href} aria-current={actual(n.href)}><span>{n.label}</span></Link>; };
 
   const cerrarMenu = () => setAbierto(false);
   // Tocar la página en la que ya estás no navega: te lleva arriba.
@@ -97,7 +99,7 @@ export function Nav() {
       <MotionConfig reducedMotion="user">
         <header ref={cabecera} className="nav" data-solida={bajo || abierto} onClick={subir}>
           <div className="nav-in">
-            <Link href="/" className="nav-logo" onClick={cerrarMenu} aria-label="La Cucha, ir al inicio"><Logo variante="isotipo-blanco" alto={40} decorativo /><span aria-hidden>La Cucha</span></Link>
+            <Link href="/" className="nav-logo" onClick={cerrarMenu} aria-label="La Cucha, ir al inicio"><IsotipoVivo key={ruta} alto={42} /></Link>
             <nav ref={barra} className="nav-links" aria-label="Principal" onPointerOver={(e) => marcar((e.target as Element).closest('.nav-links > a, .desplegable'))} onPointerLeave={() => marcar()} onFocus={(e) => marcar(e.target.closest('.nav-links > a, .desplegable'))} onBlur={() => marcar()}>
               <i className="nav-marca" aria-hidden />
               {enlace('/')}
@@ -159,7 +161,7 @@ function Desplegable({ items, actual }: { items: typeof nav; actual: (h: string)
         requestAnimationFrame(() => { const l = [...caja.querySelectorAll('a')]; const n = l.indexOf(document.activeElement as HTMLAnchorElement); l.at(e.key === 'ArrowDown' ? (n + 1) % l.length : n <= 0 ? -1 : n - 1)?.focus(); });
       }}>
       <button aria-expanded={ver} aria-controls="comunidad" data-actual={items.some((n) => actual(n.href)) || undefined}
-        onClick={(e) => setVer((x) => (e.detail && matchMedia('(hover: hover)').matches ? true : !x))} data-t="Comunidad"><span>Comunidad</span> <ChevronDown size={18} strokeWidth={2.6} aria-hidden /></button>
+        onClick={(e) => setVer((x) => (e.detail && matchMedia('(hover: hover)').matches ? true : !x))}><span>Comunidad</span> <ChevronDown size={18} strokeWidth={2.6} aria-hidden /></button>
       <AnimatePresence>
         {ver && (
           <m.div id="comunidad" className="desplegable-panel" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.2, ease }}>

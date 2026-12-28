@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import { BarraMovil } from '@/components/layout/BarraMovil';
 import { Footer } from '@/components/layout/Footer';
 import { Nav } from '@/components/layout/Nav';
+import { Cursor } from '@/components/ui/Cursor';
 import { Animaciones } from '@/components/ui/Animaciones';
 import { site } from '@/data/site';
 import './globals.css';
@@ -41,6 +42,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Footer />
         <BarraMovil />
         <Animaciones />
+        <Cursor />
       </body>
     </html>
   );

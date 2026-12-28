@@ -1,6 +1,7 @@
 'use client';
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type TouchEvent } from 'react';
 import { Boton, Foto } from '@/components/ui';
+import { ArrowLeft, ArrowRight } from '@/components/ui/iconos';
 import { frasesPortada as frases } from '@/data/frases';
 import { site } from '@/data/site';
 
@@ -13,7 +14,16 @@ export function Portada() {
   const [pausa, setPausa] = useState(false);
   const [listo, setListo] = useState(false);
   const fondo = useRef<HTMLDivElement>(null);
-  const ir = (n: number) => setI(n % frases.length);
+  const ir = (n: number) => setI((n + frases.length) % frases.length);
+  // Quien elige una frase toma el control: la rotación automática se frena.
+  const elegir = (n: number) => { ir(n); setPausa(true); };
+  const toque = useRef<[number, number] | null>(null);
+  const soltar = (e: TouchEvent) => {
+    const [x, y] = toque.current ?? [0, 0];
+    const dx = e.changedTouches[0].clientX - x;
+    if (toque.current && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(e.changedTouches[0].clientY - y) * 1.5) elegir(i + (dx < 0 ? 1 : -1));
+    toque.current = null;
+  };
 
   // El resto de las fotos se carga después de la primera, para no demorarla.
   useEffect(() => { const t = setTimeout(() => setListo(true), 1200); return () => clearTimeout(t); }, []);
@@ -21,13 +31,13 @@ export function Portada() {
   useEffect(() => {
     const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
     fondo.current?.querySelectorAll('video').forEach((v) => {
-      if (Number(v.dataset.n) === i && !pausa && !quieto) v.play().catch(() => {});
+      if (Number(v.dataset.n) === i && !quieto) v.play().catch(() => {});
       else v.pause();
     });
-  }, [i, pausa, listo]);
+  }, [i, listo]);
 
   return (
-    <section className="hero tinta" data-pausa={pausa || undefined}>
+    <section className="hero tinta" data-pausa={pausa || undefined} onTouchStart={(e) => { toque.current = [e.touches[0].clientX, e.touches[0].clientY]; }} onTouchEnd={soltar}>
       <div className="hero-foto" ref={fondo} aria-hidden>
         {frases.map((f, n) => (n === 0 || listo) && (
           <div key={n} className="hero-capa" data-activa={n === i || undefined}>
@@ -51,9 +61,10 @@ export function Portada() {
           <div className="botones"><Boton href="/contacto">Quiero entrenar</Boton><Boton href="/nosotros" tono="linea">Conocé La Cucha</Boton></div>
         </div>
         <div className="hero-ctl" role="group" aria-label="Frases de La Cucha">
-          <button className="hero-pausa" onClick={() => setPausa((x) => !x)} aria-label={pausa ? 'Reanudar las frases' : 'Pausar las frases'}><i /></button>
+          <button className="hero-flecha" onClick={() => elegir(i - 1)} aria-label="Frase anterior"><ArrowLeft size={22} aria-hidden /></button>
+          <button className="hero-flecha" onClick={() => elegir(i + 1)} aria-label="Frase siguiente"><ArrowRight size={22} aria-hidden /></button>
           {frases.map((f, n) => (
-            <button key={n} onClick={() => ir(n)} aria-label={f.renglones.flat().join(' ')} aria-current={n === i || undefined}>
+            <button key={n} onClick={() => elegir(n)} aria-label={f.renglones.flat().join(' ')} aria-current={n === i || undefined}>
               <i onAnimationEnd={() => ir(n + 1)} />
             </button>
           ))}
