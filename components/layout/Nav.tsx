@@ -59,6 +59,11 @@ export function Nav() {
   const enlace = (h: string) => { const n = nav.find((x) => x.href === h)!; return <Link href={n.href} aria-current={actual(n.href)}>{n.label}</Link>; };
 
   const cerrarMenu = () => setAbierto(false);
+  // Tocar la página en la que ya estás no navega: te lleva arriba.
+  const subir = (e: React.MouseEvent) => {
+    const a = (e.target as Element).closest<HTMLAnchorElement>('a:not([target])');
+    if (a && a.pathname === location.pathname) scrollTo({ top: 0, behavior: 'instant' });
+  };
   const fila = (h: string) => {
     const n = nav.find((x) => x.href === h)!;
     return (
@@ -75,10 +80,11 @@ export function Nav() {
   return (
     <LazyMotion features={domAnimation} strict>
       <MotionConfig reducedMotion="user">
-        <header ref={cabecera} className="nav" data-solida={bajo || abierto}>
+        <header ref={cabecera} className="nav" data-solida={bajo || abierto} onClick={subir}>
           <div className="caja nav-in">
             <Link href="/" className="nav-logo" onClick={cerrarMenu} aria-label="La Cucha, ir al inicio"><Logo variante="isotipo-blanco" alto={40} decorativo /></Link>
             <nav className="nav-links" aria-label="Principal">
+              {enlace('/')}
               {enlace('/entrenamiento')}
               {enlace('/sedes')}
               <Desplegable key={ruta} items={comunidad} actual={actual} />
@@ -99,7 +105,7 @@ export function Nav() {
                 transition={{ duration: 0.6, ease }}>
                 <nav aria-label="Menú">
                   <m.ul variants={lista} initial="cerrado" animate="abierto">
-                    {['/entrenamiento', '/sedes'].map(fila)}
+                    {['/', '/entrenamiento', '/sedes'].map(fila)}
                     <m.li className="menu-grupo">
                       <m.p id="menu-comunidad" variants={nota}>Comunidad</m.p>
                       <ul aria-labelledby="menu-comunidad">

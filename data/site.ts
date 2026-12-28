@@ -24,6 +24,7 @@ export const enlaces = {
 export interface ItemNav { href: string; label: string; nota: string; comunidad?: boolean }
 
 export const nav: ItemNav[] = [
+  { href: '/', label: 'Inicio', nota: 'La Cucha' },
   { href: '/entrenamiento', label: 'Entrenamiento', nota: 'Cuatro disciplinas' },
   { href: '/sedes', label: 'Sedes', nota: 'Urquiza y Florida' },
   { href: '/profes', label: 'Profes', nota: 'Quiénes te guían', comunidad: true },
