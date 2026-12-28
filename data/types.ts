@@ -1,3 +1,5 @@
+import type { NombreDibujo } from '@/components/ui/Dibujo';
+
 /** Modelo de contenido. Cada interfaz equivale a un "tipo de documento" de un futuro CMS. */
 
 /** Nada se publica como un hecho si no está verificado. Ver lib/content.ts */
@@ -51,6 +53,11 @@ export interface Hito {
   anio?: string;
   titulo: string;
   texto: string;
+  /** Una foto, o un dibujo cuando no hay foto real de ese momento. */
+  foto?: Imagen;
+  dibujo?: { nombre: NombreDibujo; fondo: 'pared' | 'tinta' };
+  /** Frase grande que aparece después del hito. Con `autor` se muestra entre comillas. */
+  frase?: { texto: string; autor?: string };
 }
 
 export interface Disciplina {
