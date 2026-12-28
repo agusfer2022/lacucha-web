@@ -1,4 +1,4 @@
-export { ChevronDown, Plus, Search, Play, ArrowLeft, ArrowRight, Dog, Headphones, Mail, MapPin, Pause, Volume2, VolumeX, X } from 'lucide-react';
+export { ChevronDown, Plus, Search, Play, ArrowLeft, ArrowRight, CalendarDays, Dog, Dumbbell, Headphones, Mail, MapPin, Pause, Volume2, VolumeX, X } from 'lucide-react';
 
 /** El globito de los mapas, relleno para que se reconozca en chico. */
 export const Ubicacion = ({ size = 24 }: { size?: number }) => (
