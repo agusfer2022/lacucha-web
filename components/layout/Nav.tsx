@@ -94,7 +94,7 @@ export function Nav() {
               {enlace('/tienda')}
             </nav>
             <Link className="btn nav-cta" href="/contacto">Clase de prueba</Link>
-            <button ref={boton} className="nav-abrir" onClick={() => setAbierto((x) => !x)} aria-label={abierto ? 'Cerrar menú' : 'Abrir menú'} aria-expanded={abierto} aria-controls="menu"><i /><i /></button>
+            <button ref={boton} className="nav-abrir" onClick={() => setAbierto((x) => !x)} aria-label={abierto ? 'Cerrar menú' : 'Abrir menú'} aria-expanded={abierto} aria-controls="menu"><Hueso /><Hueso /></button>
           </div>
 
           <AnimatePresence>
@@ -130,6 +130,9 @@ export function Nav() {
     </LazyMotion>
   );
 }
+
+/** Dos huesos apilados son el menú; abiertos se cruzan en X. */
+const Hueso = () => <svg viewBox="0 0 34 12" aria-hidden><path d="M5 4h24v4H5z" /><circle cx="4" cy="3.5" r="3.2" /><circle cx="4" cy="8.5" r="3.2" /><circle cx="30" cy="3.5" r="3.2" /><circle cx="30" cy="8.5" r="3.2" /></svg>;
 
 /** La palabra gira y aparece en naranja. No cambia ni la fuente ni el ancho. */
 const Rueda = ({ children }: { children: string }) => <span className="rueda"><span data-t={children}>{children}</span></span>;

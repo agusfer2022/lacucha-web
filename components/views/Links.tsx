@@ -13,9 +13,11 @@ function Fila({ href, titulo, nota, icono }: { href: string; titulo: string; not
   return <li>{href.startsWith('/') ? <Link href={href}>{dentro}</Link> : <a href={href} target="_blank" rel="noopener">{dentro}</a>}</li>;
 }
 
+const Grupo = ({ titulo, children }: { titulo: string; children: ReactNode }) => <section><h2>{titulo}</h2><ul>{children}</ul></section>;
+
 /**
  * Reemplazo del Linktree: la página que va en la bio de Instagram. Sin menú ni pie.
- * Tres niveles: la clase de prueba en naranja, las sedes en papel y el resto en una lista.
+ * Tres niveles: la clase de prueba en naranja, las sedes en papel y el resto en listas con subtítulo.
  */
 export function Links() {
   const sedes = getSedes();
@@ -38,15 +40,17 @@ export function Links() {
           </a>
         ))}
       </section>
-      <ul>
-        <Fila href={canal(sedes[0], '¡Hola! Tengo una duda.').url} titulo="Escribinos" nota="Por WhatsApp" icono={<WhatsApp size={24} />} />
+      <Grupo titulo="Para entrenar">
         <Fila href={enlaces.planes} titulo="Planes mensuales" />
         <Fila href={enlaces.talleres} titulo="Próximos talleres" />
+        <Fila href={canal(sedes[0], '¡Hola! Tengo una duda.').url} titulo="Escribinos" nota="Por WhatsApp" icono={<WhatsApp size={24} />} />
+      </Grupo>
+      <Grupo titulo="Para cuchistas">
         <Fila href="/beneficios" titulo="Beneficios" />
         <Fila href="/tienda" titulo="Tienda" />
         <Fila href="/cuchame" titulo="Cuchame, el podcast" nota="Para escuchar en el camino" icono={<Headphones size={24} aria-hidden />} />
-      </ul>
-      <footer><Redes /><Link href="/">Ir a la web</Link></footer>
+      </Grupo>
+      <footer><h2>Seguinos</h2><Redes /><Link href="/">Ir a la web</Link></footer>
     </div>
   );
 }
