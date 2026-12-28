@@ -11,6 +11,15 @@ export const site = {
   instagram: { usuario: 'lacuchateam', url: 'https://www.instagram.com/lacuchateam/', dm: 'https://ig.me/m/lacuchateam' },
 } as const;
 
+/** Links publicados en linktr.ee/lacuchateam, 27/12/2026. Los usa /links, la página para la bio de Instagram. */
+export const enlaces = {
+  turnos: 'https://turnito.app/p/lacuchateam',
+  planes: 'https://www.canva.com/design/DAF5lKN2CAc/QVf4n8VBKBUr-9DJ7d9cDw/view',
+  talleres: 'https://www.canva.com/design/DAGNXqJ5SBU/53YceXl-ZhJz_ePHqRvSWw/view',
+  tiktok: 'https://www.tiktok.com/@lacuchateam',
+  mapas: { florida: 'https://maps.app.goo.gl/ye1cRLeGso6z9pVi6', 'villa-urquiza': 'https://maps.app.goo.gl/V7hozyWWUMjHnf1p9' },
+} as const;
+
 /** `nota` explica cada sección en el menú. `comunidad` la agrupa en el desplegable de escritorio. */
 export interface ItemNav { href: string; label: string; nota: string; comunidad?: boolean }
 
