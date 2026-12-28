@@ -71,7 +71,10 @@ export function DirectorioBeneficios({ lista }: { lista: Beneficio[] }) {
     via: (v: Via) => lista.filter((b) => viaDe(b) === v).length,
     grupo: (g: Grupo) => lista.filter((b) => grupoDe(b) === g).length,
   }), [lista]);
-  const cupones = lista.filter((b) => b.cupon);
+  // El cupón compartido es el que más se repite. Otra marca puede tener un código propio.
+  const veces = (c?: string) => lista.filter((b) => b.cupon === c).length;
+  const comun = lista.map((b) => b.cupon).filter((c) => !!c).sort((a, b) => veces(b) - veces(a))[0];
+  const cupones = lista.filter((b) => comun && b.cupon === comun);
   const hallados = buscarBeneficios(lista, q);
   const visibles = hallados.filter((b) => (!grupo || grupoDe(b) === grupo) && (!via || viaDe(b) === via));
   const buscando = q.trim() !== '';
@@ -86,10 +89,10 @@ export function DirectorioBeneficios({ lista }: { lista: Beneficio[] }) {
     <div className="beneficios">
       <h2 className="t-xl">Tres maneras de <b><mark className="raya">usarlos.</mark></b></h2>
       <div className="cupon-fila">
-        <div className="cupon pared">
-          <div><p className="t-m">El cupón de La Cucha</p><Cupon codigo={cupones[0]?.cupon ?? ''} /></div>
+        {comun && <div className="cupon pared">
+          <div><p className="t-m">El cupón de La Cucha</p><Cupon codigo={comun} /></div>
           <p>Sirve en {new Intl.ListFormat('es').format(cupones.map((b) => b.marca.split(':')[0]))}.</p>
-        </div>
+        </div>}
         <Foto img={fotos.estocada} sizes="(min-width: 64rem) 36vw, 100vw" className="cupon-foto" />
       </div>
       <Desliza etiqueta="Maneras de usarlos" ancho="78%"><ul className="vias">

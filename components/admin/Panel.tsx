@@ -1,8 +1,9 @@
 'use client';
 import { useCallback, useEffect, useRef, useState, type ComponentType } from 'react';
-import { ArrowLeft, CalendarDays, Clapperboard, Clock, Dog, Eye, Headphones, Images, LogOut, Megaphone, Tag, Users } from 'lucide-react';
+import { ArrowLeft, CalendarDays, Clapperboard, Clock, Dog, Eye, Headphones, IdCard, Images, LogOut, Megaphone, Shirt, Tag, TicketPercent, Users } from 'lucide-react';
 import { Logo } from '@/components/ui/Logo';
 import { LinkVista, Marco } from './Marco';
+import { Beneficios, Profes, Tienda } from './Fichas';
 import { Cuchame, Eventos, Fotos, Frases, Horarios, MuralMascotas, Precios, Reels, Usuarios } from './Secciones';
 import { canalPanel, cargarArchivos, guardarEstado, leerEstado, nuevoEstado, type Clave, type Contenido, type Estado, type Pendiente, type Rol } from './datos';
 
@@ -13,6 +14,9 @@ const secciones: Seccion[] = [
   { id: 'cuchame', clave: 'episodios', nombre: 'Cuchame', nota: 'Capítulos del podcast', icono: Headphones, pagina: '/cuchame#episodios' },
   { id: 'eventos', clave: 'eventos', nombre: 'Eventos', nota: 'Talleres, clínicas y encuentros', icono: CalendarDays, pagina: '/eventos' },
   { id: 'mural', clave: 'mural', nombre: 'Mural', nota: 'Aprobá las fotos de mascotas', icono: Dog, pagina: '/mural' },
+  { id: 'profes', clave: 'profes', nombre: 'Profes', nota: 'Fichas del equipo', icono: IdCard, pagina: '/profes' },
+  { id: 'beneficios', clave: 'beneficios', nombre: 'Beneficios', nota: 'Marcas, descuentos y cupones', icono: TicketPercent, pagina: '/beneficios' },
+  { id: 'tienda', clave: 'tienda', nombre: 'Tienda', nota: 'Prendas, fotos y precios', icono: Shirt, pagina: '/tienda', soloAdmin: true },
   { id: 'precios', clave: 'precios', nombre: 'Precios', nota: 'Planes de 2 a 5 veces por semana', icono: Tag, pagina: '/planes', soloAdmin: true },
   { id: 'horarios', clave: 'sedes', nombre: 'Horarios', nota: 'Días y horas de cada sede', icono: Clock, pagina: '/sedes', soloAdmin: true },
   { id: 'portada', clave: 'portada', nombre: 'Portada', nota: 'Las frases que rotan al entrar', icono: Megaphone, pagina: '/', soloAdmin: true },
@@ -156,6 +160,9 @@ export function Panel() {
             {id === 'cuchame' && <Cuchame {...de('episodios')} />}
             {id === 'eventos' && <Eventos {...de('eventos')} />}
             {id === 'mural' && <MuralMascotas {...de('mural')} pendientes={estado.pendientes} resolver={resolver} />}
+            {id === 'profes' && <Profes {...de('profes')} />}
+            {id === 'beneficios' && <Beneficios {...de('beneficios')} />}
+            {id === 'tienda' && <Tienda {...de('tienda')} />}
             {id === 'precios' && <Precios {...de('precios')} />}
             {id === 'horarios' && <Horarios {...de('sedes')} />}
             {id === 'portada' && <Frases {...de('portada')} fotos={borrador.fotos} irAFotos={() => abrir(secciones[0])} />}

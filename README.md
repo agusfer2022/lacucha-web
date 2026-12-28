@@ -21,7 +21,7 @@ En GitHub Pages: `scripts/publicar.sh`. Genera el sitio estático y lo sube a la
 
 ## Panel de contenido (demo)
 
-`/admin` es una demo del panel para que el equipo cambie fotos, reels, capítulos, eventos, mural, precios, horarios y frases. No tiene links desde la web ni se indexa.
+`/admin` es una demo del panel para que el equipo cambie fotos, reels, capítulos, eventos, mural, profes, beneficios, tienda, precios, horarios y frases. No tiene links desde la web ni se indexa.
 
 - **No tiene seguridad real ni servidor.** Los roles son de muestra y todo se guarda en el navegador (IndexedDB). La web pública no cambia.
 - `components/admin/datos.ts` junta el contenido de `/data`, lo guarda y lo aplica. Para conectarlo de verdad hay que reemplazar `leerEstado`, `guardarEstado` y `guardarArchivo` por llamadas al servidor, y validar los permisos allá.

@@ -6,11 +6,11 @@ import { Acciones, Campo, Elegir, Foco, Mini, mover, Soltar, Texto, Tilde } from
 import { codigoInstagram, codigoYouTube, eventoListo, fotoOriginal, tituloYouTube, type Clave, type Contenido, type Pendiente, type Usuario } from './datos';
 
 export interface Editor<K extends Clave> { v: Contenido[K]; set: (v: Contenido[K] | ((actual: Contenido[K]) => Contenido[K]), deshacer?: string) => void }
-const nuevoId = () => Date.now().toString(36);
+export const nuevoId = () => Date.now().toString(36);
 
 /* ───────── Precios ───────── */
-const numero = (t: string) => Number(t.replace(/\D/g, '').slice(0, 9));
-const plata = (n: number) => (n ? n.toLocaleString('es-AR') : '');
+export const numero = (t: string) => Number(t.replace(/\D/g, '').slice(0, 9));
+export const plata = (n: number) => (n ? n.toLocaleString('es-AR') : '');
 export function Precios({ v, set }: Editor<'precios'>) {
   const poner = (i: number, k: 'efectivo' | 'lista', t: string) => set({ ...v, filas: v.filas.map((f, j) => (j === i ? { ...f, [k]: numero(t) } : f)) });
   const [suba, setSuba] = useState('');
@@ -269,7 +269,7 @@ export function Usuarios({ v, set }: { v: Usuario[]; set: (v: Usuario[]) => void
   const [n, setN] = useState({ nombre: '', mail: '', rol: 'equipo' as Usuario['rol'] });
   const admins = v.filter((u) => u.rol === 'admin').length;
   const roles: (readonly [string, string])[] = [['equipo', 'Equipo'], ['admin', 'Admin']];
-  const cuadro: [string, string, string][] = [['Fotos, reels, Cuchame, eventos y mural', 'Sí', 'Sí'], ['Precios, horarios y portada', 'No', 'Sí'], ['Volver a una versión anterior', 'No', 'Sí'], ['Usuarios', 'No', 'Sí']];
+  const cuadro: [string, string, string][] = [['Fotos, reels, Cuchame, eventos, mural, profes y beneficios', 'Sí', 'Sí'], ['Tienda, precios, horarios y portada', 'No', 'Sí'], ['Volver a una versión anterior', 'No', 'Sí'], ['Usuarios', 'No', 'Sí']];
   return (
     <>
       {v.map((u) => {

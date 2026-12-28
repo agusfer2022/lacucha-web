@@ -24,7 +24,8 @@ export function valorDe(b: Beneficio): { texto: string; hasta: boolean; orden: n
   if (p.length) { const max = Math.max(...p); return { texto: `${max}%`, hasta: new Set(p).size > 1, orden: max }; }
   const x = b.beneficio.match(/(\d) ?x ?(\d)/);
   if (x) return { texto: `${x[1]}x${x[2]}`, hasta: false, orden: 100 * (1 - +x[2] / +x[1]) };
-  return { texto: 'Gratis', hasta: false, orden: 100 };
+  if (/gratis|gratuit|sin cargo|sin costo|bonificad/i.test(b.beneficio)) return { texto: 'Gratis', hasta: false, orden: 100 };
+  return { texto: b.beneficio.match(/\$ ?\d[\d.]*/)?.[0] ?? 'Promo', hasta: false, orden: 0 };
 }
 
 /** Cómo lo pide la gente. Cada palabra apunta a los rubros que la resuelven. */

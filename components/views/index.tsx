@@ -230,7 +230,7 @@ export function Profes() {
       <section className="sec papel"><div className="caja">
         <div className="titulo-fila"><h2 className="t-xl">Conocelos por <b><mark>su apodo.</mark></b></h2><p className="t-lead max-w-md">Qué les sale mejor, dónde encontrarlos y a qué hora.</p></div>
         <div className="figus">{lista.map((p, n) => <FichaProfe key={p.id} p={p} n={n} />)}</div>
-        <p className="mt-10 max-w-2xl">Estamos completando las fichas del equipo. Las que dicen “Ejemplo” muestran cómo van a quedar.</p>
+        {lista.some((p) => p.ejemplo) && <p className="mt-10 max-w-2xl">Estamos completando las fichas del equipo. Las que dicen “Ejemplo” muestran cómo van a quedar.</p>}
       </div></section>
       <section className="tinta sec"><div className="caja">
         <h2 className="t-xl">Divertirse también es <b><mark className="raya">en serio.</mark></b></h2>
@@ -311,20 +311,22 @@ export function Beneficios() {
 
 /* ═════════ Tienda ═════════ */
 export function Tienda() {
+  const prendas = getPrendas(), remeras = getRemeras();
+  const dibujadas = prendas.filter((p) => p.zona);
   return (
     <>
       <Cabecera dibujo="remera" titulo="Tienda" bajada="La ropa de La Cucha, para entrenar y para todo lo demás. Armá tu conjunto y consultanos." />
-      <section className="sec cemento"><div className="caja"><ArmadorConjunto prendas={getPrendas()} /></div></section>
-      <section className="sec papel"><div className="caja">
+      {dibujadas.length > 0 && <section className="sec cemento"><div className="caja"><ArmadorConjunto prendas={dibujadas} /></div></section>}
+      {prendas.length > 0 && <section className="sec papel"><div className="caja">
         <h2 className="t-xl">Prenda <b>por prenda.</b></h2>
-        <CatalogoPrendas prendas={getPrendas()} />
-        <p className="mt-10 max-w-2xl">Los diseños y colores son ilustrativos. Consultanos por modelos, talles, precios y stock.</p>
-      </div></section>
-      <section className="sec tinta">
+        <CatalogoPrendas prendas={prendas} />
+        <p className="mt-10 max-w-2xl">{prendas.some((p) => !p.foto?.src) && 'Los diseños y colores son ilustrativos. '}Consultanos por modelos, talles, precios y stock.</p>
+      </div></section>}
+      {remeras.length > 0 && <section className="sec tinta">
         <Tira etiqueta="Remeras de otros años" encabezado={<div><h2 className="t-xl">Las de <b>otros años.</b></h2><p className="t-lead mt-6 max-w-2xl">Un archivo de remeras transpiradas.</p></div>}>
-          {getRemeras().map((r) => <li className="tira-remera" key={r.id}><FichaRemera r={r} /></li>)}
+          {remeras.map((r) => <li className="tira-remera" key={r.id}><FichaRemera r={r} /></li>)}
         </Tira>
-      </section>
+      </section>}
       <CierreCta />
     </>
   );

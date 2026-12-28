@@ -167,12 +167,17 @@ export type PrendaId = 'remera' | 'musculosa' | 'buzo' | 'short' | 'pantalon' | 
 export type ColorId = 'negro' | 'crudo' | 'naranja';
 
 export interface Prenda {
-  id: PrendaId;
+  /** Las ilustradas usan un PrendaId. Las que se suman desde el panel llevan foto propia. */
+  id: string;
   nombre: string;
   /** Para nombrarla en el mensaje de consulta: "buzo negro", "remera negra". */
-  genero: 'm' | 'f' | 'fp';
-  zona: 'arriba' | 'abajo' | 'pies';
+  genero?: 'm' | 'f' | 'fp';
+  /** Sólo las ilustradas: dónde va en el conjunto. */
+  zona?: 'arriba' | 'abajo' | 'pies';
   bajada: string;
+  /** Foto real: reemplaza a la ilustración en el catálogo. */
+  foto?: Imagen;
+  precio?: number;
 }
 
 export interface Remera {

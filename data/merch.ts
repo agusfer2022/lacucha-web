@@ -13,7 +13,7 @@ export const prendas: Prenda[] = [
   { id: 'medias', nombre: 'Medias', genero: 'fp', zona: 'pies', bajada: 'Lo último que te sacás.' },
 ];
 
-export const colores: Record<ColorId, { muestra: string; nombre: Record<Prenda['genero'], string> }> = {
+export const colores: Record<ColorId, { muestra: string; nombre: Record<NonNullable<Prenda['genero']>, string> }> = {
   negro: { muestra: '#1d1a19', nombre: { m: 'negro', f: 'negra', fp: 'negras' } },
   crudo: { muestra: '#f4eee2', nombre: { m: 'crudo', f: 'cruda', fp: 'crudas' } },
   naranja: { muestra: '#ee5630', nombre: { m: 'naranja', f: 'naranja', fp: 'naranjas' } },

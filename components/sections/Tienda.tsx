@@ -2,35 +2,39 @@
 import Image from 'next/image';
 import { useState } from 'react';
 import { colores } from '@/data/merch';
-import type { ColorId, Prenda, PrendaId } from '@/data/types';
+import type { ColorId, Prenda } from '@/data/types';
 import { Desliza } from '@/components/media/Desliza';
-import { Boton } from '@/components/ui';
+import { Boton, Foto } from '@/components/ui';
 import { canal } from '@/lib/contacto';
 import { getSedes } from '@/lib/content';
 
 const paleta = Object.keys(colores) as ColorId[];
-const nombrar = (p: Prenda, c: ColorId) => `${p.nombre.toLowerCase()} ${colores[c].nombre[p.genero]}`;
+const nombrar = (p: Prenda, c: ColorId) => `${p.nombre.toLowerCase()} ${colores[c].nombre[p.genero ?? 'm']}`;
 const consultar = (que: string) => canal(getSedes()[0], `¡Hola! Quiero consultar por ${que} de La Cucha.`).url;
 
-export const ImagenPrenda = ({ prenda, color, alt = '' }: { prenda: PrendaId; color: ColorId; alt?: string }) => (
+export const ImagenPrenda = ({ prenda, color, alt = '' }: { prenda: string; color: ColorId; alt?: string }) => (
   <span className="prenda-img" data-prenda={prenda}><Image key={color} src={`${process.env.NEXT_PUBLIC_BASE ?? ''}/tienda/${prenda}-${color}.webp`} alt={alt} fill sizes="(min-width: 64rem) 33vw, 80vw" /></span>
 );
 
 function Colores({ prenda, color, elegir }: { prenda: Prenda; color: ColorId; elegir: (c: ColorId) => void }) {
   return (
     <div className="colores" role="group" aria-label={`Color: ${prenda.nombre.toLowerCase()}`}>
-      {paleta.map((c) => <button key={c} aria-pressed={c === color} aria-label={colores[c].nombre[prenda.genero]} onClick={() => elegir(c)}><i style={{ background: colores[c].muestra }} /></button>)}
+      {paleta.map((c) => <button key={c} aria-pressed={c === color} aria-label={colores[c].nombre[prenda.genero ?? 'm']} onClick={() => elegir(c)}><i style={{ background: colores[c].muestra }} /></button>)}
     </div>
   );
 }
 
-const partes = [['arriba', 'Arriba'], ['abajo', 'Abajo'], ['pies', 'Pies']] as const;
+type Zona = NonNullable<Prenda['zona']>;
+const todas = [['arriba', 'Arriba'], ['abajo', 'Abajo'], ['pies', 'Pies']] as const;
 
 /** Elegís una prenda por parte del cuerpo y se arma sobre la mesa. El mensaje de consulta sale escrito. */
 export function ArmadorConjunto({ prendas }: { prendas: Prenda[] }) {
-  const [sel, setSel] = useState<Record<Prenda['zona'], { id: PrendaId; color: ColorId } | null>>({
+  const [elegidas, setSel] = useState<Record<Zona, { id: string; color: ColorId } | null>>({
     arriba: { id: 'buzo', color: 'naranja' }, abajo: { id: 'short', color: 'negro' }, pies: { id: 'medias', color: 'crudo' },
   });
+  // Si una prenda se quita del catálogo, deja de estar puesta.
+  const partes = todas.filter(([z]) => prendas.some((p) => p.zona === z));
+  const sel = Object.fromEntries(todas.map(([z]) => [z, prendas.some((p) => p.id === elegidas[z]?.id) ? elegidas[z] : null])) as typeof elegidas;
   const puestas = partes.flatMap(([z]) => { const s = sel[z]; return s ? [{ ...s, zona: z, p: prendas.find((x) => x.id === s.id)! }] : []; });
   const lista = new Intl.ListFormat('es', { type: 'conjunction' }).format(puestas.map((x) => nombrar(x.p, x.color)));
   const sorpresa = () => {
@@ -75,10 +79,13 @@ function FichaPrenda({ p, inicial }: { p: Prenda; inicial: ColorId }) {
   const [color, setColor] = useState(inicial);
   return (
     <li className="prenda">
-      <div className="prenda-foto" data-color={color}><ImagenPrenda prenda={p.id} color={color} alt={`${p.nombre} de La Cucha, diseño ilustrativo, color ${color}`} /></div>
-      <div className="prenda-datos"><h3 className="t-l">{p.nombre}</h3><Colores prenda={p} color={color} elegir={setColor} /></div>
+      {p.foto?.src ? <div className="prenda-foto prenda-real"><Foto img={p.foto} sizes="(min-width: 64rem) 33vw, 80vw" /></div>
+        : <div className="prenda-foto" data-color={color}><ImagenPrenda prenda={p.id} color={color} alt={`${p.nombre} de La Cucha, diseño ilustrativo, color ${color}`} /></div>}
+      <div className="prenda-datos"><h3 className="t-l">{p.nombre}</h3>{p.foto?.src ? null : <Colores prenda={p} color={color} elegir={setColor} />}</div>
       <p>{p.bajada}</p>
-      <a className="link" href={consultar(`${p.genero === 'm' ? 'el' : p.genero === 'f' ? 'la' : 'las'} ${nombrar(p, color)}`)} target="_blank" rel="noopener">Consultá por {p.genero === 'm' ? 'este' : p.genero === 'f' ? 'esta' : 'estas'} {p.nombre.toLowerCase()}</a>
+      {!!p.precio && <p className="t-m">${p.precio.toLocaleString('es-AR')}</p>}
+      {p.foto?.src ? <a className="link" href={consultar(`lo de la tienda (${p.nombre.toLowerCase()})`)} target="_blank" rel="noopener">Consultá por {p.nombre.toLowerCase()}</a>
+        : <a className="link" href={consultar(`${p.genero === 'm' ? 'el' : p.genero === 'f' ? 'la' : 'las'} ${nombrar(p, color)}`)} target="_blank" rel="noopener">Consultá por {p.genero === 'm' ? 'este' : p.genero === 'f' ? 'esta' : 'estas'} {p.nombre.toLowerCase()}</a>}
     </li>
   );
 }

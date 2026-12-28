@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import type { Disciplina, Evento, Imagen, Profe, Remera, Sede, VideoCorto } from '@/data/types';
 import { fotos } from '@/data/images';
 import { site } from '@/data/site';
@@ -123,7 +123,7 @@ export function FichaProfe({ p, n = 0 }: { p: Profe; n?: number }) {
       <div className={`figu-cara ${['pared', 'cemento', 'tinta'][n % 3]}`}>
         {p.retrato?.src ? <Foto img={p.retrato} sizes="(min-width: 64rem) 30vw, 100vw" /> : <Dibujo nombre={dibujosProfe[n % dibujosProfe.length]} />}
         {p.ejemplo && <span className="figu-ejemplo">Ejemplo</span>}
-        {p.apodo && <p className="t-poster">{p.apodo}</p>}
+        {p.apodo && <p className="t-poster" style={{ '--letras': Math.max(...p.apodo.split(/\s+/).map((x) => x.length)) } as CSSProperties}>{p.apodo}</p>}
       </div>
       <h3 className="t-m">{p.nombre}</h3>
       {p.filosofia && <p>{p.filosofia}</p>}

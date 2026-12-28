@@ -2,20 +2,26 @@
  * Datos del panel. En esta demo todo queda guardado en el navegador (IndexedDB) y la web pública no cambia.
  * Para conectarlo de verdad hay que reemplazar `leerEstado`, `guardarEstado` y `guardarArchivo` por llamadas al servidor.
  */
+import { beneficios } from '@/data/benefits';
+import { profes, profesEjemplo } from '@/data/coaches';
 import { episodios, videosCortos } from '@/data/episodes';
 import { eventos } from '@/data/events';
 import { frasesPortada } from '@/data/frases';
 import { fotos } from '@/data/images';
 import { sedes } from '@/data/locations';
+import { prendas, remeras } from '@/data/merch';
 import { mural, type PiezaMural } from '@/data/mural';
 import { planes, valores } from '@/data/planes';
 import { avisos } from '@/data/site';
-import type { Episodio, Evento, Imagen, SedeId, VideoCorto } from '@/data/types';
+import type { Beneficio, Episodio, Evento, Imagen, Prenda, Profe, Remera, SedeId, VideoCorto } from '@/data/types';
 import { archivo } from '@/lib/archivo';
 
 export type Rol = 'admin' | 'equipo';
 export interface Usuario { id: string; nombre: string; mail: string; rol: Rol }
 export interface Turno { dias: string; diasSchema: string[]; abierto: boolean; abre: string; cierra: string }
+
+/** Se guarda en el panel pero no sale en la web. */
+export type Ocultable<T> = T & { oculto?: boolean };
 
 export interface Contenido {
   precios: { vigencia: string; filas: { dias: number; efectivo: number; lista: number }[] };
@@ -26,6 +32,9 @@ export interface Contenido {
   episodios: Episodio[];
   reels: VideoCorto[];
   mural: PiezaMural[];
+  profes: Ocultable<Profe>[];
+  beneficios: Ocultable<Beneficio>[];
+  tienda: { prendas: Ocultable<Prenda>[]; remeras: Remera[] };
 }
 export type Clave = keyof Contenido;
 export interface Version { id: string; fecha: string; quien: string; que: string[]; contenido: Contenido }
@@ -56,6 +65,9 @@ const original: Contenido = structuredClone({
   episodios,
   reels: videosCortos.filter((v) => v.plataforma === 'instagram'),
   mural,
+  profes: [...profes, ...profesEjemplo],
+  beneficios,
+  tienda: { prendas, remeras },
 });
 const otrosVideos = videosCortos.filter((v) => v.plataforma !== 'instagram');
 const frasesOriginales = frasesPortada.map((f) => ({ ...f }));
@@ -105,7 +117,13 @@ const guardar = async (a: Almacen, k: string, v: unknown) => {
 };
 
 export const canalPanel = () => (typeof BroadcastChannel === 'undefined' ? null : new BroadcastChannel('lacucha-panel'));
-export const leerEstado = async () => (await leer<Estado>('datos', 'estado')) ?? nuevoEstado();
+/** Lo guardado antes de sumar una sección no la tiene: se completa con lo que hay en la web. */
+const completar = (c: Contenido): Contenido => ({ ...structuredClone(original), ...c });
+export const leerEstado = async (): Promise<Estado> => {
+  const e = await leer<Estado>('datos', 'estado');
+  if (!e) return nuevoEstado();
+  return { ...e, borrador: completar(e.borrador), publicado: completar(e.publicado), historial: e.historial.map((h) => ({ ...h, contenido: completar(h.contenido) })) };
+};
 export const guardarEstado = (e: Estado) => guardar('datos', 'estado', e);
 
 /* ───────── Fotos y videos subidos ───────── */
@@ -133,6 +151,26 @@ const cambiar = <T,>(destino: T[], nuevo: T[]) => { destino.splice(0, destino.le
 const imagen = (i: Imagen): Imagen => ({ ...i, src: directa(i.src) });
 export const eventoListo = (e: Evento) => !!e.titulo.trim() && !Number.isNaN(Date.parse(e.fecha));
 
+export const profeListo = (p: Profe) => !!p.nombre.trim();
+export const beneficioListo = (b: Beneficio) => !!b.marca.trim() && !!b.beneficio.trim();
+export const prendaLista = (p: Prenda) => !!p.nombre.trim() && !!(p.zona || p.foto?.src);
+
+/** Acepta "@usuario", "usuario" o el link del perfil. */
+export const usuarioInstagram = (t = '') => t.trim().replace(/^(https?:\/\/)?(www\.)?instagram\.com\//i, '').replace(/^@/, '').match(/^([\w.]{1,30})\/?(\?.*)?$/)?.[1];
+/** Lleva un celular argentino al formato de WhatsApp. Lo que ya empieza con 54 queda igual. */
+export const numeroWhatsApp = (t = '') => {
+  const d = t.replace(/\D/g, '').replace(/^0+/, '');
+  if (/^54\d{10,11}$/.test(d)) return d;
+  const local = d.length === 12 ? d.replace(/^(11|\d{3}|\d{4})15(?=\d{6,8}$)/, '$1') : d;
+  return local.length === 10 ? `549${local}` : undefined;
+};
+export const linkWeb = (t = '') => {
+  const s = t.trim();
+  if (!s) return undefined;
+  try { const u = new URL(/^https?:\/\//i.test(s) ? s : `https://${s}`); return u.hostname.includes('.') ? (/^https?:\/\//i.test(s) ? s : u.href) : undefined; } catch { return undefined; }
+};
+const visible = <T extends { oculto?: boolean }>({ oculto, ...x }: T) => (oculto ? [] : [x]);
+
 /** Reemplaza el contenido de /data por el del panel, en los mismos objetos que usan las páginas. */
 export function aplicar(c: Contenido) {
   valores.vigencia = c.precios.vigencia;
@@ -156,6 +194,15 @@ export function aplicar(c: Contenido) {
   cambiar(episodios, c.episodios.map((e) => ({ ...e, miniatura: e.miniatura && imagen(e.miniatura) })));
   cambiar(videosCortos, [...c.reels.map((v) => ({ ...v, video: directa(v.video), miniatura: v.miniatura && imagen(v.miniatura) })), ...otrosVideos]);
   cambiar(mural, c.mural.map((p) => (p.tipo === 'foto' ? { ...p, foto: imagen(p.foto) } : p)));
+  cambiar(profes, c.profes.filter(profeListo).flatMap(visible).map((p) => ({
+    ...p, estado: p.ejemplo ? 'pendiente' : 'verificado', instagram: usuarioInstagram(p.instagram), retrato: { ...(p.retrato && imagen(p.retrato)), alt: `Retrato de ${p.nombre}` },
+  })));
+  cambiar(profesEjemplo, []);
+  cambiar(beneficios, c.beneficios.filter(beneficioListo).flatMap(visible).map((b) => ({
+    ...b, web: linkWeb(b.web), enlace: linkWeb(b.enlace), instagram: usuarioInstagram(b.instagram), whatsapp: numeroWhatsApp(b.whatsapp), cupon: b.cupon?.trim() || undefined,
+  })));
+  cambiar(prendas, c.tienda.prendas.filter(prendaLista).flatMap(visible).map((p) => ({ ...p, foto: p.foto && { ...imagen(p.foto), alt: `${p.nombre} de La Cucha` } })));
+  cambiar(remeras, c.tienda.remeras.map((r) => ({ ...r, imagen: imagen(r.imagen) })));
 }
 
 /* ───────── Preparar lo que se sube ───────── */
