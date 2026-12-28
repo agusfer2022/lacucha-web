@@ -32,7 +32,7 @@ Exportados de `LaCucha_090919_Editable.ai` sin modificar los trazos: isotipo neg
 | Valores mensuales | Flyer oficial "Conocé nuestros planes de pago", vigente desde noviembre de 2026 | Planes |
 | Foto de la sede Villa Urquiza | Reel de la marca, se ve el 2759 en el frente | Verificado |
 | Foto de la sede Florida | Patio con el mural, de sus redes | A confirmar que sea Florida (`data/locations.ts`) |
-| Mural de perros | Dibujos de Cucho y Cucha y lugares libres, hasta tener fotos reales. "Pet friendly": dato del cliente | Inicio y Mural |
+| Mural de mascotas | Dibujos de Cucho y Cucha y 9 fotos de ejemplo de Pexels (uso libre, `mascota-*.webp`), hasta tener fotos reales. "Pet friendly": dato del cliente | Inicio y Mural |
 | Fichas de profes | Tres nombres y apodos de una pieza de 2019, sin confirmar si siguen; el resto son fichas marcadas "Ejemplo" | Profes |
 | Planilla de ejemplo y logros | Planilla real, sin datos personales ni cargas | Planes |
 

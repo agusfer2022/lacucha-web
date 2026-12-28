@@ -42,10 +42,10 @@ async function polaroid({ foto, nombre }: MiPerro) {
 }
 
 function Pieza({ clase = '', children }: { clase?: string; children: ReactNode }) {
-  return <li className={`pieza-mural ${clase}`}><i className="broche" aria-hidden />{children}</li>;
+  return <li className="lugar"><div className={`pieza-mural ${clase}`}><i className="broche" aria-hidden />{children}</div></li>;
 }
 
-/** Mural de perros. Con `cargar`, los lugares libres dejan subir una foto: se ve sólo en ese dispositivo hasta que La Cucha la suma. */
+/** Mural de mascotas. Con `cargar`, los lugares libres dejan subir una foto: se ve sólo en ese dispositivo hasta que La Cucha la suma. */
 export function Mural({ cargar = false }: { cargar?: boolean }) {
   const [perro, setPerro] = useState<MiPerro | null>(null);
   const [error, setError] = useState('');
@@ -71,37 +71,39 @@ export function Mural({ cargar = false }: { cargar?: boolean }) {
     if (!perro) return;
     const f = await polaroid(perro);
     if (!f) return;
-    if (navigator.canShare?.({ files: [f] })) { await navigator.share({ files: [f], text: `${perro.nombre || 'Mi perro'} quiere estar en el mural de La Cucha.` }).catch(() => {}); return; }
+    if (navigator.canShare?.({ files: [f] })) { await navigator.share({ files: [f], text: `${perro.nombre || 'Mi mascota'} quiere estar en el mural de La Cucha.` }).catch(() => {}); return; }
     const a = document.createElement('a');
     a.href = URL.createObjectURL(f); a.download = f.name; a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 5000);
     setAviso('Descargamos la foto. Adjuntala en el chat de WhatsApp.');
   };
 
+  const piezas = cargar ? mural : mural.slice(0, 10);
   const primerLibre = mural.findIndex((p) => p.tipo === 'libre');
-  const { url } = canal(getSedes()[0], `¡Hola! Les paso la foto de ${perro?.nombre || 'mi perro'} para el mural.`);
+  const { url } = canal(getSedes()[0], `¡Hola! Les paso la foto de ${perro?.nombre || 'mi mascota'} para el mural.`);
   return (
     <>
-      <Desliza etiqueta="Mural de perros de La Cucha" ancho="auto"><ul className="mural" aria-label="Mural de perros de La Cucha">
-        {mural.map((p, i) => {
+      <Desliza etiqueta="Mural de mascotas de La Cucha" ancho="auto"><ul className="mural" aria-label="Mural de mascotas de La Cucha">
+        {piezas.map((p, i) => {
           if (p.tipo === 'nota') return <Pieza key={i} clase="nota-mural"><p>{p.texto}</p></Pieza>;
           if (p.tipo === 'foto') return <Pieza key={i}><Foto img={p.foto} sizes="(min-width: 64rem) 20vw, 45vw" /><p>{p.nombre}</p></Pieza>;
           if (p.tipo === 'dibujo') return <Pieza key={i}><div className="marco"><Dibujo nombre={p.dibujo} /></div><p>{p.nombre}</p></Pieza>;
           if (perro && i === primerLibre) return (
             // eslint-disable-next-line @next/next/no-img-element
-            <Pieza key="mio" clase="mia"><img src={perro.foto} alt={`Foto de ${perro.nombre || 'tu perro'}`} /><p>{perro.nombre || 'Tu perro'}</p></Pieza>
+            <Pieza key="mio" clase="mia"><img src={perro.foto} alt={`Foto de ${perro.nombre || 'tu mascota'}`} /><p>{perro.nombre || 'Tu mascota'}</p></Pieza>
           );
-          const dentro = <><span className="marco"><Dog size={44} strokeWidth={1.75} aria-hidden /></span><span>Tu perro acá</span></>;
+          const dentro = <><span className="marco"><Dog size={44} strokeWidth={1.75} aria-hidden /></span><span>La tuya acá</span></>;
           return <Pieza key={i} clase="libre">{cargar ? <button onClick={() => archivo.current?.click()}>{dentro}</button> : <Link href="/mural">{dentro}</Link>}</Pieza>;
         })}
       </ul></Desliza>
+      <p className="mural-ejemplo">Las fotos de animales son de ejemplo, hasta colgar las de ustedes.</p>
 
       {cargar && (
         <div className="mural-carga papel">
           <input ref={archivo} type="file" accept="image/*" hidden onChange={elegir} />
           {!perro ? (
             <>
-              <div><h2 className="t-l">Colgá la foto de tu perro.</h2><p>Elegila y mirá cómo queda. La foto no sale de tu dispositivo hasta que la mandes.</p></div>
+              <div><h2 className="t-l">Colgá la foto de tu mascota.</h2><p>Elegila y mirá cómo queda. La foto no sale de tu dispositivo hasta que la mandes.</p></div>
               <button className="btn" onClick={() => archivo.current?.click()}><Dog size={22} aria-hidden />Elegir foto</button>
             </>
           ) : (

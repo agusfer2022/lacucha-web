@@ -401,7 +401,7 @@ export function Planes() {
 export function MuralPerros() {
   return (
     <>
-      <Cabecera fondo="pared" dibujo="hueso" titulo="Traé a tu perro" bajada="La Cucha es pet friendly. Este es el mural de los que nos visitan." />
+      <Cabecera fondo="pared" dibujo="hueso" titulo="Traé a tu perro" bajada="La Cucha es pet friendly. Mirá el mural y colgá la foto del tuyo." />
       <section className="tinta sec"><div className="caja"><Mural cargar /></div></section>
       <CierreCta />
     </>
