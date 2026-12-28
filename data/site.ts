@@ -32,6 +32,7 @@ export const nav: ItemNav[] = [
   { href: '/nosotros', label: 'Nosotros', nota: 'Cómo empezó todo', comunidad: true },
   { href: '/cuchame', label: 'Cuchame', nota: 'Nuestro podcast', comunidad: true },
   { href: '/eventos', label: 'Eventos', nota: 'Talleres y encuentros', comunidad: true },
+  { href: '/mural', label: 'Mural', nota: 'Los perros de La Cucha', comunidad: true },
   { href: '/beneficios', label: 'Beneficios', nota: 'Para cuchistas' },
   { href: '/tienda', label: 'Tienda', nota: 'Ropa de La Cucha' },
 ];

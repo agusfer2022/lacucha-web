@@ -18,6 +18,7 @@ import { Valores } from '@/components/sections/Valores';
 import { profes as equipo, profesEjemplo } from '@/data/coaches';
 import { Planilla } from '@/components/sections/Planilla';
 import { constancia, logros, planes, vigencia } from '@/data/planes';
+import { Mural } from '@/components/sections/Mural';
 import { Podcast } from '@/components/sections/Podcast';
 import { DirectorioBeneficios } from '@/components/sections/DirectorioBeneficios';
 import { FormularioContacto } from '@/components/forms/FormularioContacto';
@@ -59,6 +60,7 @@ export function Inicio() {
       <PrimeraVez />
       <Comunidad titulo={<>Entrenás acá, ya sos <b><mark>cuchista.</mark></b></>} bajada="Así nos llamamos entre nosotros. Cuchista es quien te pregunta cómo te fue, festeja tu primera dominada y te guarda un lugar en la ronda." />
       <section className="tinta sec"><Reels videos={[...getVideosCortos('instagram'), ...getVideosCortos('youtube')]} /></section>
+      <section className="cemento sec"><div className="caja"><div className="titulo-fila"><h2 className="t-xl">Tu perro también es <b><mark>cuchista.</mark></b></h2><div className="grid gap-5 max-w-md"><p className="t-lead">La Cucha es pet friendly. Traelo y sumá su foto al mural.</p><div><Boton href="/mural">Colgá su foto</Boton></div></div></div><Mural /></div></section>
       <Equipo />
       <CuchameIntro />
       <EventosIntro />
@@ -389,6 +391,17 @@ export function Planes() {
         <ol className="constancia">{constancia.map(([n, dias]) => <li key={n}><b>{dias}</b><span>días, {n}</span></li>)}</ol>
         <dl className="logros">{logros.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
       </div></section>
+      <CierreCta />
+    </>
+  );
+}
+
+/* ═════════ Mural de perros ═════════ */
+export function MuralPerros() {
+  return (
+    <>
+      <Cabecera fondo="pared" dibujo="hueso" titulo="Traé a tu perro" bajada="La Cucha es pet friendly. Este es el mural de los que nos visitan." />
+      <section className="tinta sec"><div className="caja"><Mural cargar /></div></section>
       <CierreCta />
     </>
   );

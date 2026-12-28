@@ -9,12 +9,12 @@ type Receta = { que: string; de: Keyframe; a?: Keyframe; ms: number; curva?: str
 /** Qué se anima y cómo entra. Cada elemento usa la primera receta que le corresponde. */
 const recetas: Receta[] = [
   { que: '.t-xl, .t-cierre', de: { clipPath: 'inset(0 -5% 100% -5%)', transform: 'translateY(45%)' }, a: { clipPath: 'inset(-20% -5% -20% -5%)', transform: 'none' }, ms: 800 },
-  { que: '.dibujo:not(.links *, .historia *, .valores *, .wa-panel *, .figu *)', de: { transform: 'translateY(35%)', clipPath: 'inset(0 -20% 35% -20%)', opacity: 0 }, a: { transform: 'none', clipPath: 'inset(-20%)', opacity: 1 }, ms: 800 },
+  { que: '.dibujo:not(.links *, .historia *, .valores *, .wa-panel *, .figu *, .mural *)', de: { transform: 'translateY(35%)', clipPath: 'inset(0 -20% 35% -20%)', opacity: 0 }, a: { transform: 'none', clipPath: 'inset(-20%)', opacity: 1 }, ms: 800 },
   { que: '.cuchame-titulo, .sede h3', de: { fontStretch: '62%', opacity: 0 }, a: { fontStretch: '125%', opacity: 1 }, ms: 1000 },
   { que: '.corte.abre > .pieza-a', de: { transform: 'translate(-14%, -14%)', opacity: 0 }, ms: 900 },
   { que: '.corte.abre > .pieza-b', de: { transform: 'translate(14%, 14%)', opacity: 0 }, ms: 900 },
   { que: '.panel', de: { clipPath: 'inset(100% 0 0 0)' }, a: { clipPath: 'inset(0)' }, ms: 850 },
-  { que: '.foto:not(.pieza, .sede-foto *, .podcast *, .links *, .historia *), .portada:not(.podcast *), .podcast-actual, .mapa', de: { clipPath: 'polygon(0 0, 0 0, 0 0)' }, a: { clipPath: 'polygon(0 0, 200% 0, 0 200%)' }, ms: 1000 },
+  { que: '.foto:not(.mural *, .pieza, .sede-foto *, .podcast *, .links *, .historia *), .portada:not(.podcast *), .podcast-actual, .mapa', de: { clipPath: 'polygon(0 0, 0 0, 0 0)' }, a: { clipPath: 'polygon(0 0, 200% 0, 0 200%)' }, ms: 1000 },
   { que: '.remera', de: { transform: 'translateY(3.5rem) rotate(-7deg)', opacity: 0 }, ms: 800 },
   { que: '.sede:nth-child(odd)', de: { clipPath: 'inset(0 100% 0 0)' }, a: { clipPath: 'inset(0)' }, ms: 900 },
   { que: '.sede:nth-child(even)', de: { clipPath: 'inset(0 0 0 100%)' }, a: { clipPath: 'inset(0)' }, ms: 900 },
@@ -25,6 +25,7 @@ const recetas: Receta[] = [
   { que: '.hito:nth-of-type(even) .hito-texto', de: { transform: 'translateX(-4rem) rotate(0deg)', opacity: 0 }, ms: 800 },
   { que: '.palabra', de: { transform: 'translateY(70%) rotate(5deg)', opacity: 0 }, ms: 650, curva: rebote },
   { que: '.planilla-hoja section, .valores-plan tr, .constancia li, .logros > div, .planilla-guia > div', de: { transform: 'translateY(2rem)', opacity: 0 }, ms: 600 },
+  { que: '.pieza-mural', de: { transform: 'translateY(-3rem) rotate(-8deg)', opacity: 0 }, ms: 800, curva: rebote },
   { que: '.figu', de: { transform: 'translateY(4rem) rotate(4deg)', opacity: 0 }, ms: 800, curva: rebote },
   { que: '.valores li', de: { transform: 'translateX(-3rem)', opacity: 0 }, ms: 700 },
   { que: '.links li', de: { transform: 'translateY(1rem)', opacity: 0 }, ms: 600 },
