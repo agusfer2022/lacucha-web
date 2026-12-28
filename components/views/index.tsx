@@ -12,6 +12,11 @@ import { Encendido } from '@/components/ui/Encendido';
 import { Dibujo } from '@/components/ui/Dibujo';
 import { Boton, Cabecera, Corte, Enlace, Foto, JsonLd } from '@/components/ui';
 import { CierreCta, Comunidad, CuchameIntro, DosSedes, Equipo, EventosIntro, FichaProfe, FichaRemera, FichaVideo, FilaEvento, Galeria, Horarios, PanelesDisciplinas, Preguntas, PrimeraVez, TiendaIntro, SinEventos } from '@/components/sections';
+import { Portada } from '@/components/sections/Portada';
+import { Reels } from '@/components/sections/Reels';
+import { Valores } from '@/components/sections/Valores';
+import { Planilla } from '@/components/sections/Planilla';
+import { constancia, logros, planes, vigencia } from '@/data/planes';
 import { Podcast } from '@/components/sections/Podcast';
 import { DirectorioBeneficios } from '@/components/sections/DirectorioBeneficios';
 import { FormularioContacto } from '@/components/forms/FormularioContacto';
@@ -24,18 +29,7 @@ const getRubros = () => [...new Set(getBeneficios().map((b) => b.categoria))];
 export function Inicio() {
   return (
     <div className="home">
-      <section className="hero tinta">
-        <div className="hero-foto"><Corte img={fotos.hero} sizes="(min-width: 48rem) 74vw, 100vw" prioridad abre={false} /></div>
-        <div className="caja hero-pie">
-          <h1 className="t-poster" aria-label={site.lema}>
-            <span aria-hidden>Se&nbsp;</span><span aria-hidden>mejora</span><i aria-hidden /><span aria-hidden>o se&nbsp;</span><span aria-hidden>mejora</span>
-          </h1>
-          <div className="hero-fila">
-            <p className="t-lead">Un espacio para entrenar, descubrir de qué sos capaz y formar parte de algo más grande.</p>
-            <div className="botones"><Boton href="/contacto">Quiero entrenar</Boton><Boton href="/nosotros" tono="linea">Conocé La Cucha</Boton></div>
-          </div>
-        </div>
-      </section>
+      <Portada />
       <Banda texto={site.lema} />
 
       <section className="sec papel">
@@ -62,14 +56,15 @@ export function Inicio() {
 
       <section aria-label="Sedes"><h2 className="sr-only">Nuestras dos sedes</h2><DosSedes /></section>
       <PrimeraVez />
-      <Comunidad titulo={<>No venís solamente a <b>entrenar.</b></>} bajada="Venís a encontrarte con gente que te pregunta cómo te fue, que festeja tu primera dominada y que te guarda un lugar en la ronda." />
+      <Comunidad titulo={<>Entrenás acá, ya sos <b><mark>cuchista.</mark></b></>} bajada="Así nos llamamos entre nosotros. Cuchista es quien te pregunta cómo te fue, festeja tu primera dominada y te guarda un lugar en la ronda." />
+      <section className="tinta sec"><Reels videos={[...getVideosCortos('instagram'), ...getVideosCortos('youtube')]} /></section>
       <Equipo />
       <CuchameIntro />
       <EventosIntro />
 
       <section className="tinta sec"><div className="caja">
         <div className="titulo-fila"><h2 className="t-xl max-w-5xl">Ser parte de La Cucha tiene sus <b>beneficios.</b></h2></div>
-        <p className="t-lead mb-10 max-w-2xl">{getBeneficios().length} marcas y profesionales con descuentos para quienes entrenan acá.</p>
+        <p className="t-lead mb-10 max-w-2xl">{getBeneficios().length} marcas y profesionales con descuentos para cuchistas.</p>
         <ul className="rubros t-poster" aria-label="Rubros">{getRubros().map((r, i, l) => <li key={r}>{r}{i < l.length - 1 && ','}</li>)}</ul>
         <div className="mt-10"><Boton href="/beneficios" tono="blanco">Descubrí todos los beneficios</Boton></div>
       </div></section>
@@ -100,17 +95,9 @@ export function Nosotros() {
         <h2 className="t-xl">Del garage <b>a dos sedes.</b></h2>
         <Historia hitos={historia} />
       </div></section>
-      <section className="pared sec"><div className="caja dos">
-        <div className="con-dibujo"><h2 className="t-xl">En qué <b>creemos.</b></h2><Dibujo nombre="mate" /></div>
-        <ul className="lista t-lead">
-          <li><strong>La constancia le gana a la motivación.</strong> Venir un día sin ganas también cuenta.</li>
-          <li><strong>Tu progreso se compara con vos.</strong> Con quien eras hace un mes, con nadie más.</li>
-          <li><strong>Moverse se aprende.</strong> Preguntá, probá y equivocate tranquilo.</li>
-          <li><strong>Disfrutarlo es parte del plan.</strong> Lo que te gusta, lo sostenés.</li>
-        </ul>
-      </div></section>
+      <section className="pared sec"><div className="caja"><h2 className="t-xl">En qué <b>creemos.</b></h2><Valores /></div></section>
       <Banda texto={site.lemaSecundario} />
-      <Comunidad titulo={<>Así se ve un <b>día cualquiera.</b></>} bajada="Fierros, anillas, charla entre series y alguien que siempre te pide una más." />
+      <Comunidad titulo={<>Un día cualquiera entre <b><mark className="raya">cuchistas.</mark></b></>} bajada="Fierros, anillas, charla entre series y alguien que siempre te pide una más." />
       <Equipo />
       <CierreCta />
     </>
@@ -293,7 +280,7 @@ export function Beneficios() {
   const lista = getBeneficios();
   return (
     <>
-      <Cabecera dibujo="hueso" titulo="Beneficios" bajada={`${lista.length} marcas y profesionales con descuentos para quienes entrenan en La Cucha.`} />
+      <Cabecera dibujo="hueso" titulo="Beneficios" bajada={`${lista.length} marcas y profesionales con descuentos para cuchistas, la gente que entrena en La Cucha.`} />
       <section className="sec papel"><div className="caja">
         {lista.length ? <DirectorioBeneficios lista={lista} /> : <div className="dos">
           <h2 className="t-xl">Estamos <b>actualizando</b> el listado.</h2>
@@ -303,7 +290,7 @@ export function Beneficios() {
       </div></section>
       <section className="pared sec"><div className="caja">
         <h2 className="t-xl max-w-6xl">¿Tenés una marca o servicio? <b>Sumate</b> a la comunidad.</h2>
-        <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,36rem)_auto] lg:justify-between lg:items-end"><p className="t-lead">Ofrecé un beneficio a la gente que entrena en nuestras dos sedes. Contanos qué hacés y lo vemos juntos.</p><div><Boton href="/contacto?motivo=marca" tono="tinta">Proponé un beneficio</Boton></div></div>
+        <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,36rem)_auto] lg:justify-between lg:items-end"><p className="t-lead">Ofrecé un beneficio a los cuchistas de nuestras dos sedes. Contanos qué hacés y lo vemos juntos.</p><div><Boton href="/contacto?motivo=marca" tono="tinta">Proponé un beneficio</Boton></div></div>
       </div></section>
     </>
   );
@@ -334,7 +321,7 @@ export function Tienda() {
 export function Contacto() {
   return (
     <>
-      <Cabecera dibujo="pata" titulo="Vení a probar" bajada="Contanos quién sos y a qué sede querés venir. Coordinamos el resto por chat." />
+      <Cabecera dibujo="pata" titulo="Vení a probar" bajada="Respondé cuatro preguntas y seguimos por WhatsApp." />
       <section className="sec papel"><div className="caja grid gap-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] lg:gap-20">
         <FormularioContacto />
         <aside className="grid content-start gap-10">
@@ -360,3 +347,39 @@ export function NoEncontrada() {
 }
 
 export { getDisciplina, getSede };
+
+/* ═════════ Planes y valores ═════════ */
+const pesos = (n: number) => `$${n.toLocaleString('es-AR')}`;
+export function Planes() {
+  return (
+    <>
+      <Cabecera dibujo="pesa" titulo="Elegí cuántos días venís" bajada="El plan es mensual. Pagando en efectivo tenés descuento." />
+      <section className="papel sec"><div className="caja">
+        <table className="valores-plan">
+          <caption className="sr-only">Valores mensuales según las veces por semana</caption>
+          <thead><tr><th scope="col">Por semana</th><th scope="col">En efectivo</th><th scope="col">Precio de lista</th></tr></thead>
+          <tbody>{planes.map((p) => <tr key={p.dias}><th scope="row"><b>{p.dias}</b> veces</th><td>{pesos(p.efectivo)}</td><td>{pesos(p.lista)}</td></tr>)}</tbody>
+        </table>
+        <div className="valores-pie"><p>Valores vigentes desde {vigencia}.</p><Boton href="/contacto">Reservá tu clase de prueba</Boton></div>
+      </div></section>
+      <section className="cemento sec"><div className="caja">
+        <div className="titulo-fila"><h2 className="t-xl">Venís y ya sabés <b><mark>qué hacer.</mark></b></h2><p className="t-lead max-w-md">Tu plan llega en una planilla. Está dividido por días, y cada ejercicio tiene su video.</p></div>
+        <Planilla />
+        <dl className="planilla-guia">
+          <div><dt>Letra</dt><dd>Agrupa los ejercicios que van juntos.</dd></div>
+          <div><dt>Series y reps</dt><dd>Cuántas vueltas y cuántas repeticiones.</dd></div>
+          <div><dt>Carga</dt><dd>El peso va en tu planilla, según tu nivel.</dd></div>
+          <div><dt>Cómo te fue</dt><dd>Anotás si te costó o si podés ir por más.</dd></div>
+        </dl>
+        <p className="mt-8">Es un ejemplo de tres días. El tuyo se arma según tu objetivo.</p>
+      </div></section>
+      <section className="tinta sec"><div className="caja">
+        <h2 className="t-xl">Venir también <b><mark className="raya">suma.</mark></b></h2>
+        <p className="t-lead mt-6 max-w-2xl">Cada cuchista junta logros en su planilla. Estos son por días de entrenamiento.</p>
+        <ol className="constancia">{constancia.map(([n, dias]) => <li key={n}><b>{dias}</b><span>días, {n}</span></li>)}</ol>
+        <dl className="logros">{logros.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+      </div></section>
+      <CierreCta />
+    </>
+  );
+}

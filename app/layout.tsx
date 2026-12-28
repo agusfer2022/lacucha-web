@@ -37,7 +37,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         <a className="saltar" href="#contenido">Ir al contenido</a>
         <Nav />
-        <main id="contenido">{children}</main>
+        <main id="contenido" tabIndex={-1}>{children}</main>
         <Footer />
         <BarraMovil />
         <Animaciones />

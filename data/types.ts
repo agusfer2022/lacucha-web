@@ -112,6 +112,10 @@ export interface VideoCorto extends Verificable {
   plataforma: 'instagram' | 'youtube';
   url: string;
   miniatura?: Imagen;
+  /** Archivo en /public/videos. Sin esto, la tarjeta abre el video en su red. */
+  video?: string;
+  /** Cuenta que lo grabó, si no es la de La Cucha. */
+  autor?: string;
 }
 
 export type TipoEvento = 'Workshop' | 'Clínica' | 'Clase especial' | 'Encuentro' | 'Evento';

@@ -26,11 +26,12 @@ export interface ItemNav { href: string; label: string; nota: string; comunidad?
 export const nav: ItemNav[] = [
   { href: '/', label: 'Inicio', nota: 'La Cucha' },
   { href: '/entrenamiento', label: 'Entrenamiento', nota: 'Cuatro disciplinas' },
+  { href: '/planes', label: 'Planes', nota: 'Valores y planilla' },
   { href: '/sedes', label: 'Sedes', nota: 'Urquiza y Florida' },
   { href: '/profes', label: 'Profes', nota: 'Quiénes te guían', comunidad: true },
   { href: '/nosotros', label: 'Nosotros', nota: 'Cómo empezó todo', comunidad: true },
   { href: '/cuchame', label: 'Cuchame', nota: 'Nuestro podcast', comunidad: true },
   { href: '/eventos', label: 'Eventos', nota: 'Talleres y encuentros', comunidad: true },
-  { href: '/beneficios', label: 'Beneficios', nota: 'Descuentos para vos' },
+  { href: '/beneficios', label: 'Beneficios', nota: 'Para cuchistas' },
   { href: '/tienda', label: 'Tienda', nota: 'Ropa de La Cucha' },
 ];

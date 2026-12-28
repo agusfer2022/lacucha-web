@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { Logo } from '@/components/ui/Logo';
+import { Redes } from '@/components/ui/Redes';
 import { Dibujo } from '@/components/ui/Dibujo';
 import { ArrowRight, WhatsApp } from '@/components/ui/iconos';
 import { enlaces, site } from '@/data/site';
@@ -38,13 +39,7 @@ export function Links() {
         <Fila href="/tienda" titulo="Tienda" />
         <Fila href="/cuchame" titulo="Cuchame, el podcast" />
       </ul>
-      <footer>
-        <a href={site.instagram.url} target="_blank" rel="noopener">Instagram</a>
-        <a href={enlaces.tiktok} target="_blank" rel="noopener">TikTok</a>
-        <a href={site.youtube} target="_blank" rel="noopener">YouTube</a>
-        <a href={`mailto:${site.email}`}>Mail</a>
-        <Link href="/">La web</Link>
-      </footer>
+      <footer><Redes /><Link href="/">Ir a la web</Link></footer>
     </div>
   );
 }

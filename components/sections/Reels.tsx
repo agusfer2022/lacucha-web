@@ -1,0 +1,60 @@
+'use client';
+import { useEffect, useRef, useState } from 'react';
+import { Tira } from '@/components/media/Tira';
+import { Foto } from '@/components/ui';
+import { ArrowRight, Pause, Play, Volume2, VolumeX } from '@/components/ui/iconos';
+import type { VideoCorto } from '@/data/types';
+
+const base = process.env.NEXT_PUBLIC_BASE ?? '';
+
+/** Carrusel de Reels. Los que tienen `video` se reproducen acá, de a uno; el resto abre en su red. */
+export function Reels({ videos }: { videos: VideoCorto[] }) {
+  const temas = [...new Set(videos.map((v) => v.categoria))];
+  const [tema, setTema] = useState<string>();
+  const [activo, setActivo] = useState<string>();
+  const [mudo, setMudo] = useState(false);
+  const caja = useRef<HTMLDivElement>(null);
+  const lista = videos.filter((v) => !tema || v.categoria === tema);
+
+  useEffect(() => {
+    const vs = [...(caja.current?.querySelectorAll('video') ?? [])];
+    vs.forEach((v) => { if (v.dataset.id === activo) v.play().catch(() => setActivo(undefined)); else v.pause(); });
+    // Se frena al salir de la pantalla.
+    const v = vs.find((x) => x.dataset.id === activo);
+    if (!v) return;
+    const io = new IntersectionObserver(([e]) => { if (!e.isIntersecting) setActivo(undefined); }, { threshold: 0.2 });
+    io.observe(v);
+    return () => io.disconnect();
+  }, [activo]);
+
+  const elegir = (t?: string) => { setTema(t); setActivo(undefined); caja.current?.querySelector('.tira')?.scrollTo({ left: 0 }); };
+  return (
+    <div ref={caja}>
+      <Tira etiqueta="Reels de La Cucha" encabezado={
+        <div>
+          <h2 className="t-xl">Mirá, probá y <b><mark>compartí.</mark></b></h2>
+          <div className="reels-temas" role="group" aria-label="Filtrar videos">
+            {[undefined, ...temas].map((t) => <button key={t ?? 'todos'} aria-pressed={tema === t} onClick={() => elegir(t)}>{t ?? 'Todos'}</button>)}
+          </div>
+        </div>
+      }>
+        {lista.map((v) => {
+          const on = activo === v.id;
+          return (
+            <li key={v.id} className="tira-reel tira-video">
+              <article className="reel tinta" data-on={on || undefined}>
+                {v.miniatura && <Foto img={v.miniatura} sizes="(min-width: 48rem) 22vw, 62vw" />}
+                {v.video && <video src={base + v.video} data-id={v.id} muted={mudo} loop playsInline preload="none" />}
+                {v.video
+                  ? <button className="reel-tapa" onClick={() => setActivo(on ? undefined : v.id)} aria-label={`${on ? 'Pausar' : 'Reproducir'}: ${v.titulo}`}><span className="reel-play">{on ? <Pause fill="currentColor" size={18} aria-hidden /> : <Play fill="currentColor" size={18} aria-hidden />}</span></button>
+                  : <a className="reel-tapa" href={v.url} target="_blank" rel="noopener" aria-label={`${v.titulo}, se abre en YouTube`}><span className="reel-play"><ArrowRight size={20} aria-hidden /></span></a>}
+                {on && <button className="reel-mudo" onClick={() => setMudo((x) => !x)} aria-label={mudo ? 'Activar sonido' : 'Silenciar'}>{mudo ? <VolumeX size={20} aria-hidden /> : <Volume2 size={20} aria-hidden />}</button>}
+                <div className="reel-texto"><strong>{v.titulo}</strong><span>{v.autor ? `Con ${v.autor}` : v.categoria}</span></div>
+              </article>
+            </li>
+          );
+        })}
+      </Tira>
+    </div>
+  );
+}

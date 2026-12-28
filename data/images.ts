@@ -23,5 +23,7 @@ export const fotos = {
   pelota: f('vertical-pelota', 'Una vertical con pelota, y alguien haciendo dominadas atrás', '50% 50%'),
   oso: f('plancha-oso', 'Plancha de oso en el patio, con el isotipo en la pared', '50% 45%'),
   hollow: f('hollow-disco', 'Abdominales con disco sobre el césped del salón', '50% 40%'),
+  salon: f('hero-grupo', 'El salón de Villa Urquiza lleno, con gente entrenando en el césped', '50% 60%'),
+  dominadas: f('hero-dominadas', 'Una mujer haciendo dominadas bajo el emblema de La Cucha', '50% 40%'),
   primeraDominada: f('ig-DgXs31Ax4vf', 'Una dominada en la jaula, vista desde abajo', '50% 30%'),
 };

@@ -22,6 +22,21 @@ export function Nav() {
   const [bajo, setBajo] = useState(false);
   const cabecera = useRef<HTMLElement>(null);
   const boton = useRef<HTMLButtonElement>(null);
+  const barra = useRef<HTMLElement>(null);
+  // La marca naranja viaja al ítem que mirás y vuelve al de la página en la que estás.
+  const marcar = (el?: Element | null) => {
+    const b = barra.current;
+    const e = (el ?? b?.querySelector(':scope > [aria-current], :scope > .desplegable:has([data-actual])')) as HTMLElement | null | undefined;
+    b?.style.setProperty('--mx', `${e?.offsetLeft ?? 0}px`);
+    b?.style.setProperty('--mw', `${e?.offsetWidth ?? 0}`);
+  };
+  useEffect(() => {
+    marcar();
+    const f = () => marcar();
+    document.fonts?.ready.then(f);
+    addEventListener('resize', f);
+    return () => removeEventListener('resize', f);
+  }, [ruta]);
 
   useEffect(() => {
     const f = () => setBajo(window.scrollY > 40);
@@ -56,7 +71,7 @@ export function Nav() {
 
   const actual = (h: string) => (ruta === h || ruta.startsWith(`${h}/`) ? 'page' as const : undefined);
   const comunidad = nav.filter((n) => n.comunidad);
-  const enlace = (h: string) => { const n = nav.find((x) => x.href === h)!; return <Link href={n.href} aria-current={actual(n.href)}>{n.label}</Link>; };
+  const enlace = (h: string) => { const n = nav.find((x) => x.href === h)!; return <Link href={n.href} aria-current={actual(n.href)} data-t={n.label}><span>{n.label}</span></Link>; };
 
   const cerrarMenu = () => setAbierto(false);
   // Tocar la página en la que ya estás no navega: te lleva arriba.
@@ -81,19 +96,21 @@ export function Nav() {
     <LazyMotion features={domAnimation} strict>
       <MotionConfig reducedMotion="user">
         <header ref={cabecera} className="nav" data-solida={bajo || abierto} onClick={subir}>
-          <div className="caja nav-in">
-            <Link href="/" className="nav-logo" onClick={cerrarMenu} aria-label="La Cucha, ir al inicio"><Logo variante="isotipo-blanco" alto={40} decorativo /></Link>
-            <nav className="nav-links" aria-label="Principal">
+          <div className="nav-in">
+            <Link href="/" className="nav-logo" onClick={cerrarMenu} aria-label="La Cucha, ir al inicio"><Logo variante="isotipo-blanco" alto={40} decorativo /><span aria-hidden>La Cucha</span></Link>
+            <nav ref={barra} className="nav-links" aria-label="Principal" onPointerOver={(e) => marcar((e.target as Element).closest('.nav-links > a, .desplegable'))} onPointerLeave={() => marcar()} onFocus={(e) => marcar(e.target.closest('.nav-links > a, .desplegable'))} onBlur={() => marcar()}>
+              <i className="nav-marca" aria-hidden />
               {enlace('/')}
               {enlace('/entrenamiento')}
+              {enlace('/planes')}
               {enlace('/sedes')}
               <Desplegable key={ruta} items={comunidad} actual={actual} />
               {enlace('/beneficios')}
               {enlace('/tienda')}
             </nav>
-            <a className="nav-wa" href={canal(getSedes()[0], '¡Hola! Quiero hacer una consulta.').url} target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp"><WhatsApp size={24} /></a>
+            <a className="nav-wa" href={canal(getSedes()[0], '¡Hola! Quiero hacer una consulta.').url} target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp, se abre en otra pestaña"><WhatsApp size={24} /></a>
             <Link className="btn nav-cta" href="/contacto">Clase de prueba</Link>
-            <button ref={boton} className="nav-abrir" onClick={() => setAbierto((x) => !x)} aria-label={abierto ? 'Cerrar menú' : 'Abrir menú'} aria-expanded={abierto} aria-controls="menu"><i /><i /></button>
+            <button ref={boton} className="nav-abrir" onClick={() => setAbierto((x) => !x)} aria-label={abierto ? 'Cerrar menú' : 'Abrir menú'} aria-expanded={abierto} aria-controls="menu"><span aria-hidden>{abierto ? 'Cerrar' : 'Menú'}</span><b aria-hidden><i /><i /></b></button>
           </div>
 
           <AnimatePresence>
@@ -105,7 +122,7 @@ export function Nav() {
                 transition={{ duration: 0.6, ease }}>
                 <nav aria-label="Menú">
                   <m.ul variants={lista} initial="cerrado" animate="abierto">
-                    {['/', '/entrenamiento', '/sedes'].map(fila)}
+                    {['/', '/entrenamiento', '/planes', '/sedes'].map(fila)}
                     <m.li className="menu-grupo">
                       <m.p id="menu-comunidad" variants={nota}>Comunidad</m.p>
                       <ul aria-labelledby="menu-comunidad">
@@ -135,9 +152,14 @@ function Desplegable({ items, actual }: { items: typeof nav; actual: (h: string)
   return (
     <div className="desplegable" onPointerEnter={mouse(true)} onPointerLeave={mouse(false)}
       onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setVer(false); }}
-      onKeyDown={(e) => { if (e.key === 'Escape') { setVer(false); e.currentTarget.querySelector('button')?.focus(); } }}>
+      onKeyDown={(e) => { if (e.key === 'Escape') { setVer(false); e.currentTarget.querySelector('button')?.focus(); }
+        if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+        e.preventDefault(); setVer(true);
+        const caja = e.currentTarget;
+        requestAnimationFrame(() => { const l = [...caja.querySelectorAll('a')]; const n = l.indexOf(document.activeElement as HTMLAnchorElement); l.at(e.key === 'ArrowDown' ? (n + 1) % l.length : n <= 0 ? -1 : n - 1)?.focus(); });
+      }}>
       <button aria-expanded={ver} aria-controls="comunidad" data-actual={items.some((n) => actual(n.href)) || undefined}
-        onClick={(e) => setVer((x) => (e.detail && matchMedia('(hover: hover)').matches ? true : !x))}>Comunidad <ChevronDown size={18} strokeWidth={2.6} aria-hidden /></button>
+        onClick={(e) => setVer((x) => (e.detail && matchMedia('(hover: hover)').matches ? true : !x))} data-t="Comunidad"><span>Comunidad</span> <ChevronDown size={18} strokeWidth={2.6} aria-hidden /></button>
       <AnimatePresence>
         {ver && (
           <m.div id="comunidad" className="desplegable-panel" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.2, ease }}>

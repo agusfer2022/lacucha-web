@@ -1,3 +1,4 @@
+import { fotos } from './images';
 import type { Horario, Sede } from './types';
 
 const horariosPublicados: Horario[] = [
@@ -24,7 +25,7 @@ export const sedes: Sede[] = [
     disciplinas: ['acondicionamiento', 'calistenia', 'bienestar-y-salud', 'preparacion-fisica'],
     disciplinasEstado,
     whatsapp,
-    fotos: [],
+    fotos: [fotos.salon],
   },
   {
     id: 'florida',

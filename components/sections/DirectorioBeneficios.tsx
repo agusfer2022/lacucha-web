@@ -83,7 +83,7 @@ export function DirectorioBeneficios({ lista }: { lista: Beneficio[] }) {
 
   return (
     <div className="beneficios">
-      <h2 className="t-xl">Tres maneras de <b><mark>usarlos.</mark></b></h2>
+      <h2 className="t-xl">Tres maneras de <b><mark className="raya">usarlos.</mark></b></h2>
       <div className="cupon-fila">
         <div className="cupon pared">
           <div><p className="t-m">El cupón de La Cucha</p><Cupon codigo={cupones[0]?.cupon ?? ''} /></div>

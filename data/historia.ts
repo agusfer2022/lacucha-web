@@ -3,7 +3,7 @@ import type { Hito } from './types';
 
 /**
  * Línea de tiempo de Nosotros. Sólo hechos publicados por La Cucha. Faltan los años: al cargar `anio` aparecen solos.
- * A confirmar: de qué sede es cada foto, y en qué momento empezó Cuchame.
+ * A confirmar: si la foto de Florida es de Florida, y en qué momento empezó Cuchame.
  */
 export const historia: Hito[] = [
   {
@@ -16,7 +16,7 @@ export const historia: Hito[] = [
   {
     titulo: 'Villa Urquiza',
     texto: 'Cuando Florida quedó chico, llegó la segunda sede. La misma cucha, ahora también en la Ciudad.',
-    foto: fotos.anillas,
+    foto: fotos.salon,
     frase: { texto: 'Avisale a tu perro que hay lugar.' },
   },
   {

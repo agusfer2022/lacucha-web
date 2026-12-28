@@ -17,6 +17,6 @@ export function Encendido({ texto }: { texto: string }) {
 }
 
 function Palabra({ p, avance, rango, quieto }: { p: string; avance: MotionValue<number>; rango: [number, number]; quieto: boolean }) {
-  const opacity = useTransform(avance, rango, [0.28, 1]);
+  const opacity = useTransform(avance, rango, [0.45, 1]);
   return <><m.span style={quieto ? undefined : { opacity }}>{p}</m.span>{' '}</>;
 }

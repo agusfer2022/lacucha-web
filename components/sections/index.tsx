@@ -72,8 +72,9 @@ const pasos = [
 export function PrimeraVez() {
   return (
     <section className="cemento sec"><div className="caja">
-      <div className="titulo-fila"><h2 className="t-xl">Tu <b>primera vez.</b></h2><Boton href="/contacto">Reservá tu clase de prueba</Boton></div>
+      <div className="titulo-fila"><h2 className="t-xl">Tu <b><mark>primera vez.</mark></b></h2><Boton href="/contacto">Reservá tu clase de prueba</Boton></div>
       <ol className="pasos">{pasos.map((p) => <li key={p.t}><Dibujo nombre={p.dibujo} /><h3 className="t-m">{p.t}</h3><p>{p.d}</p></li>)}</ol>
+      <p className="mt-10"><Enlace href="/planes">Mirá los planes y valores</Enlace></p>
     </div></section>
   );
 }
@@ -133,7 +134,7 @@ export function Equipo() {
       <Foto img={fotos.equipo} />
       <div className="caja equipo-txt">
         <div>
-          <h2 className="t-xl">Alguien <b>te mira</b> entrenar.</h2>
+          <h2 className="t-xl">Alguien <b><mark>te mira</mark></b> entrenar.</h2>
           <p className="t-lead mt-4 max-w-2xl">Entrenás con tu planificación, en grupos semipersonalizados y con seguimiento constante de un profe.</p>
         </div>
         <div className="mt-6 lg:mt-0"><Boton href="/profes" tono="blanco">Conocé al equipo</Boton></div>
@@ -219,7 +220,7 @@ export const FichaRemera = ({ r }: { r: Remera }) => (
 export const TiendaIntro = () => (
   <section className="cemento sec tienda-intro">
     <div className="caja">
-      <div><h2 className="t-xl">La Cucha se lleva <b>puesta.</b></h2><p className="t-lead">Remeras, buzos, shorts, medias. Armá tu conjunto y consultanos.</p><Boton href="/tienda" tono="tinta">Entrá a la tienda</Boton></div>
+      <div><h2 className="t-xl">La Cucha se lleva <b><mark className="raya">puesta.</mark></b></h2><p className="t-lead">Remeras, buzos, shorts, medias. Armá tu conjunto y consultanos.</p><Boton href="/tienda" tono="tinta">Entrá a la tienda</Boton></div>
       <div className="percha" aria-hidden>{(['musculosa', 'buzo', 'short'] as const).map((p, i) => <ImagenPrenda key={p} prenda={p} color={i === 1 ? 'negro' : 'naranja'} />)}</div>
     </div>
   </section>

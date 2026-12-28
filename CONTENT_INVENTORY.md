@@ -14,7 +14,7 @@
 | Martín Sampó, Ignacio Trupia, Francisco Lee | Pieza de Instagram de la marca, 2019 | Pendiente: ¿siguen en el equipo? |
 | Tienda: tipos de prenda | Pedido del equipo | Diseños y colores de muestra (`scripts/prendas.mjs`). Faltan fotos reales, talles, precios y stock |
 | Remeras de otros años | Pedido del equipo | Falta todo: fotos, años y nombres (`data/merch.ts`) |
-| Línea de tiempo | Historia ya publicada | Faltan los años, de qué sede es cada foto y cuándo empezó Cuchame (`data/historia.ts`) |
+| Línea de tiempo | Historia ya publicada | Faltan los años, si la foto de Florida es de Florida y cuándo empezó Cuchame (`data/historia.ts`) |
 | Eventos | Sin datos | Falta |
 
 ## Logos (`public/logos`)
@@ -27,7 +27,9 @@ Exportados de `LaCucha_090919_Editable.ai` sin modificar los trazos: isotipo neg
 |---|---|---|
 | 9 portadas de Cuchame | YouTube @lacuchateam | Inicio y Cuchame |
 | 12 Shorts de ejercicios (el canal tiene 48) | YouTube @lacuchateam | Entrenamiento |
-| 5 Reels | Instagram @lacuchateam | Cuchame |
+| 5 Reels, con video | Instagram @lacuchateam (uno en colaboración con @chinalocutora) | Portada y Cuchame |
 | Cucho y Cucha | Personajes de lacuchateam.com, redibujados | Todo el sitio (`scripts/ilustraciones.mjs`) |
+| Valores mensuales | Flyer oficial "Conocé nuestros planes de pago", vigente desde noviembre de 2026 | Planes |
+| Planilla de ejemplo y logros | Planilla real, sin datos personales ni cargas | Planes |
 
 Los archivos están en `public/fotos` y se asignan en `data/images.ts` y `data/episodes.ts`.

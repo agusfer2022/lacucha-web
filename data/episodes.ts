@@ -17,23 +17,23 @@ export const episodios: Episodio[] = [
   { ...base, id: 'cuchame-0', numero: 0, miniatura: portada(0), frase: 'De amigos a socios, de socios a hermanos', titulo: 'Que lo perfecto no quite lo bueno', invitado: 'Chino y Nacho', temas: ['El comienzo'], youtubeId: 'H94L5Oaw6O0', duracion: '58:46' },
 ];
 
-const ig = (codigo: string, titulo: string, categoria: string): VideoCorto => ({
+const ig = (codigo: string, titulo: string, categoria: string, autor?: string): VideoCorto => ({
   id: codigo, titulo, categoria, plataforma: 'instagram', url: `https://www.instagram.com/reel/${codigo}/`,
-  miniatura: { src: `/fotos/ig-${codigo}.webp`, alt: '' }, estado: 'verificado', fuente: 'Instagram @lacuchateam, 27/12/2026.',
+  miniatura: { src: `/fotos/ig-${codigo}.webp`, alt: '' }, video: `/videos/${codigo}.mp4`, autor, estado: 'verificado', fuente: 'Instagram @lacuchateam, 27/12/2026.',
 });
 
 const short = (codigo: string, titulo: string): VideoCorto => ({
-  id: codigo, titulo, categoria: 'Ejercicio', plataforma: 'youtube', url: `https://www.youtube.com/shorts/${codigo}`,
+  id: codigo, titulo, categoria: 'Tutoriales', plataforma: 'youtube', url: `https://www.youtube.com/shorts/${codigo}`,
   miniatura: { src: `/fotos/short-${codigo}.webp`, alt: '' }, estado: 'verificado', fuente: 'Shorts de YouTube @lacuchateam, 27/12/2026.',
 });
 
 /** Reels de Instagram y Shorts de YouTube, con sus portadas y títulos originales o resumidos. */
 export const videosCortos: VideoCorto[] = [
-  ig('Dg7u5Atx7Bb', 'Cinco ejercicios para sacar tu dominada', 'Calistenia'),
-  ig('DgXs31Ax4vf', 'Tu primera dominada', 'Fuerza'),
-  ig('Df7Wnaupr5t', 'Panto en Cuchame', 'Podcast'),
-  ig('DhDc1QIpyhQ', 'Una sesión de Recovery', 'Recuperación'),
-  ig('DfpUOKOzQAr', 'Qué es el Recovery', 'Recuperación'),
+  ig('Dg7u5Atx7Bb', 'Cinco ejercicios para sacar tu dominada', 'Tutoriales'),
+  ig('DgXs31Ax4vf', 'Tu primera dominada', 'Tutoriales'),
+  ig('Df7Wnaupr5t', 'Panto en Cuchame', 'Cuchame'),
+  ig('DhDc1QIpyhQ', 'Una sesión de Recovery', 'Recovery'),
+  ig('DfpUOKOzQAr', 'Qué es el Recovery', 'Recovery', '@chinalocutora'),
   short('2P-ujJLP4Yo', 'Chin ups excéntricas'),
   short('XgA1cB-gfOs', 'Medio TGU'),
   short('DNV7M6c3QTs', 'De L a vertical con fitball'),
