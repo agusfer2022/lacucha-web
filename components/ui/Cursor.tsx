@@ -1,10 +1,11 @@
 'use client';
 import { useEffect, useRef } from 'react';
+import { ArrowRight, Dog, Headphones, Play } from '@/components/ui/iconos';
 
 /** Qué dice el cursor sobre cada cosa. El primero que coincide gana. */
 const palabras: [string, string][] = [
   ['.reel-tapa', 'Ver'],
-  ['.portada, .podcast-lista button', 'Escuchar'],
+  ['.portada', 'Escuchar'],
   ['.libre a, .libre button', 'Colgar'],
   ['.sede-foto, .paneles a, .panel', 'Entrar'],
 ];
@@ -32,7 +33,8 @@ export function Cursor() {
       const t = e.target as Element;
       const palabra = palabras.find(([q]) => t.closest?.(q))?.[1] ?? '';
       el.dataset.estado = palabra ? 'palabra' : t.closest?.('input, textarea') && !t.closest('label') ? 'oculto' : t.closest?.(activo) && !t.closest('.nav') ? 'activo' : 'libre';
-      if (palabra) el.querySelector('span')!.textContent = palabra;
+      if (palabra) el.dataset.palabra = palabra;
+      el.toggleAttribute('data-sobre-pared', !!t.closest?.('.pared, .btn'));
       pedido ||= requestAnimationFrame(paso);
     };
     const salir = () => { el.dataset.estado = 'oculto'; };
@@ -52,7 +54,7 @@ export function Cursor() {
   }, []);
   return (
     <>
-      <div ref={ref} className="cursor" data-estado="oculto" aria-hidden><i /><span /></div>
+      <div ref={ref} className="cursor" data-estado="oculto" aria-hidden><i /><span>{([['Ver', Play], ['Escuchar', Headphones], ['Colgar', Dog], ['Entrar', ArrowRight]] as const).map(([p, Icono]) => <b key={p} data-p={p}><Icono size={18} />{p}</b>)}</span></div>
       <svg className="huella" viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="8" cy="17" rx="4" ry="5.5" /><ellipse cx="16" cy="9" rx="4" ry="6" /><ellipse cx="25" cy="9" rx="4" ry="6" /><ellipse cx="33" cy="17" rx="4" ry="5.5" /><path d="M20.5 18c5 0 10 6 10 11 0 4-3 5.500-5.500 5.500-2 0-3-1-4.500-1s-2.500 1-4.500 1c-2.500 0-5.500-1.500-5.500-5.500 0-5 5-11 10-11z" /></svg>
     </>
   );

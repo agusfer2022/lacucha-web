@@ -12,5 +12,6 @@ export const canal = (sede: Sede | undefined, mensaje: string) =>
     ? { tipo: 'whatsapp' as const, url: urlWhatsApp(sede.whatsapp, mensaje) }
     : { tipo: 'instagram' as const, url: site.instagram.dm };
 
-export const urlMapa = (q: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+/** Abre Google Maps con el recorrido hasta la sede ya armado. */
+export const urlLlegar = (q: string) => `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(q)}`;
 export const urlMapaEmbed = (q: string) => `https://www.google.com/maps?q=${encodeURIComponent(q)}&output=embed&hl=es`;

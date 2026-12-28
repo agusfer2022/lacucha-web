@@ -1,4 +1,11 @@
-export { ChevronDown, Plus, Search, Play, ArrowLeft, ArrowRight, Dog, Mail, MapPin, Pause, Volume2, VolumeX, X } from 'lucide-react';
+export { ChevronDown, Plus, Search, Play, ArrowLeft, ArrowRight, Dog, Headphones, Mail, MapPin, Pause, Volume2, VolumeX, X } from 'lucide-react';
+
+/** El globito de los mapas, relleno para que se reconozca en chico. */
+export const Ubicacion = ({ size = 24 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" fillRule="evenodd" aria-hidden="true">
+    <path d="M12 1a8.4 8.4 0 0 0-8.4 8.4C3.6 15.2 12 23 12 23s8.4-7.8 8.4-13.6A8.4 8.4 0 0 0 12 1Zm0 11.7a3.3 3.3 0 1 1 0-6.6 3.3 3.3 0 0 1 0 6.6Z" />
+  </svg>
+);
 
 /** lucide no incluye logos de marcas. */
 export const Instagram = ({ size = 24 }: { size?: number }) => (

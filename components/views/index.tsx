@@ -23,6 +23,8 @@ import { Podcast } from '@/components/sections/Podcast';
 import { DirectorioBeneficios } from '@/components/sections/DirectorioBeneficios';
 import { FormularioContacto } from '@/components/forms/FormularioContacto';
 import { Tira } from '@/components/media/Tira';
+import { Headphones } from '@/components/ui/iconos';
+import { Desliza } from '@/components/media/Desliza';
 import { Mapa } from '@/components/media/Mapa';
 
 const getRubros = () => [...new Set(getBeneficios().map((b) => b.categoria))];
@@ -251,7 +253,7 @@ export function Cuchame() {
     <>
       <header className="pared cab cab-cuchame">
         <h1 className="caja"><span className="t-poster cuchame-titulo block">Cuchame</span></h1>
-        <div className="caja mt-8 lg:mt-12 grid items-end gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]"><p className="t-l max-w-3xl md:pb-16 bajada-cuchame">Escuchá, mirá y conocé otra parte de La Cucha.</p><Dibujo nombre="cuchame" /></div>
+        <div className="caja mt-8 lg:mt-12 grid items-end gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]"><div className="grid gap-6 justify-items-start md:pb-16"><p className="t-l max-w-3xl bajada-cuchame">Escuchá, mirá y conocé otra parte de La Cucha.</p><a className="btn btn-tinta" href="#episodios"><Headphones size={22} aria-hidden />Escuchá el último</a></div><Dibujo nombre="cuchame" /></div>
       </header>
       <Banda texto="Escuchá, mirá, cuchá" tono="tinta" />
       <section className="sec pared" id="episodios"><div className="caja">
@@ -260,7 +262,7 @@ export function Cuchame() {
       </div></section>
       <section className="sec tinta" id="reels"><div className="caja">
         <h2 className="t-xl mb-10">Reels y <b>videos.</b></h2>
-        <div className="reels">{videos.map((v) => <FichaVideo key={v.id} v={v} />)}</div>
+        <Desliza etiqueta="Reels" ancho="56%"><div className="reels">{videos.map((v) => <FichaVideo key={v.id} v={v} />)}</div></Desliza>
         <div className="mt-8"><Boton href={`${site.instagram.url}reels/`} tono="blanco">Ver los Reels en Instagram</Boton></div>
       </div></section>
       <CierreCta />
@@ -335,7 +337,7 @@ export function Contacto() {
       <Cabecera dibujo="pata" titulo="Vení a probar" bajada="Respondé cuatro preguntas y seguimos por WhatsApp." />
       <section className="sec papel"><div className="caja grid gap-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] lg:gap-20">
         <FormularioContacto />
-        <aside className="grid content-start gap-10">
+        <aside className="directo">
           <h2 className="t-l">O escribinos directo</h2>
           {getSedes().map((s) => { const c = canal(s, mensajePrueba(s)); return (
             <div key={s.id}>

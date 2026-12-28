@@ -75,7 +75,7 @@ export function Animaciones() {
     document.querySelectorAll<HTMLElement>(todo).forEach((el) => {
       if (el.closest('.nav, .barra-movil, .hero, .cab')) return;
       if (carga && el.getBoundingClientRect().top < innerHeight) return;
-      const disparador = el.closest('.tira') ?? el.closest('.paneles') ?? el.closest('.corte') ?? el.closest('.pie') ?? el;
+      const disparador = el.closest('.tira, .desliza-lista') ?? el.closest('.paneles') ?? el.closest('.corte') ?? el.closest('.pie') ?? el;
       grupos.set(disparador, [...(grupos.get(disparador) ?? []), el]);
       el.classList.add('espera');
     });

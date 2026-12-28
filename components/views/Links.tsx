@@ -3,9 +3,9 @@ import type { ReactNode } from 'react';
 import { Logo } from '@/components/ui/Logo';
 import { Redes } from '@/components/ui/Redes';
 import { Dibujo } from '@/components/ui/Dibujo';
-import { ArrowRight, WhatsApp } from '@/components/ui/iconos';
+import { ArrowRight, Headphones, Ubicacion, WhatsApp } from '@/components/ui/iconos';
 import { enlaces, site } from '@/data/site';
-import { canal } from '@/lib/contacto';
+import { canal, urlLlegar } from '@/lib/contacto';
 import { getSedes } from '@/lib/content';
 
 function Fila({ href, titulo, nota, icono }: { href: string; titulo: string; nota?: string; icono?: ReactNode }) {
@@ -15,7 +15,7 @@ function Fila({ href, titulo, nota, icono }: { href: string; titulo: string; not
 
 /**
  * Reemplazo del Linktree: la página que va en la bio de Instagram. Sin menú ni pie.
- * Regla: un solo bloque de color (la clase de prueba). Todo lo demás es una lista.
+ * Tres niveles: la clase de prueba en naranja, las sedes en papel y el resto en una lista.
  */
 export function Links() {
   const sedes = getSedes();
@@ -30,14 +30,21 @@ export function Links() {
         <span><strong>Clase de prueba</strong><small>Sacá turno desde acá</small></span>
         <Dibujo nombre="pata" />
       </a>
+      <section className="links-sedes" aria-labelledby="links-sedes">
+        <h2 id="links-sedes">¿Cómo llego?</h2>
+        {sedes.map((s) => (
+          <a key={s.id} href={urlLlegar(s.mapsQuery)} target="_blank" rel="noopener" aria-label={`Cómo llegar a ${s.nombre}, ${s.direccion}. Abre Google Maps`}>
+            <i><Ubicacion size={26} /></i><strong>{s.nombre}</strong><small>{s.direccion}</small><span>Abrir el mapa</span>
+          </a>
+        ))}
+      </section>
       <ul>
         <Fila href={canal(sedes[0], '¡Hola! Tengo una duda.').url} titulo="Escribinos" nota="Por WhatsApp" icono={<WhatsApp size={24} />} />
         <Fila href={enlaces.planes} titulo="Planes mensuales" />
         <Fila href={enlaces.talleres} titulo="Próximos talleres" />
-        {sedes.map((s) => <Fila key={s.id} href={enlaces.mapas[s.id]} titulo={s.nombre} nota={s.direccion} />)}
         <Fila href="/beneficios" titulo="Beneficios" />
         <Fila href="/tienda" titulo="Tienda" />
-        <Fila href="/cuchame" titulo="Cuchame, el podcast" />
+        <Fila href="/cuchame" titulo="Cuchame, el podcast" nota="Para escuchar en el camino" icono={<Headphones size={24} aria-hidden />} />
       </ul>
       <footer><Redes /><Link href="/">Ir a la web</Link></footer>
     </div>

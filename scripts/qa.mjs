@@ -24,7 +24,7 @@ const revisar = async (w) => {
     await p.waitForTimeout(150);
     const d = await p.evaluate(() => ({
       over: document.documentElement.scrollWidth - innerWidth,
-      afuera: [...document.querySelectorAll('h1,h2,h3,p,a,button,input,dd')].filter((e) => { const q = e.getBoundingClientRect(); return q.width && (q.right > innerWidth + 1 || q.left < -1) && !e.closest('.tira,.banda,.saltar,.cuchame-titulo,.panel') && getComputedStyle(e).position !== 'fixed'; }).map((e) => `${e.tagName}:${e.textContent.slice(0, 30)}`),
+      afuera: [...document.querySelectorAll('h1,h2,h3,p,a,button,input,dd')].filter((e) => { const q = e.getBoundingClientRect(); return q.width && (q.right > innerWidth + 1 || q.left < -1) && !e.closest('.tira,.desliza-lista,.ideas,.filtros,.banda,.saltar,.cuchame-titulo,.panel') && getComputedStyle(e).position !== 'fixed'; }).map((e) => `${e.tagName}:${e.textContent.slice(0, 30)}`),
       pisados: [...document.querySelectorAll('h1,h2,h3')].filter((e) => { const g = document.createRange(); g.selectNodeContents(e); return g.getBoundingClientRect().right > e.getBoundingClientRect().right + 2 && !e.closest('.sr-only') && !e.classList.contains('sr-only') && !e.querySelector('.cuchame-titulo,.sr-only'); }).map((e) => e.textContent.slice(0, 40)),
       h1: document.querySelectorAll('h1').length,
       rotas: [...document.images].filter((i) => i.complete && !i.naturalWidth).map((i) => i.src),

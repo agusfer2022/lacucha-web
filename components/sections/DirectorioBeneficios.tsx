@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { fotos } from '@/data/images';
 import type { Beneficio } from '@/data/types';
+import { Desliza } from '@/components/media/Desliza';
 import { Boton, Enlace, Foto } from '@/components/ui';
 import { Dibujo, type NombreDibujo } from '@/components/ui/Dibujo';
 import { Search } from '@/components/ui/iconos';
@@ -91,7 +92,7 @@ export function DirectorioBeneficios({ lista }: { lista: Beneficio[] }) {
         </div>
         <Foto img={fotos.estocada} sizes="(min-width: 64rem) 36vw, 100vw" className="cupon-foto" />
       </div>
-      <ul className="vias">
+      <Desliza etiqueta="Maneras de usarlos" ancho="78%"><ul className="vias">
         {(Object.keys(vias) as Via[]).map((v) => (
           <li key={v} className={`via via-${v}`}>
             <button aria-pressed={via === v} onClick={() => irAVia(v)}>
@@ -100,7 +101,7 @@ export function DirectorioBeneficios({ lista }: { lista: Beneficio[] }) {
             </button>
           </li>
         ))}
-      </ul>
+      </ul></Desliza>
 
       <div id="buscador" className="buscador tinta" role="search">
         <label htmlFor="buscar" className="t-l">¿Qué andás necesitando?</label>
@@ -129,7 +130,7 @@ export function DirectorioBeneficios({ lista }: { lista: Beneficio[] }) {
       ) : bloques.map(({ g, items }) => (
         <section key={g ?? 'busqueda'} className="bloque">
           {g ? <header><h3 className="t-l">{grupos[g].nombre}</h3><Dibujo nombre={dibujos[g]} /></header> : <h3 className="sr-only">Resultados</h3>}
-          <ul className="marcas">{items.map((b) => <Marca key={b.id} b={b} />)}</ul>
+          <Desliza key={items.map((b) => b.id).join()} etiqueta={g ? grupos[g].nombre : 'Resultados'} ancho="80%"><ul className="marcas">{items.map((b) => <Marca key={b.id} b={b} />)}</ul></Desliza>
         </section>
       ))}
     </div>

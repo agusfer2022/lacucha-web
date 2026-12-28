@@ -1,4 +1,5 @@
 import { Fragment } from 'react';
+import { Desliza } from '@/components/media/Desliza';
 import { Foto } from '@/components/ui';
 import { Dibujo } from '@/components/ui/Dibujo';
 import type { Hito } from '@/data/types';
@@ -9,7 +10,7 @@ import type { Hito } from '@/data/types';
  */
 export function Historia({ hitos }: { hitos: Hito[] }) {
   return (
-    <div className="historia">
+    <Desliza etiqueta="La historia de La Cucha" ancho="80%" cucho><div className="historia">
       <span className="historia-linea" aria-hidden><Dibujo nombre="correr" className="historia-cucho" /></span>
       {hitos.map((h) => (
         <Fragment key={h.titulo}>
@@ -26,7 +27,7 @@ export function Historia({ hitos }: { hitos: Hito[] }) {
           {h.frase && <Frase {...h.frase} />}
         </Fragment>
       ))}
-    </div>
+    </div></Desliza>
   );
 }
 

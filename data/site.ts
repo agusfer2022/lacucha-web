@@ -17,7 +17,6 @@ export const enlaces = {
   planes: 'https://www.canva.com/design/DAF5lKN2CAc/QVf4n8VBKBUr-9DJ7d9cDw/view',
   talleres: 'https://www.canva.com/design/DAGNXqJ5SBU/53YceXl-ZhJz_ePHqRvSWw/view',
   tiktok: 'https://www.tiktok.com/@lacuchateam',
-  mapas: { florida: 'https://maps.app.goo.gl/ye1cRLeGso6z9pVi6', 'villa-urquiza': 'https://maps.app.goo.gl/V7hozyWWUMjHnf1p9' },
 } as const;
 
 /** `nota` explica cada sección en el menú. `comunidad` la agrupa en el desplegable de escritorio. */

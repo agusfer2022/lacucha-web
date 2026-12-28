@@ -1,6 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useEffect, useRef, useState, type ChangeEvent, type ReactNode } from 'react';
+import { Desliza } from '@/components/media/Desliza';
 import { Foto } from '@/components/ui';
 import { Dibujo } from '@/components/ui/Dibujo';
 import { Dog, WhatsApp } from '@/components/ui/iconos';
@@ -81,7 +82,7 @@ export function Mural({ cargar = false }: { cargar?: boolean }) {
   const { url } = canal(getSedes()[0], `¡Hola! Les paso la foto de ${perro?.nombre || 'mi perro'} para el mural.`);
   return (
     <>
-      <ul className="mural" aria-label="Mural de perros de La Cucha">
+      <Desliza etiqueta="Mural de perros de La Cucha" ancho="auto"><ul className="mural" aria-label="Mural de perros de La Cucha">
         {mural.map((p, i) => {
           if (p.tipo === 'nota') return <Pieza key={i} clase="nota-mural"><p>{p.texto}</p></Pieza>;
           if (p.tipo === 'foto') return <Pieza key={i}><Foto img={p.foto} sizes="(min-width: 64rem) 20vw, 45vw" /><p>{p.nombre}</p></Pieza>;
@@ -93,7 +94,7 @@ export function Mural({ cargar = false }: { cargar?: boolean }) {
           const dentro = <><span className="marco"><Dog size={44} strokeWidth={1.75} aria-hidden /></span><span>Tu perro acá</span></>;
           return <Pieza key={i} clase="libre">{cargar ? <button onClick={() => archivo.current?.click()}>{dentro}</button> : <Link href="/mural">{dentro}</Link>}</Pieza>;
         })}
-      </ul>
+      </ul></Desliza>
 
       {cargar && (
         <div className="mural-carga papel">

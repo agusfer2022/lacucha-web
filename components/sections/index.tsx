@@ -8,13 +8,15 @@ import { ImagenPrenda } from '@/components/sections/Tienda';
 import { Podcast } from '@/components/sections/Podcast';
 import { Dibujo, type NombreDibujo } from '@/components/ui/Dibujo';
 import { Boton, Enlace, Foto } from '@/components/ui';
-import { Play, Plus } from '@/components/ui/iconos';
+import { Headphones, Play, Plus, Ubicacion } from '@/components/ui/iconos';
 import { Tira } from '@/components/media/Tira';
+import { Desliza } from '@/components/media/Desliza';
+import { urlLlegar } from '@/lib/contacto';
 
 /* ───────── Disciplinas ───────── */
 export function PanelesDisciplinas({ lista = getDisciplinas() }: { lista?: Disciplina[] }) {
   return (
-    <div className="paneles">
+    <Desliza etiqueta="Disciplinas" ancho="82%"><div className="paneles">
       {lista.map((d) => (
         <article className="panel cemento" key={d.id}>
           <Dibujo nombre={d.id} />
@@ -27,7 +29,7 @@ export function PanelesDisciplinas({ lista = getDisciplinas() }: { lista?: Disci
           </div>
         </article>
       ))}
-    </div>
+    </div></Desliza>
   );
 }
 
@@ -40,7 +42,7 @@ export const Horarios = ({ sede }: { sede: Sede }) => (
 
 export function DosSedes() {
   return (
-    <div className="sedes">
+    <Desliza etiqueta="Elegí una sede" ancho="100%" pestanas={getSedes().map((s) => s.nombre)}><div className="sedes">
       {getSedes().map((s, i) => (
         <article className={`sede ${i % 2 ? 'tinta' : 'pared'}`} key={s.id}>
           <div className="sede-foto" aria-hidden><Foto img={{ ...s.fotos[0], alt: '' }} sizes="(min-width: 64rem) 50vw, 100vw" /></div>
@@ -49,7 +51,7 @@ export function DosSedes() {
             <p className="t-lead mt-5 max-w-md">{s.intro}</p>
           </div>
           <dl>
-            <div><dt>Dónde</dt><dd>{s.direccion}<br />{s.localidad === s.nombre ? s.region : s.localidad}</dd></div>
+            <div><dt>Dónde</dt><dd>{s.direccion}<br />{s.localidad === s.nombre ? s.region : s.localidad}<a className="llegar" href={urlLlegar(s.mapsQuery)} target="_blank" rel="noopener" aria-label={`Cómo llegar a ${s.nombre}, abre Google Maps`}><Ubicacion size={20} />Cómo llegar</a></dd></div>
             <div><dt>Cuándo</dt><dd><Horarios sede={s} /></dd></div>
           </dl>
           <div className="botones">
@@ -58,7 +60,7 @@ export function DosSedes() {
           </div>
         </article>
       ))}
-    </div>
+    </div></Desliza>
   );
 }
 
@@ -155,7 +157,7 @@ export function CuchameIntro() {
       <div className="caja"><p className="t-poster cuchame-titulo" aria-hidden>Cuchame</p>
         <div className="titulo-fila mt-8 lg:mt-12">
           <h2 className="t-l max-w-4xl"><span className="sr-only">Cuchame. </span>Una comunidad que también se cuenta.</h2>
-          <Boton href="/cuchame" tono="tinta">Todos los capítulos</Boton>
+          <Boton href="/cuchame" tono="tinta"><Headphones size={20} aria-hidden />Todos los capítulos</Boton>
         </div>
         <Podcast lista={getEpisodios().slice(0, 5)} titulo="Los últimos capítulos" />
       </div>

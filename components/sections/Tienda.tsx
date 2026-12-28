@@ -3,6 +3,7 @@ import Image from 'next/image';
 import { useState } from 'react';
 import { colores } from '@/data/merch';
 import type { ColorId, Prenda, PrendaId } from '@/data/types';
+import { Desliza } from '@/components/media/Desliza';
 import { Boton } from '@/components/ui';
 import { canal } from '@/lib/contacto';
 import { getSedes } from '@/lib/content';
@@ -67,7 +68,7 @@ export function ArmadorConjunto({ prendas }: { prendas: Prenda[] }) {
 }
 
 export function CatalogoPrendas({ prendas }: { prendas: Prenda[] }) {
-  return <ul className="catalogo">{prendas.map((p, i) => <FichaPrenda key={p.id} p={p} inicial={paleta[i % paleta.length]} />)}</ul>;
+  return <Desliza etiqueta="Prendas" ancho="78%"><ul className="catalogo">{prendas.map((p, i) => <FichaPrenda key={p.id} p={p} inicial={paleta[i % paleta.length]} />)}</ul></Desliza>;
 }
 
 function FichaPrenda({ p, inicial }: { p: Prenda; inicial: ColorId }) {
