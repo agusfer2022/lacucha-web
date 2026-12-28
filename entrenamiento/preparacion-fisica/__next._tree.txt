@@ -1,7 +1,7 @@
-:HL["/lacucha-web/_next/static/chunks/0ynl_a13aeb63.css","style"]
+:HL["/lacucha-web/_next/static/chunks/2o00udccorgme.css","style"]
 :HL["/lacucha-web/_next/static/media/archivo-s.p.2oj2kfsmwdoku.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/lacucha-web/logos/isotipo-blanco.svg","image"]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"preparacion-fisica","s":[]},"h":131168,"c":"$Q3"}]]
 1:[["children",{"s":"entrenamiento","h":262208,"c":"$Q2"}]]
-0:{"b":"SN3ZuBH1lJhGzfdJICNkb","t":{"t":{"s":"","h":262160,"c":"$Q1"}}}
+0:{"b":"G8ZexplHkF05atHX8dIFQ","t":{"t":{"s":"","h":262160,"c":"$Q1"}}}
