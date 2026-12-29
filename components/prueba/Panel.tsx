@@ -153,7 +153,7 @@ function Edicion({ persona, salir }: { persona: Persona; salir: () => void }) {
         <div className="pn-centro col-span-full">
           <h1 className="t-l">Precios de los planes</h1>
           <p className="pn-explica">{admin ? 'Cambiá un precio y tocá Publicar. Se ve enseguida en la web de prueba.' : 'Con el rol Equipo podés ver los precios, pero no cambiarlos.'}</p>
-          {v ? <fieldset disabled={!admin || yendo} className="grid min-w-0 gap-4"><Editor v={v} set={(n) => setV((a) => (typeof n === 'function' ? n(a!) : n))} /></fieldset> : <p role="status">{aviso ? '' : 'Buscando los precios…'}</p>}
+          {v ? <fieldset disabled={!admin || yendo} className="pn-campos"><div><Editor v={v} set={(n) => setV((a) => (typeof n === 'function' ? n(a!) : n))} /></div></fieldset> : <p role="status">{aviso ? '' : 'Buscando los precios…'}</p>}
           {!v && aviso?.error && <button className="btn" onClick={traer}>Probar de nuevo</button>}
           <h2 className="t-m">Últimas publicaciones</h2>
           <ul className="pn-historial">{historial.map((h, n) => (

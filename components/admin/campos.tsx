@@ -22,13 +22,20 @@ export function Listo({ falta }: { falta?: string }) {
   return <button type="button" className="btn" onClick={cerrar}>Listo</button>;
 }
 
-type Entrada = Omit<InputHTMLAttributes<HTMLInputElement>, 'onChange' | 'value'> & { label: string; value: string; onChange: (v: string) => void; ayuda?: ReactNode; error?: string };
-export function Campo({ label, value, onChange, ayuda, error, className = '', ...p }: Entrada) {
+/** Tarjeta con título. No usa fieldset: Safari dibuja el título montado sobre el borde. */
+export function Caja({ titulo, children }: { titulo: string; children: ReactNode }) {
   const id = useId();
+  return <div role="group" aria-labelledby={id} className="pn-caja"><h2 id={id} className="pn-subtitulo">{titulo}</h2>{children}</div>;
+}
+
+type Entrada = Omit<InputHTMLAttributes<HTMLInputElement>, 'onChange' | 'value'> & { label: string; value: string; onChange: (v: string) => void; ayuda?: ReactNode; error?: string; pesos?: boolean };
+export function Campo({ label, value, onChange, ayuda, error, pesos, className = '', ...p }: Entrada) {
+  const id = useId();
+  const entrada = <input id={id} value={value} onChange={(e) => onChange(e.target.value)} aria-invalid={!!error || undefined} aria-describedby={ayuda || error ? `${id}-a` : undefined} {...p} />;
   return (
     <div className={`campo ${className}`}>
       <label htmlFor={id}>{label}</label>
-      <input id={id} value={value} onChange={(e) => onChange(e.target.value)} aria-invalid={!!error || undefined} aria-describedby={ayuda || error ? `${id}-a` : undefined} {...p} />
+      {pesos ? <div className="pn-plata"><span aria-hidden>$</span>{entrada}</div> : entrada}
       {(ayuda || error) && <p id={`${id}-a`} className={error ? 'pn-error' : 'pn-ayuda'}>{error || ayuda}</p>}
     </div>
   );
@@ -118,12 +125,12 @@ export function Foco({ img, onChange }: { img: Imagen; onChange: (foco: string) 
 export const Mini = ({ img, className = '' }: { img?: Imagen; className?: string }) => <span className={`pn-mini ${className}`}>{img?.src ? <img src={ver(img.src)} alt="" loading="lazy" style={{ objectPosition: img.foco }} /> : <small>Sin foto</small>}</span>;
 
 export const mover = <T,>(l: T[], i: number, d: number) => { const n = [...l]; const [x] = n.splice(i, 1); n.splice(i + d, 0, x); return n; };
-export function Acciones({ nombre, i, total, onMover, onBorrar }: { nombre: string; i?: number; total?: number; onMover?: (d: number) => void; onBorrar?: () => void }) {
+export function Acciones({ nombre, i, total, onMover, onBorrar, texto }: { nombre: string; texto?: boolean; i?: number; total?: number; onMover?: (d: number) => void; onBorrar?: () => void }) {
   return (
     <div className="pn-acciones">
       {onMover && <button type="button" onClick={() => onMover(-1)} disabled={i === 0} aria-label={`Subir ${nombre}`}><ArrowUp size={19} aria-hidden /></button>}
       {onMover && <button type="button" onClick={() => onMover(1)} disabled={i === total! - 1} aria-label={`Bajar ${nombre}`}><ArrowDown size={19} aria-hidden /></button>}
-      {onBorrar && <button type="button" onClick={onBorrar} aria-label={`Quitar ${nombre}`}><Trash2 size={19} aria-hidden /></button>}
+      {onBorrar && <button type="button" onClick={onBorrar} aria-label={`Quitar ${nombre}`}><Trash2 size={19} aria-hidden />{texto && <span>Quitar</span>}</button>}
     </div>
   );
 }

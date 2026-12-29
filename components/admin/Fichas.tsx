@@ -13,14 +13,11 @@ function Ficha({ id, abierta, abrir, img, mini, titulo, nota, falta, acciones, c
   id: string; abierta?: string; abrir: (f: (a?: string) => string | undefined) => void; img?: Imagen; mini?: boolean; titulo: string; nota?: string; falta?: string; acciones: ReactNode; children: ReactNode;
 }) {
   return (
-    <div className="pn-fila">
       <details className="pn-caja" open={abierta === id} onToggle={(x) => { const o = x.currentTarget.open; abrir((a) => (o ? id : a === id ? undefined : a)); }}>
         <summary>{mini !== false && <Mini img={img} />}<strong>{titulo}</strong><small>{falta ?? nota}</small></summary>
         {children}
-        <div className="pn-fin"><Listo falta={falta} /></div>
+        <div className="pn-fin"><Listo falta={falta} />{acciones}</div>
       </details>
-      {acciones}
-    </div>
   );
 }
 const Mostrar = ({ x, cambiar }: { x: { oculto?: boolean }; cambiar: (n: { oculto?: boolean }) => void }) => <Tilde label="Mostrar en la web" checked={!x.oculto} onChange={(si) => cambiar({ oculto: si ? undefined : true })} />;
@@ -48,7 +45,7 @@ export function Profes({ v, set }: Editor<'profes'>) {
       <div className="botones"><button className="btn" onClick={sumar}><Plus size={20} aria-hidden />Sumar un profe</button></div>
       {v.map((p, i) => {
         const nombre = p.nombre || 'Profe sin nombre';
-        const acciones = <Acciones nombre={nombre} i={i} total={v.length} onMover={(d) => set(mover(v, i, d), `${nombre}: ahora va en el lugar ${i + d + 1}.`)} onBorrar={() => quitar(p)} />;
+        const acciones = <Acciones texto nombre={nombre} i={i} total={v.length} onMover={(d) => set(mover(v, i, d), `${nombre}: ahora va en el lugar ${i + d + 1}.`)} onBorrar={() => quitar(p)} />;
         if (p.ejemplo) return <div key={p.id} className="pn-fila"><div className="pn-caja"><strong>Ficha de ejemplo: {p.habilidad?.toLowerCase()}</strong><p className="pn-ayuda">Muestra cómo queda una ficha completa. Quitala cuando cargues al equipo.</p></div>{acciones}</div>;
         return (
           <Ficha key={p.id} id={p.id} abierta={abierta} abrir={abrir} img={p.retrato} titulo={p.apodo ? `${p.apodo}, ${nombre}` : nombre} acciones={acciones}
@@ -93,7 +90,7 @@ export function Beneficios({ v, set }: Editor<'beneficios'>) {
       {lista.map((b) => {
         const nombre = b.marca || 'Marca sin nombre', vencido = !!b.vence && b.vence < hoy();
         return (
-          <Ficha key={b.id} id={b.id} abierta={abierta} abrir={abrir} mini={false} titulo={nombre} acciones={<Acciones nombre={nombre} onBorrar={() => set((a) => a.filter((x) => x.id !== b.id), `Quitaste ${nombre}.`)} />}
+          <Ficha key={b.id} id={b.id} abierta={abierta} abrir={abrir} mini={false} titulo={nombre} acciones={<Acciones texto nombre={nombre} onBorrar={() => set((a) => a.filter((x) => x.id !== b.id), `Quitaste ${nombre}.`)} />}
             falta={!b.marca.trim() ? 'Falta la marca.' : !beneficioListo(b) ? 'Falta el descuento.' : undefined}
             nota={b.oculto ? 'Oculto en la web' : vencido ? 'Venció: ya no se ve en la web' : b.beneficio}>
             <Campo label="Marca o profesional" value={b.marca} onChange={(marca) => cambiar(b.id, { marca })} />
@@ -128,10 +125,10 @@ export function Tienda({ v, set }: Editor<'tienda'>) {
           <Ficha key={p.id} id={p.id} abierta={abierta} abrir={abrir} img={p.foto?.src ? p.foto : p.zona && { src: `/tienda/tela-${p.id}-negra.webp`, alt: '' }} titulo={nombre}
             falta={!p.nombre.trim() ? 'Falta el nombre.' : !prendaLista(p) ? 'Falta la foto.' : undefined}
             nota={p.oculto ? 'Oculta en la web' : p.precio ? `$${plata(p.precio)}` : 'Sin precio: se consulta'}
-            acciones={<Acciones nombre={nombre} i={i} total={v.prendas.length} onMover={(d) => set({ ...v, prendas: mover(v.prendas, i, d) }, `${nombre}: ahora va en el lugar ${i + d + 1}.`)} onBorrar={() => set((a) => ({ ...a, prendas: a.prendas.filter((x) => x.id !== p.id) }), `Quitaste ${nombre}.`)} />}>
+            acciones={<Acciones texto nombre={nombre} i={i} total={v.prendas.length} onMover={(d) => set({ ...v, prendas: mover(v.prendas, i, d) }, `${nombre}: ahora va en el lugar ${i + d + 1}.`)} onBorrar={() => set((a) => ({ ...a, prendas: a.prendas.filter((x) => x.id !== p.id) }), `Quitaste ${nombre}.`)} />}>
             <FotoFicha img={p.foto} texto="Subir foto real" onChange={(foto) => prenda(p.id, { foto })} />
             {p.zona && (p.foto?.src ? <button type="button" className="link" onClick={() => prenda(p.id, { foto: undefined })}>Volver al mockup</button> : <p className="pn-ayuda">Hoy cuelga un mockup con efecto de tela. Con una foto real, pasa al catálogo y se deja de elegir el color.</p>)}
-            <div className="pn-dos"><Campo label="Nombre" value={p.nombre} onChange={(x) => prenda(p.id, { nombre: x })} /><Campo label="Precio" className="pn-plata" inputMode="numeric" value={plata(p.precio ?? 0)} onChange={(x) => prenda(p.id, { precio: numero(x) || undefined })} ayuda="Opcional." /></div>
+            <div className="pn-dos"><Campo label="Nombre" value={p.nombre} onChange={(x) => prenda(p.id, { nombre: x })} /><Campo label="Precio" pesos inputMode="numeric" value={plata(p.precio ?? 0)} onChange={(x) => prenda(p.id, { precio: numero(x) || undefined })} ayuda="Opcional." /></div>
             <Campo label="Descripción corta" value={p.bajada} onChange={(bajada) => prenda(p.id, { bajada })} />
             <Mostrar x={p} cambiar={(n) => prenda(p.id, n)} />
           </Ficha>

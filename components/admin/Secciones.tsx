@@ -4,7 +4,7 @@ import { Check, Lock, Plus, X } from 'lucide-react';
 import type { Evento, SedeId, TipoEvento } from '@/data/types';
 import { numero, plata } from './formato';
 import { linkMal } from './cambios';
-import { Acciones, Campo, Elegir, Foco, Listo, Mini, mover, Soltar, Texto, Tilde, useAvisos } from './campos';
+import { Acciones, Caja, Campo, Elegir, Foco, Listo, Mini, mover, Soltar, Texto, Tilde, useAvisos } from './campos';
 import { codigoInstagram, codigoYouTube, eventoListo, fotoOriginal, tituloYouTube, type Clave, type Contenido, type Pendiente, type Usuario } from './datos';
 
 export interface Editor<K extends Clave> { v: Contenido[K]; set: (v: Contenido[K] | ((actual: Contenido[K]) => Contenido[K]), deshacer?: string) => void }
@@ -24,13 +24,12 @@ export function Precios({ v, set }: Editor<'precios'>) {
     <>
       <Campo label="Valores vigentes desde" value={v.vigencia} onChange={(vigencia) => set({ ...v, vigencia })} placeholder="Ej.: enero de 2027" />
       {v.filas.map((f, i) => (
-        <fieldset key={f.dias} className="pn-caja">
-          <legend>{f.dias} veces por semana</legend>
+        <Caja key={f.dias} titulo={`${f.dias} veces por semana`}>
           <div className="pn-dos">
-            <Campo label="En efectivo" inputMode="numeric" value={plata(f.efectivo)} onChange={(t) => poner(i, 'efectivo', t)} className="pn-plata" error={!f.efectivo ? 'Falta el precio.' : undefined} />
-            <Campo label="Precio de lista" inputMode="numeric" value={plata(f.lista)} onChange={(t) => poner(i, 'lista', t)} className="pn-plata" error={!f.lista ? 'Falta el precio.' : f.lista < f.efectivo ? 'Quedó más bajo que en efectivo.' : undefined} />
+            <Campo label="En efectivo" inputMode="numeric" value={plata(f.efectivo)} onChange={(t) => poner(i, 'efectivo', t)} pesos error={!f.efectivo ? 'Falta el precio.' : undefined} />
+            <Campo label="Precio de lista" inputMode="numeric" value={plata(f.lista)} onChange={(t) => poner(i, 'lista', t)} pesos error={!f.lista ? 'Falta el precio.' : f.lista < f.efectivo ? 'Quedó más bajo que en efectivo.' : undefined} />
           </div>
-        </fieldset>
+        </Caja>
       ))}
       <div className="pn-caja pn-linea">
         <Campo label="Aumentar todos los precios" inputMode="decimal" value={suba} onChange={(t) => setSuba(t.replace(/[^\d,.-]/g, ''))} placeholder="Ej.: 10" ayuda="Escribí el porcentaje. Se redondea a mil pesos." />
@@ -46,20 +45,19 @@ export function Horarios({ v, set }: Editor<'sedes'>) {
     const s = v[id];
     const poner = (n: Partial<typeof s>) => set({ ...v, [id]: { ...s, ...n } });
     return (
-      <fieldset key={id} className="pn-caja">
-        <legend>{nombre}</legend>
+      <Caja key={id} titulo={nombre}>
         {s.turnos.map((t, i) => {
           const turno = (n: Partial<typeof t>) => poner({ turnos: s.turnos.map((x, j) => (j === i ? { ...x, ...n } : x)) });
           return (
             <div key={t.dias} className="pn-turno">
               <Tilde label={t.dias} checked={t.abierto} onChange={(abierto) => turno({ abierto })} />
-              {t.abierto ? <span><input type="time" aria-label={`${t.dias}, abre`} value={t.abre} onChange={(e) => turno({ abre: e.target.value })} /> a <input type="time" aria-label={`${t.dias}, cierra`} value={t.cierra} onChange={(e) => turno({ cierra: e.target.value })} aria-invalid={t.cierra <= t.abre || undefined} /></span> : <span className="pn-ayuda">Cerrado</span>}
+              {t.abierto ? <span className="pn-horas"><input type="time" aria-label={`${t.dias}, abre`} value={t.abre} onChange={(e) => turno({ abre: e.target.value })} /> a <input type="time" aria-label={`${t.dias}, cierra`} value={t.cierra} onChange={(e) => turno({ cierra: e.target.value })} aria-invalid={t.cierra <= t.abre || undefined} /></span> : <span className="pn-ayuda">Cerrado</span>}
               {t.abierto && t.cierra <= t.abre && <p className="pn-error">El cierre tiene que ser después de la apertura.</p>}
             </div>
           );
         })}
         <Texto label="Presentación de la sede" value={s.intro} onChange={(intro) => poner({ intro })} />
-      </fieldset>
+      </Caja>
     );
   });
 }
@@ -97,7 +95,7 @@ export function Eventos({ v, set }: Editor<'eventos'>) {
             <Texto label="De qué se trata" value={e.descripcion} onChange={(descripcion) => cambiar(e.id, { descripcion })} />
             <Campo label="Link para anotarse" type="url" value={e.inscripcion ?? ''} onChange={(l) => cambiar(e.id, { inscripcion: l || undefined })} placeholder="https://" error={linkMal(e.inscripcion) ? 'El link tiene que empezar con https://' : undefined} />
             <Elegir label="Lugares" value={e.cupos} onChange={(c) => cambiar(e.id, { cupos: c as Evento['cupos'] })} opciones={[['disponibles', 'Hay lugar'], ['ultimos', 'Últimos lugares'], ['agotados', 'Agotado']]} />
-            <div className="pn-fin"><Listo falta={!eventoListo(e) ? 'Falta el título.' : undefined} /><button type="button" className="link" onClick={() => set({ ...v, lista: v.lista.filter((x) => x.id !== e.id) }, `Eliminaste ${e.titulo ? `“${e.titulo}”` : 'el evento'}.`)}>Eliminar evento</button></div>
+            <div className="pn-fin"><Listo falta={!eventoListo(e) ? 'Falta el título.' : undefined} /><Acciones texto nombre={e.titulo || 'el evento'} onBorrar={() => set({ ...v, lista: v.lista.filter((x) => x.id !== e.id) }, `Quitaste ${e.titulo ? `“${e.titulo}”` : 'el evento'}.`)} /></div>
           </details>
         );
       })}
@@ -195,7 +193,7 @@ export function Cuchame({ v, set }: Editor<'episodios'>) {
           <Campo label="Tema" value={e.titulo} onChange={(titulo) => cambiar(e.id, { titulo })} />
           <Texto label="Frase destacada" filas={2} value={e.frase ?? ''} onChange={(frase) => cambiar(e.id, { frase: frase || undefined })} ayuda="Opcional." />
           <Soltar que="foto" texto="Cambiar portada" listo={() => 'Portada cambiada.'} onFoto={(src) => cambiar(e.id, { miniatura: { src, alt: '' } })} />
-          <div className="pn-fin"><Listo /><button type="button" className="link" onClick={() => set(v.filter((x) => x.id !== e.id), `Quitaste el capítulo #${e.numero}.`)}>Quitar capítulo</button></div>
+          <div className="pn-fin"><Listo /><Acciones texto nombre={`el capítulo #${e.numero}`} onBorrar={() => set(v.filter((x) => x.id !== e.id), `Quitaste el capítulo #${e.numero}.`)} /></div>
         </details>
       ))}
     </>
@@ -226,17 +224,14 @@ export function Reels({ v, set }: Editor<'reels'>) {
       {v.map((r, i) => {
         const nombre = r.titulo || 'Reel sin título';
         return (
-          <div key={r.id} className="pn-fila">
-            <details className="pn-caja" open={abierto === r.id} onToggle={(x) => { const o = x.currentTarget.open; setAbierto((a) => (o ? r.id : a === r.id ? undefined : a)); }}>
+            <details key={r.id} className="pn-caja" open={abierto === r.id} onToggle={(x) => { const o = x.currentTarget.open; setAbierto((a) => (o ? r.id : a === r.id ? undefined : a)); }}>
               <summary><Mini img={r.miniatura} className="alta" /><strong>{nombre}</strong><small>{r.video ? 'Se reproduce en la web' : 'Se abre en Instagram'}</small></summary>
               <Campo label="Título" value={r.titulo} onChange={(titulo) => cambiar(r.id, { titulo })} />
               <Elegir label="Tema" value={r.categoria} onChange={(categoria) => cambiar(r.id, { categoria })} opciones={['Tutoriales', 'Recovery', 'Cuchame', 'Comunidad'].map((c) => [c, c])} />
               <Soltar que="ambos" texto="Cambiar video o portada" listo={() => 'Reel actualizado.'} onFoto={(src) => cambiar(r.id, { miniatura: { src, alt: '' } })} onVideo={(video, portada) => cambiar(r.id, { video, miniatura: { src: portada, alt: '' } })} />
               <Campo label="Link de Instagram" type="url" value={r.url} onChange={(url) => cambiar(r.id, { url })} error={linkMal(r.url) ? 'El link tiene que empezar con https://' : undefined} />
-              <div className="pn-fin"><Listo /></div>
+              <div className="pn-fin"><Listo /><Acciones texto nombre={nombre} i={i} total={v.length} onMover={(d) => set(mover(v, i, d), `${nombre}: ahora va en el lugar ${i + d + 1}.`)} onBorrar={() => set(v.filter((x) => x.id !== r.id), `Quitaste “${nombre}”.`)} /></div>
             </details>
-            <Acciones nombre={nombre} i={i} total={v.length} onMover={(d) => set(mover(v, i, d), `${nombre}: ahora va en el lugar ${i + d + 1}.`)} onBorrar={() => set(v.filter((x) => x.id !== r.id), `Quitaste “${nombre}”.`)} />
-          </div>
         );
       })}
     </>
