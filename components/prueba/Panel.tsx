@@ -15,6 +15,7 @@ const nada = { avisar: () => {}, marcar: () => () => {} };
 export function PanelPrueba() {
   const [persona, setPersona] = useState<Persona | null>();
   const [falla, setFalla] = useState(false);
+  const [provisoria, setProvisoria] = useState(false);
   const usuario = useRef<string>(undefined);
 
   const buscarRol = useCallback(async (id: string) => {
@@ -30,6 +31,7 @@ export function PanelPrueba() {
       usuario.current = id;
       if (!id) return setPersona(null);
       setPersona(undefined);
+      setProvisoria(!!sesion.user.user_metadata.clave_provisoria);
       // Afuera del aviso: adentro, la librería se queda esperando.
       setTimeout(() => buscarRol(id));
     });
@@ -40,6 +42,7 @@ export function PanelPrueba() {
   if (falla) return <Cartel titulo="No pudimos conectarnos" texto="Revisá tu conexión y probá de nuevo."><button className="btn" onClick={() => buscarRol(usuario.current!)}>Probar de nuevo</button></Cartel>;
   if (persona === undefined) return <div className="pn"><p className="vista-espera" role="status">Abriendo el panel…</p></div>;
   if (persona === null) return <Entrar />;
+  if (provisoria) return <Clave listo={() => setProvisoria(false)} />;
   if (!persona.rol) return <Cartel titulo="Todavía no tenés permiso" texto="Tu cuenta existe, pero falta darle un rol. Pedíselo a quien administra el panel."><button className="btn" onClick={() => buscarRol(persona.id)}>Ya me lo dieron</button><button className="btn btn-linea" onClick={salir}>Salir</button></Cartel>;
   return <Edicion key={persona.id} persona={persona} salir={salir} />;
 }
@@ -67,6 +70,33 @@ function Entrar() {
         <Campo label="Contraseña" type="password" autoComplete="current-password" required value={clave} onChange={setClave} />
         {error && <p className="pn-error" role="alert">{error}</p>}
         <button className="btn" disabled={yendo}>{yendo ? 'Entrando…' : 'Entrar'}</button>
+      </form>
+    </Cartel>
+  );
+}
+
+/** La primera vez se cambia la contraseña que pasó otra persona. */
+function Clave({ listo }: { listo: () => void }) {
+  const [clave, setClave] = useState('');
+  const [otra, setOtra] = useState('');
+  const [error, setError] = useState<string>();
+  const [yendo, setYendo] = useState(false);
+  const guardar = async (e: FormEvent) => {
+    e.preventDefault();
+    if (clave.length < 10) return setError('Usá al menos 10 caracteres.');
+    if (clave !== otra) return setError('Las dos contraseñas no son iguales.');
+    setYendo(true); setError(undefined);
+    const { error: x } = await base.auth.updateUser({ password: clave, data: { clave_provisoria: false } });
+    setYendo(false);
+    if (x) setError(x.code === 'same_password' ? 'Esa es la provisoria. Elegí una distinta.' : x.code === 'weak_password' ? 'Es fácil de adivinar. Probá con una más larga.' : 'No pudimos guardarla. Probá de nuevo.'); else listo();
+  };
+  return (
+    <Cartel titulo="Elegí tu contraseña" texto="La que usaste para entrar era provisoria. Poné una que sólo sepas vos.">
+      <form className="grid w-full gap-4 text-left" noValidate onSubmit={guardar}>
+        <Campo label="Contraseña nueva" type="password" autoComplete="new-password" value={clave} onChange={setClave} ayuda="Al menos 10 caracteres." />
+        <Campo label="Repetila" type="password" autoComplete="new-password" value={otra} onChange={setOtra} />
+        {error && <p className="pn-error" role="alert">{error}</p>}
+        <button className="btn" disabled={yendo}>{yendo ? 'Guardando…' : 'Guardar y entrar'}</button>
       </form>
     </Cartel>
   );
