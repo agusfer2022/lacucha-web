@@ -37,7 +37,7 @@ export interface Contenido {
   tienda: { prendas: Ocultable<Prenda>[]; remeras: Remera[] };
 }
 export type Clave = keyof Contenido;
-export interface Version { id: string; fecha: string; quien: string; que: string[]; contenido: Contenido }
+export interface Version { id: string; fecha: string; quien: string; que: string[]; detalle?: string[]; contenido: Contenido }
 export interface Pendiente { id: string; nombre: string; foto: Imagen }
 export interface Estado { borrador: Contenido; publicado: Contenido; historial: Version[]; usuarios: Usuario[]; pendientes: Pendiente[] }
 

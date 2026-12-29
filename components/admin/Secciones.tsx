@@ -2,22 +2,22 @@
 import { useRef, useState } from 'react';
 import { Check, Lock, Plus, X } from 'lucide-react';
 import type { Evento, SedeId, TipoEvento } from '@/data/types';
-import { Acciones, Campo, Elegir, Foco, Mini, mover, Soltar, Texto, Tilde } from './campos';
+import { numero, plata } from './formato';
+import { linkMal } from './cambios';
+import { Acciones, Campo, Elegir, Foco, Listo, Mini, mover, Soltar, Texto, Tilde, useAvisos } from './campos';
 import { codigoInstagram, codigoYouTube, eventoListo, fotoOriginal, tituloYouTube, type Clave, type Contenido, type Pendiente, type Usuario } from './datos';
 
 export interface Editor<K extends Clave> { v: Contenido[K]; set: (v: Contenido[K] | ((actual: Contenido[K]) => Contenido[K]), deshacer?: string) => void }
 export const nuevoId = () => Date.now().toString(36);
 
 /* ───────── Precios ───────── */
-export const numero = (t: string) => Number(t.replace(/\D/g, '').slice(0, 9));
-export const plata = (n: number) => (n ? n.toLocaleString('es-AR') : '');
 export function Precios({ v, set }: Editor<'precios'>) {
   const poner = (i: number, k: 'efectivo' | 'lista', t: string) => set({ ...v, filas: v.filas.map((f, j) => (j === i ? { ...f, [k]: numero(t) } : f)) });
   const [suba, setSuba] = useState('');
   const pct = Number(suba.replace(',', '.'));
   const aplicarSuba = () => {
     const r = (n: number) => Math.round((n * (1 + pct / 100)) / 1000) * 1000;
-    set({ ...v, filas: v.filas.map((f) => ({ ...f, efectivo: r(f.efectivo), lista: r(f.lista) })) }, `Precios actualizados un ${suba}%`);
+    set({ ...v, filas: v.filas.map((f) => ({ ...f, efectivo: r(f.efectivo), lista: r(f.lista) })) }, pct > 0 ? `Todos los precios subieron un ${suba}%.` : `Todos los precios bajaron un ${suba.replace('-', '')}%.`);
     setSuba('');
   };
   return (
@@ -33,7 +33,7 @@ export function Precios({ v, set }: Editor<'precios'>) {
         </fieldset>
       ))}
       <div className="pn-caja pn-linea">
-        <Campo label="Cambiar todos juntos" inputMode="decimal" value={suba} onChange={(t) => setSuba(t.replace(/[^\d,.-]/g, ''))} placeholder="Ej.: 10" ayuda="En porcentaje. Redondea a mil pesos." />
+        <Campo label="Aumentar todos los precios" inputMode="decimal" value={suba} onChange={(t) => setSuba(t.replace(/[^\d,.-]/g, ''))} placeholder="Ej.: 10" ayuda="Escribí el porcentaje. Se redondea a mil pesos." />
         <button type="button" className="btn btn-linea" disabled={!pct} onClick={aplicarSuba}>Aplicar</button>
       </div>
     </>
@@ -72,7 +72,7 @@ export function Eventos({ v, set }: Editor<'eventos'>) {
   const agregar = (ejemplo: boolean) => {
     const id = nuevoId();
     const en2 = new Date(Date.now() + 14 * 864e5).toISOString().slice(0, 10);
-    set({ ...v, lista: [{ id, tipo: 'Workshop', titulo: ejemplo ? 'Evento de ejemplo' : '', fecha: `${en2}T10:00:00-03:00`, sede: 'villa-urquiza', descripcion: ejemplo ? 'Acá va de qué se trata, para quién es y qué hay que traer.' : '', cupos: 'disponibles', estado: 'verificado' }, ...v.lista] });
+    set({ ...v, lista: [{ id, tipo: 'Workshop', titulo: ejemplo ? 'Evento de ejemplo' : '', fecha: `${en2}T10:00:00-03:00`, sede: 'villa-urquiza', descripcion: ejemplo ? 'Acá va de qué se trata, para quién es y qué hay que traer.' : '', cupos: 'disponibles', estado: 'verificado' }, ...v.lista] }, ejemplo ? 'Evento de ejemplo agregado.' : 'Evento nuevo. Completá los datos acá abajo.');
     setAbierto(id);
   };
   return (
@@ -85,8 +85,8 @@ export function Eventos({ v, set }: Editor<'eventos'>) {
         const paso = Date.parse(e.fecha) < Date.now();
         return (
           <details key={e.id} className="pn-caja" open={abierto === e.id} onToggle={(x) => { const o = x.currentTarget.open; setAbierto((a) => (o ? e.id : a === e.id ? undefined : a)); }}>
-            <summary><strong>{e.titulo || 'Sin título'}</strong><small>{!eventoListo(e) ? 'Incompleto: no se muestra' : paso ? 'Ya pasó' : `${dia.split('-').reverse().join('/')}, ${hora}`}</small></summary>
-            <Campo label="Título" value={e.titulo} onChange={(titulo) => cambiar(e.id, { titulo })} error={!e.titulo.trim() ? 'Ponele un título para que se muestre.' : undefined} />
+            <summary><strong>{e.titulo || 'Sin título'}</strong><small>{!eventoListo(e) ? 'Falta el título para que se vea' : paso ? 'Ya pasó' : `${dia.split('-').reverse().join('/')}, ${hora}`}</small></summary>
+            <Campo label="Título" value={e.titulo} onChange={(titulo) => cambiar(e.id, { titulo })} ayuda={!e.titulo.trim() ? 'Hasta que tenga título, no se ve en la web.' : undefined} />
             <div className="pn-dos">
               <Campo label="Día" type="date" value={dia} onChange={(d) => cambiar(e.id, { fecha: `${d}T${hora || '10:00'}:00-03:00` })} ayuda={paso ? 'Esa fecha ya pasó: va al archivo.' : undefined} />
               <Campo label="Hora" type="time" value={hora} onChange={(h) => cambiar(e.id, { fecha: `${dia}T${h || '10:00'}:00-03:00` })} />
@@ -95,9 +95,9 @@ export function Eventos({ v, set }: Editor<'eventos'>) {
             </div>
             <Campo label="A cargo de" value={e.aCargoDe ?? ''} onChange={(aCargoDe) => cambiar(e.id, { aCargoDe })} ayuda="Opcional." />
             <Texto label="De qué se trata" value={e.descripcion} onChange={(descripcion) => cambiar(e.id, { descripcion })} />
-            <Campo label="Link para anotarse" type="url" value={e.inscripcion ?? ''} onChange={(l) => cambiar(e.id, { inscripcion: l || undefined })} placeholder="https://" error={e.inscripcion && !/^https?:\/\/\S+\.\S+/.test(e.inscripcion) ? 'El link tiene que empezar con https://' : undefined} />
+            <Campo label="Link para anotarse" type="url" value={e.inscripcion ?? ''} onChange={(l) => cambiar(e.id, { inscripcion: l || undefined })} placeholder="https://" error={linkMal(e.inscripcion) ? 'El link tiene que empezar con https://' : undefined} />
             <Elegir label="Lugares" value={e.cupos} onChange={(c) => cambiar(e.id, { cupos: c as Evento['cupos'] })} opciones={[['disponibles', 'Hay lugar'], ['ultimos', 'Últimos lugares'], ['agotados', 'Agotado']]} />
-            <button type="button" className="link" onClick={() => set({ ...v, lista: v.lista.filter((x) => x.id !== e.id) }, 'Evento eliminado')}>Eliminar evento</button>
+            <div className="pn-fin"><Listo falta={!eventoListo(e) ? 'Falta el título.' : undefined} /><button type="button" className="link" onClick={() => set({ ...v, lista: v.lista.filter((x) => x.id !== e.id) }, `Eliminaste ${e.titulo ? `“${e.titulo}”` : 'el evento'}.`)}>Eliminar evento</button></div>
           </details>
         );
       })}
@@ -109,7 +109,6 @@ export function Eventos({ v, set }: Editor<'eventos'>) {
 export function Frases({ v, set, fotos, irAFotos }: Editor<'portada'> & { fotos: Contenido['fotos']; irAFotos: () => void }) {
   return (
     <>
-      <p>Las frases que rotan al abrir la web. Cada línea que escribas es un renglón.</p>
       {v.map((t, i) => {
         const largo = Math.max(...t.split('\n').map((l) => l.length));
         return (
@@ -142,7 +141,6 @@ export function Fotos({ v, set, irA }: Editor<'fotos'> & { irA: (p: string) => v
   return (
     <>
       <div className="pn-pestanas" role="group" aria-label="Página">{grupos.map(([n, p], i) => <button type="button" key={n} aria-pressed={g === i} onClick={() => { setG(i); irA(p); }}>{n}</button>)}</div>
-      <p>Tocá una foto para editarla. En la compu, también podés arrastrar la nueva encima.</p>
       <ul className="pn-fotos">
         {claves.slice(cortes[g], cortes[g + 1]).map((c) => (
           <li key={c}>
@@ -159,7 +157,7 @@ export function Fotos({ v, set, irA }: Editor<'fotos'> & { irA: (p: string) => v
           <Foco img={v[k]} onChange={(foco) => poner(k, { foco })} />
           <Soltar que="foto" texto="Cambiar foto" onFoto={(src) => poner(k, { src, foco: '50% 50%' })} />
           <Campo label="Qué se ve en la foto" value={v[k].alt} onChange={(alt) => poner(k, { alt })} ayuda="Lo leen Google y las personas que no ven la imagen." />
-          <div className="botones"><button type="button" className="btn" onClick={() => dialogo.current?.close()}>Listo</button>{cambiada(k) && <button type="button" className="btn btn-linea" onClick={() => set({ ...v, [k]: fotoOriginal(k) })}>Volver a la original</button>}</div>
+          <div className="botones"><button type="button" className="btn" onClick={() => dialogo.current?.close()}>Listo</button>{cambiada(k) && <button type="button" className="btn btn-linea" onClick={() => { set({ ...v, [k]: fotoOriginal(k) }, 'Volvió la foto original.'); dialogo.current?.close(); }}>Volver a la original</button>}</div>
         </div>}
       </dialog>
     </>
@@ -175,14 +173,14 @@ export function Cuchame({ v, set }: Editor<'episodios'>) {
   const cambiar = (id: string, n: object) => set((a) => a.map((e) => (e.id === id ? { ...e, ...n } : e)));
   const agregar = async (l: string) => {
     const id = codigoYouTube(l);
-    if (!id) return setAviso({ t: 'Ese link no es de un video de YouTube.', error: true });
+    if (!id) return setAviso({ t: 'Ese link no es de un video de YouTube. Copialo desde el botón Compartir del video.', error: true });
     if (v.some((e) => e.youtubeId === id)) return setAviso({ t: 'Ese capítulo ya está cargado.', error: true });
     setAviso({ t: 'Buscando el capítulo…' });
     const titulo = await tituloYouTube(id);
     const n = Math.max(-1, ...v.map((e) => e.numero ?? 0)) + 1;
-    set((a) => [{ id: `cuchame-${id}`, numero: n, titulo: titulo ?? '', invitado: '', temas: [], youtubeId: id, miniatura: { src: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`, alt: '' }, estado: 'verificado' }, ...a]);
+    set((a) => [{ id: `cuchame-${id}`, numero: n, titulo: titulo ?? '', invitado: '', temas: [], youtubeId: id, miniatura: { src: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`, alt: '' }, estado: 'verificado' }, ...a], `Capítulo #${n} agregado.`);
     setAbierto(`cuchame-${id}`); setLink('');
-    setAviso({ t: titulo ? `Capítulo #${n} agregado. Revisá el nombre de quien vino y el tema.` : `Capítulo #${n} agregado. No pudimos traer el título: completalo abajo.` });
+    setAviso({ t: titulo ? 'Trajimos la portada y el título. Falta escribir quién vino.' : 'Trajimos la portada. Falta escribir quién vino y el tema.' });
   };
   return (
     <>
@@ -196,8 +194,8 @@ export function Cuchame({ v, set }: Editor<'episodios'>) {
           <Campo label="Quién vino" value={e.invitado ?? ''} onChange={(invitado) => cambiar(e.id, { invitado })} />
           <Campo label="Tema" value={e.titulo} onChange={(titulo) => cambiar(e.id, { titulo })} />
           <Texto label="Frase destacada" filas={2} value={e.frase ?? ''} onChange={(frase) => cambiar(e.id, { frase: frase || undefined })} ayuda="Opcional." />
-          <Soltar que="foto" texto="Cambiar portada" onFoto={(src) => cambiar(e.id, { miniatura: { src, alt: '' } })} />
-          <button type="button" className="link" onClick={() => set(v.filter((x) => x.id !== e.id), 'Capítulo quitado')}>Quitar capítulo</button>
+          <Soltar que="foto" texto="Cambiar portada" listo={() => 'Portada cambiada.'} onFoto={(src) => cambiar(e.id, { miniatura: { src, alt: '' } })} />
+          <div className="pn-fin"><Listo /><button type="button" className="link" onClick={() => set(v.filter((x) => x.id !== e.id), `Quitaste el capítulo #${e.numero}.`)}>Quitar capítulo</button></div>
         </details>
       ))}
     </>
@@ -210,20 +208,20 @@ export function Reels({ v, set }: Editor<'reels'>) {
   const [aviso, setAviso] = useState<{ t: string; error?: boolean }>();
   const [abierto, setAbierto] = useState<string>();
   const cambiar = (id: string, n: object) => set((a) => a.map((e) => (e.id === id ? { ...e, ...n } : e)));
-  const sumar = (n: object) => { const id = nuevoId(); set((a) => [{ id, titulo: '', categoria: 'Tutoriales', plataforma: 'instagram', url: 'https://www.instagram.com/lacuchateam/reels/', estado: 'verificado', ...n }, ...a]); setAbierto(id); };
+  const sumar = (n: object, aviso?: string) => { const id = nuevoId(); set((a) => [{ id, titulo: '', categoria: 'Tutoriales', plataforma: 'instagram', url: 'https://www.instagram.com/lacuchateam/reels/', estado: 'verificado', ...n }, ...a], aviso); setAbierto(id); };
   const conLink = () => {
     const c = codigoInstagram(link);
     if (!c) return setAviso({ t: codigoYouTube(link) ? 'Ese link es de YouTube. Los capítulos se cargan en Cuchame.' : 'Ese link no es de un reel de Instagram.', error: true });
-    sumar({ url: `https://www.instagram.com/reel/${c}/` });
-    setLink(''); setAviso({ t: 'Reel agregado. Sumale una portada o el video: Instagram no deja tomarlos del link.' });
+    sumar({ url: `https://www.instagram.com/reel/${c}/` }, 'Reel agregado.');
+    setLink(''); setAviso({ t: 'Ponele un título y sumale una portada o el video: Instagram no deja tomarlos del link.' });
   };
   return (
     <>
       <div className="pn-caja">
         <strong>Agregar un reel</strong>
-        <Soltar que="video" className="grande" texto="Elegí el video o arrastralo acá" onVideo={(video, portada) => { sumar({ video, miniatura: { src: portada, alt: '' } }); setAviso({ t: 'Reel agregado. Ponele un título.' }); }} />
+        <Soltar que="video" className="grande" texto="Elegí el video o arrastralo acá" listo={() => 'Reel agregado. Ponele un título.'} onVideo={(video, portada) => { sumar({ video, miniatura: { src: portada, alt: '' } }); setAviso(undefined); }} />
         <form className="pn-linea" noValidate onSubmit={(e) => { e.preventDefault(); conLink(); }}><Campo label="O pegá el link de Instagram" type="url" value={link} onChange={setLink} placeholder="https://www.instagram.com/reel/…" /><button className="btn btn-linea" disabled={!link}>Agregar</button></form>
-        <p role="status" className={aviso?.error ? 'pn-error' : 'pn-ayuda'}>{aviso?.t ?? 'Con el video, se mueve solo en el carrusel. Con el link, se abre en Instagram.'}</p>
+        <p role="status" className={aviso?.error ? 'pn-error' : 'pn-ayuda'}>{aviso?.t ?? 'Si subís el video, se mueve solo en la web. Si pegás el link, se abre en Instagram.'}</p>
       </div>
       {v.map((r, i) => {
         const nombre = r.titulo || 'Reel sin título';
@@ -233,10 +231,11 @@ export function Reels({ v, set }: Editor<'reels'>) {
               <summary><Mini img={r.miniatura} className="alta" /><strong>{nombre}</strong><small>{r.video ? 'Se reproduce en la web' : 'Se abre en Instagram'}</small></summary>
               <Campo label="Título" value={r.titulo} onChange={(titulo) => cambiar(r.id, { titulo })} />
               <Elegir label="Tema" value={r.categoria} onChange={(categoria) => cambiar(r.id, { categoria })} opciones={['Tutoriales', 'Recovery', 'Cuchame', 'Comunidad'].map((c) => [c, c])} />
-              <Soltar que="ambos" texto="Cambiar video o portada" onFoto={(src) => cambiar(r.id, { miniatura: { src, alt: '' } })} onVideo={(video, portada) => cambiar(r.id, { video, miniatura: { src: portada, alt: '' } })} />
-              <Campo label="Link de Instagram" type="url" value={r.url} onChange={(url) => cambiar(r.id, { url })} />
+              <Soltar que="ambos" texto="Cambiar video o portada" listo={() => 'Reel actualizado.'} onFoto={(src) => cambiar(r.id, { miniatura: { src, alt: '' } })} onVideo={(video, portada) => cambiar(r.id, { video, miniatura: { src: portada, alt: '' } })} />
+              <Campo label="Link de Instagram" type="url" value={r.url} onChange={(url) => cambiar(r.id, { url })} error={linkMal(r.url) ? 'El link tiene que empezar con https://' : undefined} />
+              <div className="pn-fin"><Listo /></div>
             </details>
-            <Acciones nombre={nombre} i={i} total={v.length} onMover={(d) => set(mover(v, i, d))} onBorrar={() => set(v.filter((x) => x.id !== r.id), 'Reel quitado')} />
+            <Acciones nombre={nombre} i={i} total={v.length} onMover={(d) => set(mover(v, i, d), `${nombre}: ahora va en el lugar ${i + d + 1}.`)} onBorrar={() => set(v.filter((x) => x.id !== r.id), `Quitaste “${nombre}”.`)} />
           </div>
         );
       })}
@@ -254,11 +253,11 @@ export function MuralMascotas({ v, set, pendientes, resolver }: Editor<'mural'> 
         <li key={p.id} className="pn-caja"><Mini img={p.foto} /><strong>{p.nombre}</strong><div className="pn-si-no"><button type="button" onClick={() => resolver(p, true)}><Check size={18} aria-hidden />Colgar</button><button type="button" onClick={() => resolver(p, false)}><X size={18} aria-hidden />Rechazar</button></div></li>
       ))}</ul>
       <h2 className="t-m">En el mural</h2>
-      <Soltar que="foto" varios className="grande" texto="Elegí fotos o arrastralas acá" onFoto={(src) => set((a) => [a[0], { tipo: 'foto', foto: { src, alt: 'Mascota de La Cucha' }, nombre: 'Cuchista' }, ...a.slice(1)])} />
+      <Soltar que="foto" varios className="grande" texto="Elegí fotos o arrastralas acá" listo={(n) => (n === 1 ? 'Foto colgada en el mural. Ponele el nombre.' : `${n} fotos colgadas en el mural. Poneles el nombre.`)} onFoto={(src) => set((a) => [a[0], { tipo: 'foto', foto: { src, alt: 'Mascota de La Cucha' }, nombre: 'Cuchista' }, ...a.slice(1)])} />
       <ul className="pn-fotos">{v.map((p, i) => p.tipo === 'foto' && (
         <li key={p.foto.src} className="pn-caja"><Mini img={p.foto} />
           <Campo label="Nombre" maxLength={18} value={p.nombre} onChange={(nombre) => set(v.map((x, j) => (j === i ? { ...p, nombre } : x)))} />
-          <Acciones nombre={p.nombre} onBorrar={() => set(v.filter((_, j) => j !== i), 'Foto quitada del mural')} /></li>
+          <Acciones nombre={p.nombre} onBorrar={() => set(v.filter((_, j) => j !== i), `Quitaste a ${p.nombre || 'la mascota'} del mural.`)} /></li>
       ))}</ul>
     </>
   );
@@ -267,6 +266,9 @@ export function MuralMascotas({ v, set, pendientes, resolver }: Editor<'mural'> 
 /* ───────── Usuarios ───────── */
 export function Usuarios({ v, set }: { v: Usuario[]; set: (v: Usuario[]) => void }) {
   const [n, setN] = useState({ nombre: '', mail: '', rol: 'equipo' as Usuario['rol'] });
+  const [error, setError] = useState<string>();
+  const { avisar } = useAvisos();
+  const guardar = (l: Usuario[], t: string) => { set(l); avisar({ t, volver: () => set(v) }); };
   const admins = v.filter((u) => u.rol === 'admin').length;
   const roles: (readonly [string, string])[] = [['equipo', 'Equipo'], ['admin', 'Admin']];
   const cuadro: [string, string, string][] = [['Fotos, reels, Cuchame, eventos, mural, profes y beneficios', 'Sí', 'Sí'], ['Tienda, precios, horarios y portada', 'No', 'Sí'], ['Volver a una versión anterior', 'No', 'Sí'], ['Usuarios', 'No', 'Sí']];
@@ -275,11 +277,11 @@ export function Usuarios({ v, set }: { v: Usuario[]; set: (v: Usuario[]) => void
       {v.map((u) => {
         const unico = u.rol === 'admin' && admins === 1;
         return <div key={u.id} className="pn-caja pn-usuario"><div><strong>{u.nombre}</strong><small>{u.mail}</small></div>
-          {unico ? <span className="pn-ayuda">Admin. Tiene que haber al menos uno.</span> : <><Elegir oculto label={`Rol de ${u.nombre}`} value={u.rol} onChange={(rol) => set(v.map((x) => (x.id === u.id ? { ...x, rol: rol as Usuario['rol'] } : x)))} opciones={roles} /><Acciones nombre={u.nombre} onBorrar={() => set(v.filter((x) => x.id !== u.id))} /></>}</div>;
+          {unico ? <span className="pn-ayuda">Admin. Tiene que haber al menos uno.</span> : <><Elegir oculto label={`Rol de ${u.nombre}`} value={u.rol} onChange={(rol) => guardar(v.map((x) => (x.id === u.id ? { ...x, rol: rol as Usuario['rol'] } : x)), `${u.nombre} ahora tiene el rol ${rol === 'admin' ? 'Admin' : 'Equipo'}.`)} opciones={roles} /><Acciones nombre={u.nombre} onBorrar={() => guardar(v.filter((x) => x.id !== u.id), `${u.nombre} ya no puede entrar al panel.`)} /></>}</div>;
       })}
-      <form className="pn-caja" onSubmit={(e) => { e.preventDefault(); set([...v, { id: nuevoId(), ...n }]); setN({ nombre: '', mail: '', rol: 'equipo' }); }}>
+      <form className="pn-caja" onSubmit={(e) => { e.preventDefault(); if (v.some((u) => u.mail.toLowerCase() === n.mail.trim().toLowerCase())) return setError('Ya hay alguien con ese mail.'); setError(undefined); guardar([...v, { id: nuevoId(), ...n }], `Sumaste a ${n.nombre} con el rol ${n.rol === 'admin' ? 'Admin' : 'Equipo'}.`); setN({ nombre: '', mail: '', rol: 'equipo' }); }}>
         <strong>Sumar a alguien</strong>
-        <div className="pn-dos"><Campo label="Nombre" required value={n.nombre} onChange={(nombre) => setN({ ...n, nombre })} /><Campo label="Mail" type="email" required value={n.mail} onChange={(mail) => setN({ ...n, mail })} placeholder="nombre@ejemplo.com" /></div>
+        <div className="pn-dos"><Campo label="Nombre" required value={n.nombre} onChange={(nombre) => setN({ ...n, nombre })} /><Campo label="Mail" type="email" required value={n.mail} onChange={(mail) => { setN({ ...n, mail }); setError(undefined); }} placeholder="nombre@ejemplo.com" error={error} /></div>
         <Elegir label="Rol" value={n.rol} onChange={(rol) => setN({ ...n, rol: rol as Usuario['rol'] })} opciones={roles} />
         <button className="btn">Sumar</button>
         <p className="pn-ayuda">En la demo no se manda ningún mail. En la versión final, la persona recibe una invitación para crear su contraseña.</p>
