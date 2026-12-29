@@ -31,3 +31,10 @@ En GitHub Pages: `scripts/publicar.sh`. Genera el sitio estático y lo sube a la
 
 `components/media/ClothImage.tsx` cuelga cualquier imagen con fondo transparente como una tela de algodón (WebGL2, sin dependencias). El uso y las props están al principio del archivo.
 Los mockups salen de `node scripts/telas.mjs`. Para usar un diseño definitivo alcanza con reemplazar `public/tienda/tela-<prenda>-<color>.webp`.
+
+## Prueba con base real
+
+`/prueba` muestra los precios desde Supabase y `/prueba/panel` permite cambiarlos con mail y contraseña. No tienen links desde la web ni se indexan, y `/planes` no cambia.
+
+- Las tablas y los permisos están en `supabase/migrations`. Sólo publica quien figura como `admin` en la tabla `equipo`; la base valida los datos y guarda el historial.
+- La clave que está en el código es la pública. La clave secreta de Supabase no va nunca en este proyecto.
