@@ -593,13 +593,11 @@
   /* ───────── Dibujos (components/ui/Dibujo.tsx) ───────── */
   .dibujo { display: grid; width: 100%; }
   .dibujo img { grid-area: 1 / 1; width: 100%; height: 100%; min-height: 0; object-fit: contain; object-position: bottom; }
-  .dibujo img + img { opacity: 0; }
-  .dibujo:not(.espera) img:first-child { animation: trazo .5s 9 step-end; } .dibujo:not(.espera) img + img { animation: trazo .5s .25s 9 step-end; }
-  :is(.panel, .pasos li, .via, .excusa, .cab-con-dibujo .caja):hover .dibujo img:first-child { animation: trazo2 .5s infinite step-end; }
-  :is(.panel, .pasos li, .via, .excusa, .cab-con-dibujo .caja):hover .dibujo img + img { animation: trazo2 .5s .25s infinite step-end; }
-  @keyframes trazo { 0% { opacity: 1; } 50% { opacity: 0; } }
-  @keyframes trazo2 { 0% { opacity: 1; } 50% { opacity: 0; } }
-  @media (prefers-reduced-motion: reduce) { .dibujo img { animation: none !important; } }
+  .dibujo img { transform-origin: 50% 100%; transition: transform .5s cubic-bezier(.3, 1.6, .5, 1); }
+  /* Hay figuras de medio cuerpo y de cuerpo entero: el tope de alto las empareja. */
+  .cab-con-dibujo .dibujo img { max-height: 19rem; } .valores-dibujo .dibujo img { max-height: 24rem; } .hito-img > .dibujo img { max-height: 30rem; } .bloque header .dibujo img { height: 8rem; } .via .dibujo img { height: 6rem; }
+  @media (min-width: 64rem) { .cab-con-dibujo .dibujo img { max-height: min(34rem, 62svh); } }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) { :is(.panel, .pasos li, .via, .excusa, .cab-con-dibujo .caja):hover .dibujo img { transform: rotate(-1.5deg) scale(1.025); } }
   /* Apoyados en el borde de la sección */
   .cab-con-dibujo { padding-bottom: 0; }
   .cab-con-dibujo .caja { display: grid; gap: 2rem; }

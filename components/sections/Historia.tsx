@@ -11,7 +11,7 @@ import type { Hito } from '@/data/types';
 export function Historia({ hitos }: { hitos: Hito[] }) {
   return (
     <Desliza etiqueta="La historia de La Cucha" ancho="80%" cucho><div className="historia">
-      <span className="historia-linea" aria-hidden><Dibujo nombre="correr" className="historia-cucho" /></span>
+      <span className="historia-linea" aria-hidden><Dibujo nombre="aire" className="historia-cucho" /></span>
       {hitos.map((h) => (
         <Fragment key={h.titulo}>
           <article className="hito">

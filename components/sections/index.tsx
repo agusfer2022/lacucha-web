@@ -6,7 +6,7 @@ import { site } from '@/data/site';
 import { getDisciplinas, getEpisodios, getEventos, getSede, getSedes } from '@/lib/content';
 import Image from 'next/image';
 import { Podcast } from '@/components/sections/Podcast';
-import { Dibujo, type NombreDibujo } from '@/components/ui/Dibujo';
+import { Dibujo, dibujoDe, type NombreDibujo } from '@/components/ui/Dibujo';
 import { Boton, Enlace, Foto } from '@/components/ui';
 import { Headphones, Play, Plus, Ubicacion } from '@/components/ui/iconos';
 import { Tira } from '@/components/media/Tira';
@@ -19,7 +19,7 @@ export function PanelesDisciplinas({ lista = getDisciplinas() }: { lista?: Disci
     <Desliza etiqueta="Disciplinas" ancho="82%"><div className="paneles">
       {lista.map((d) => (
         <article className="panel cemento" key={d.id}>
-          <Dibujo nombre={d.id} />
+          <Dibujo nombre={dibujoDe[d.id]} />
           <div className="panel-txt">
             <h3 className="t-l"><Link href={`/entrenamiento/${d.id}`}>{d.nombre}</Link></h3>
             <div className="panel-mas">
@@ -66,7 +66,7 @@ export function DosSedes() {
 
 /* ───────── Primera vez ───────── */
 const pasos = [
-  { dibujo: 'cucha', t: 'Elegí tu sede', d: 'Villa Urquiza o Florida, la que te quede más cerca.' },
+  { dibujo: 'cucha-dedo', t: 'Elegí tu sede', d: 'Villa Urquiza o Florida, la que te quede más cerca.' },
   { dibujo: 'mensaje', t: 'Escribinos', d: 'Completás el formulario y se abre WhatsApp con el mensaje listo.' },
   { dibujo: 'pesa', t: 'Vení a probar', d: 'Coordinamos día y horario. No hace falta experiencia.' },
 ] as const;
@@ -107,7 +107,7 @@ export const FichaVideo = ({ v }: { v: VideoCorto }) => (
 );
 
 /* ───────── Profes ───────── */
-const dibujosProfe: NombreDibujo[] = ['profe', 'correr', 'soga', 'calistenia', 'pesa', 'acondicionamiento'];
+const dibujosProfe: NombreDibujo[] = ['cucho-dedo', 'cucha-dedo', 'barra', 'dominada', 'salto', 'bandas'];
 /** Ficha tipo figurita. Sin foto, la reemplaza un dibujo; sin dato, dice "A confirmar". */
 export function FichaProfe({ p, n = 0 }: { p: Profe; n?: number }) {
   const datos: [string, string | undefined][] = [

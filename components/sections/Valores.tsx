@@ -3,10 +3,10 @@ import { useState } from 'react';
 import { Dibujo, type NombreDibujo } from '@/components/ui/Dibujo';
 
 const valores: { palabra: string; dibujo: NombreDibujo; titulo: string; texto: string }[] = [
-  { palabra: 'Constancia', dibujo: 'mate', titulo: 'La constancia le gana a la motivación.', texto: 'Venir un día sin ganas también cuenta.' },
-  { palabra: 'Progreso', dibujo: 'correr', titulo: 'Tu progreso se compara con vos.', texto: 'Con quien eras hace un mes, con nadie más.' },
-  { palabra: 'Movimiento', dibujo: 'soga', titulo: 'Moverse se aprende.', texto: 'Preguntá, probá y equivocate tranquilo.' },
-  { palabra: 'Disfrute', dibujo: 'ronda', titulo: 'Disfrutarlo es parte del plan.', texto: 'Lo que te gusta, lo sostenés.' },
+  { palabra: 'Constancia', dibujo: 'barra', titulo: 'La constancia le gana a la motivación.', texto: 'Venir un día sin ganas también cuenta.' },
+  { palabra: 'Progreso', dibujo: 'dominada', titulo: 'Tu progreso se compara con vos.', texto: 'Con quien eras hace un mes, con nadie más.' },
+  { palabra: 'Movimiento', dibujo: 'bandas', titulo: 'Moverse se aprende.', texto: 'Preguntá, probá y equivocate tranquilo.' },
+  { palabra: 'Disfrute', dibujo: 'salto', titulo: 'Disfrutarlo es parte del plan.', texto: 'Lo que te gusta, lo sostenés.' },
 ];
 
 /** Cada valor es una palabra enorme: al elegirla se ensancha, cuenta lo suyo y cambia el dibujo. */

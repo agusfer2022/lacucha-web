@@ -72,7 +72,7 @@ export function BarraMovil() {
       <div className="wa-zona" ref={wa}>
         {abierto && (
           <div id="wa-panel" className="wa-panel papel" role="dialog" aria-label="Escribinos por WhatsApp">
-            <div className="wa-saludo pared"><p><strong>¡Hola!</strong> ¿En qué te ayudamos?</p><Dibujo nombre="pata" /></div>
+            <div className="wa-saludo pared"><p><strong>¡Hola!</strong> ¿En qué te ayudamos?</p><Dibujo nombre="cucha-dedo" /></div>
             <ul>{consultas.map(([t, m]) => <li key={t}><a href={url(m)} target="_blank" rel="noopener" onClick={() => setAbierto(false)}>{t}<ArrowRight size={20} aria-hidden /></a></li>)}</ul>
           </div>
         )}

@@ -9,7 +9,7 @@ export const historia: Hito[] = [
   {
     titulo: 'Un garage',
     texto: 'El origen: el garage de una casa, poco equipo y mucha constancia.',
-    dibujo: { nombre: 'cucha', fondo: 'pared' },
+    dibujo: { nombre: 'cucha-dedo', fondo: 'pared' },
     frase: { texto: 'Se mejora o se mejora.' },
   },
   { titulo: 'Florida', texto: 'El barrio donde la comunidad se hizo grande. Vinieron por la barra y se quedaron por la gente.', foto: fotos.patioBarra },
@@ -25,5 +25,5 @@ export const historia: Hito[] = [
     foto: { src: '/fotos/ig-Df7Wnaupr5t.webp', alt: 'Pablo Antonietti charlando en Cuchame', foco: '50% 30%' },
     frase: { texto: 'De amigos a socios, de socios a hermanos.', autor: 'Chino y Nacho, en el capítulo 0 de Cuchame' },
   },
-  { titulo: 'Hoy', texto: 'Dos sedes y la misma idea: que tengas ganas de entrenar. Lo que sigue lo escribimos con vos.', dibujo: { nombre: 'ronda', fondo: 'tinta' } },
+  { titulo: 'Hoy', texto: 'Dos sedes y la misma idea: que tengas ganas de entrenar. Lo que sigue lo escribimos con vos.', dibujo: { nombre: 'cucho-dedo', fondo: 'tinta' } },
 ];

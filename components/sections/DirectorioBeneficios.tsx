@@ -17,11 +17,11 @@ const conTransicion = (f: () => void) => {
   document.startViewTransition(() => flushSync(f));
 };
 const vias: Record<Via, { titulo: string; texto: string; dibujo: NombreDibujo }> = {
-  cupon: { titulo: 'Usá el cupón', texto: 'En tiendas online, al pagar.', dibujo: 'hueso' },
+  cupon: { titulo: 'Usá el cupón', texto: 'En tiendas online, al pagar.', dibujo: 'pesa' },
   planificacion: { titulo: 'Mostrá tu planificación', texto: 'En el local o al reservar.', dibujo: 'mensaje' },
-  contacto: { titulo: 'Escribiles', texto: 'Contales que entrenás en La Cucha.', dibujo: 'pata' },
+  contacto: { titulo: 'Escribiles', texto: 'Contales que entrenás en La Cucha.', dibujo: 'cucha-dedo' },
 };
-const dibujos: Record<Grupo, NombreDibujo> = { cuerpo: 'bienestar-y-salud', comida: 'plato', estilo: 'remera', mas: 'soga' };
+const dibujos: Record<Grupo, NombreDibujo> = { cuerpo: 'bandas', comida: 'salto', estilo: 'cucho-parado', mas: 'cucha-parada' };
 const ideas = ['Me duele la espalda', 'Quiero comer mejor', 'Corte de pelo', 'Algo para mi perro', 'Un tatuaje', 'Zapatillas', '2x1'];
 
 function Cupon({ codigo, chico = false }: { codigo: string; chico?: boolean }) {
@@ -125,7 +125,7 @@ export function DirectorioBeneficios({ lista }: { lista: Beneficio[] }) {
 
       {visibles.length === 0 ? (
         <div className="sin-descuento">
-          <Dibujo nombre="duda" />
+          <Dibujo nombre="cucha-dedo" />
           <div><h3 className="t-l">{hallados.length ? 'Hay, pero no con esos filtros.' : 'No encontramos nada así.'}</h3>
             <p className="t-lead">{hallados.length ? 'Sacá los filtros y lo ves.' : 'Probá con otra palabra o contanos qué te gustaría que sumemos.'}</p>
             <div className="botones"><button className="btn btn-tinta" onClick={hallados.length ? () => cambiar(() => { setGrupo(null); setVia(null); }) : limpiar}>{hallados.length ? 'Sacar filtros' : 'Ver todos'}</button>{!hallados.length && <Boton href="/contacto?motivo=consulta" tono="linea">Contanos</Boton>}</div></div>

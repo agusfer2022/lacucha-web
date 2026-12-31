@@ -30,7 +30,7 @@ export function Links() {
       </header>
       <a className="links-turno pared" href={enlaces.turnos} target="_blank" rel="noopener">
         <span><strong>Clase de prueba</strong><small>Sacá turno desde acá</small></span>
-        <Dibujo nombre="pata" />
+        <Dibujo nombre="cucha-dedo" />
       </a>
       <a className="links-duda" href={canal(sedes[0], '¡Hola! Tengo una duda.').url} target="_blank" rel="noopener"><WhatsApp size={24} /><span>¿Tenés alguna duda? <strong>Escribinos</strong></span></a>
       <section>

@@ -88,7 +88,7 @@ export function FormularioContacto() {
           <button className="link" onClick={() => setPaso('escribir')}>Corregir</button>
         </div>
       </> : <>
-        <div className="enviada-titulo"><h2 className="t-xl">Consulta <b><mark>enviada.</mark></b></h2><Dibujo nombre="mensaje" /></div>
+        <div className="enviada-titulo"><h2 className="t-xl">Consulta <b><mark>enviada.</mark></b></h2><Dibujo nombre="cucho-dedo" /></div>
         <p className="t-lead">¡Gracias, {nombre}! Te respondemos por WhatsApp.</p>
         {chat('Lo que nos mandaste')}
         <h3 className="t-m">Mientras tanto</h3>
@@ -123,7 +123,7 @@ export function FormularioContacto() {
         <div className="chips">{motivo.rapidas.map((r) => chip('rapida', r.label, r.label))}</div>
         {err('rapida')}
         <div aria-live="polite">{rapida?.info && (
-          <p className="respuesta" key={rapida.label}><Dibujo nombre="pata" /><span><strong>{rapida.info.texto}</strong>{rapida.info.link && (rapida.info.link.href.startsWith('/')
+          <p className="respuesta" key={rapida.label}><Dibujo nombre="cucha-dedo" /><span><strong>{rapida.info.texto}</strong>{rapida.info.link && (rapida.info.link.href.startsWith('/')
             ? <Enlace href={rapida.info.link.href}>{rapida.info.link.label}</Enlace>
             : <a className="link" href={rapida.info.link.href} target="_blank" rel="noopener">{rapida.info.link.label}<ArrowRight size={18} aria-hidden /></a>)}</span></p>
         )}</div>

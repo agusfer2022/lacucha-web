@@ -50,7 +50,7 @@ export function Desliza({ children, etiqueta, ancho, pestanas, cucho }: { childr
       {pestanas && <div className="desliza-pestanas" role="group" aria-label={etiqueta}>{pestanas.map((p, k) => <button key={p} aria-pressed={k === i} onClick={() => ir(k)}>{p}</button>)}</div>}
       <div className="desliza-lista">{children}</div>
       {!pestanas && n > 1 && <div className="desliza-pie">
-        <span className="desliza-barra" aria-hidden><i />{cucho && <Dibujo nombre="correr" />}</span>
+        <span className="desliza-barra" aria-hidden><i />{cucho && <Dibujo nombre="aire" />}</span>
         <span className="desliza-n" aria-hidden>{i + 1}/{n}</span>
         <button onClick={() => ir(i - 1)} disabled={i === 0} aria-label={`Anterior: ${etiqueta}`}><ArrowLeft size={20} aria-hidden /></button>
         <button onClick={() => ir(i + 1)} disabled={i === n - 1} aria-label={`Siguiente: ${etiqueta}`}><ArrowRight size={20} aria-hidden /></button>

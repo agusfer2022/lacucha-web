@@ -18,7 +18,7 @@ export function Web() {
     return () => document.removeEventListener('visibilitychange', f);
   }, []);
   return (
-    <><Cabecera dibujo="pesa" titulo="Planes, versión de prueba" bajada="Estos precios vienen de la base de datos y son sólo para probar. Los de la web no cambian." />
+    <><Cabecera dibujo="barra" titulo="Planes, versión de prueba" bajada="Estos precios vienen de la base de datos y son sólo para probar. Los de la web no cambian." />
     <section className="papel sec"><div className="caja">
       {precios ? (
         <>

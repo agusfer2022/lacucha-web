@@ -11,7 +11,7 @@ import { cuelga } from '@/data/merch';
 import { Perchero } from '@/components/sections/Perchero';
 import { Banda } from '@/components/ui/Banda';
 import { Encendido } from '@/components/ui/Encendido';
-import { Dibujo } from '@/components/ui/Dibujo';
+import { Dibujo, dibujoDe } from '@/components/ui/Dibujo';
 import { Boton, Cabecera, Corte, Enlace, Foto, JsonLd } from '@/components/ui';
 import { CierreCta, Comunidad, CuchameIntro, DosSedes, Equipo, EventosIntro, FichaProfe, FichaRemera, FichaVideo, FilaEvento, Galeria, Horarios, PanelesDisciplinas, Preguntas, PrimeraVez, TiendaIntro, SinEventos } from '@/components/sections';
 import { Portada } from '@/components/sections/Portada';
@@ -50,7 +50,7 @@ export function Inicio() {
         </div>
       </section>
 
-      <section className="pared"><div className="caja excusa"><Encendido texto="Si ponías excusas para no entrenar, acá entrenar va a ser la excusa." /><Dibujo nombre="excusa" /></div></section>
+      <section className="pared"><div className="caja excusa"><Encendido texto="Si ponías excusas para no entrenar, acá entrenar va a ser la excusa." /><Dibujo nombre="cucho-dedo" /></div></section>
 
       <section className="tinta pt-[var(--aire)]">
         <div className="caja titulo-fila">
@@ -85,7 +85,7 @@ export function Inicio() {
 export function Nosotros() {
   return (
     <>
-      <Cabecera larga dibujo="cucha" titulo="Entrenar va a ser la excusa" bajada="Somos un espacio de calistenia y fuerza. Nuestro principal objetivo es que tengas ganas de entrenar." />
+      <Cabecera larga dibujo="pareja" titulo="Entrenar va a ser la excusa" bajada="Somos un espacio de calistenia y fuerza. Nuestro principal objetivo es que tengas ganas de entrenar." />
       <section className="tinta"><div className="tres">{[fotos.bulgaraKettlebell, fotos.lagartija, fotos.remo].map((f) => <Foto key={f.alt} img={f} sizes="34vw" />)}</div></section>
       <section className="sec papel"><div className="caja">
         <div className="manifiesto">
@@ -115,7 +115,7 @@ export function Nosotros() {
 export function Entrenamiento() {
   return (
     <>
-      <Cabecera larga dibujo="soga" titulo="Empezá desde donde estás" bajada="Entrenamiento semipersonalizado, con seguimiento constante y un enfoque según tus gustos y objetivos. Si nunca entrenaste, este también es tu lugar." />
+      <Cabecera larga dibujo="cucho-dedo" titulo="Empezá desde donde estás" bajada="Entrenamiento semipersonalizado, con seguimiento constante y un enfoque según tus gustos y objetivos. Si nunca entrenaste, este también es tu lugar." />
       <section className="tinta"><h2 className="sr-only">Disciplinas</h2><PanelesDisciplinas /></section>
       <section className="sec papel"><div className="caja dos">
         <h2 className="t-xl">¿Cuál va <b>con vos?</b></h2>
@@ -145,7 +145,7 @@ export function DisciplinaVista({ d }: { d: Disciplina }) {
     <>
       <Cabecera larga titulo={d.nombre} bajada={d.resumen}><Foto img={d.imagen} prioridad className="aspect-[16/10]" sizes="(min-width: 64rem) 58vw, 100vw" /></Cabecera>
       <section className="sec papel"><div className="caja dos">
-        <div className="grid content-start gap-10"><h2 className="t-xl">{d.bajada}.</h2><Dibujo nombre={d.id} className="max-w-md" /></div>
+        <div className="grid content-start gap-10"><h2 className="t-xl">{d.bajada}.</h2><Dibujo nombre={dibujoDe[d.id]} className="max-w-md" /></div>
         <div className="texto"><p className="t-lead">{d.queEs}</p><p><strong>Cómo se entrena. </strong>{d.enfoque}</p><p><strong>Para quién. </strong>{d.niveles}</p><p><Boton href={`/contacto?disciplina=${d.id}`}>Probá una clase</Boton></p></div>
       </div></section>
       <section className="pared sec"><div className="caja dos dos-par">
@@ -166,7 +166,7 @@ export function DisciplinaVista({ d }: { d: Disciplina }) {
 export function Sedes() {
   return (
     <>
-      <Cabecera dibujo="correr" titulo="Dos sedes, una cucha" larga bajada="Elegí la que te queda más cerca. La forma de entrenar es la misma en las dos." />
+      <Cabecera dibujo="pareja" titulo="Dos sedes, una cucha" larga bajada="Elegí la que te queda más cerca. La forma de entrenar es la misma en las dos." />
       <h2 className="sr-only">Nuestras sedes</h2>
       <DosSedes />
       <CierreCta />
@@ -208,7 +208,7 @@ export function SedeVista({ s }: { s: Sede }) {
       </div></section>
       {profes.length > 0 && <section className="papel pb-[var(--aire)]"><div className="caja"><h2 className="t-xl mb-10">Los profes de {s.nombre}.</h2><div className="figus">{profes.map((p) => <FichaProfe key={p.id} p={p} />)}</div></div></section>}
       <section className="papel pb-[var(--aire)]"><div className="caja dos">
-        <div className="con-dibujo"><h2 className="t-xl">Antes de <b>venir.</b></h2><Dibujo nombre="duda" /></div>
+        <div className="con-dibujo"><h2 className="t-xl">Antes de <b>venir.</b></h2><Dibujo nombre="cucha-dedo" /></div>
         <Preguntas lista={[
           { p: '¿Tengo que tener experiencia?', r: 'No. Podés empezar desde cero: cada ejercicio tiene una versión para tu nivel.' },
           { p: '¿Cómo coordino la clase de prueba?', r: 'Completá el formulario o escribinos. Vemos juntos el día y el horario.' },
@@ -228,7 +228,7 @@ export function Profes() {
   const lista = [...equipo, ...profesEjemplo];
   return (
     <>
-      <Cabecera larga dibujo="profe" titulo="Los que están todos los días" bajada="Saben cuándo pedirte una más y cuándo decirte que pares." />
+      <Cabecera larga dibujo="cucho-parado" titulo="Los que están todos los días" bajada="Saben cuándo pedirte una más y cuándo decirte que pares." />
       <section className="sec papel"><div className="caja">
         <div className="titulo-fila"><h2 className="t-xl">Conocelos por <b><mark>su apodo.</mark></b></h2><p className="t-lead max-w-md">Qué les sale mejor, dónde encontrarlos y a qué hora.</p></div>
         <div className="figus">{lista.map((p, n) => <FichaProfe key={p.id} p={p} n={n} />)}</div>
@@ -255,7 +255,7 @@ export function Cuchame() {
     <>
       <header className="pared cab cab-cuchame">
         <h1 className="caja"><span className="t-poster cuchame-titulo block">Cuchame</span></h1>
-        <div className="caja mt-8 lg:mt-12 grid items-end gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]"><div className="grid gap-6 justify-items-start md:pb-16"><p className="t-l max-w-3xl bajada-cuchame">Escuchá, mirá y conocé otra parte de La Cucha.</p><a className="btn btn-tinta" href="#episodios"><Headphones size={22} aria-hidden />Escuchá el último</a></div><Dibujo nombre="cuchame" /></div>
+        <div className="caja mt-8 lg:mt-12 grid items-end gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]"><div className="grid gap-6 justify-items-start md:pb-16"><p className="t-l max-w-3xl bajada-cuchame">Escuchá, mirá y conocé otra parte de La Cucha.</p><a className="btn btn-tinta" href="#episodios"><Headphones size={22} aria-hidden />Escuchá el último</a></div><Dibujo nombre="cucha-dedo" /></div>
       </header>
       <Banda texto="Escuchá, mirá, cuchá" tono="tinta" />
       <section className="sec pared" id="episodios"><div className="caja">
@@ -277,7 +277,7 @@ export function Eventos() {
   const { proximos, pasados } = getEventos();
   return (
     <>
-      <Cabecera titulo="Eventos y talleres" larga dibujo="ronda" bajada="Workshops, clínicas, clases especiales y encuentros para aprender algo nuevo o simplemente juntarse." />
+      <Cabecera titulo="Eventos y talleres" larga dibujo="pareja" bajada="Workshops, clínicas, clases especiales y encuentros para aprender algo nuevo o simplemente juntarse." />
       <section className="sec papel"><div className="caja">
         {proximos.length ? <><h2 className="t-xl mb-10">Lo que <b>se viene.</b></h2>{proximos.map((e) => <FilaEvento key={e.id} e={e} />)}</> : <SinEventos />}
       </div></section>
@@ -295,7 +295,7 @@ export function Beneficios() {
   const lista = getBeneficios();
   return (
     <>
-      <Cabecera dibujo="hueso" titulo="Beneficios" bajada={`${lista.length} marcas y profesionales con descuentos para cuchistas, la gente que entrena en La Cucha.`} />
+      <Cabecera dibujo="cucho-dedo" titulo="Beneficios" bajada={`${lista.length} marcas y profesionales con descuentos para cuchistas, la gente que entrena en La Cucha.`} />
       <section className="sec papel"><div className="caja">
         {lista.length ? <DirectorioBeneficios lista={lista} /> : <div className="dos">
           <h2 className="t-xl">Estamos <b>actualizando</b> el listado.</h2>
@@ -319,7 +319,7 @@ export function Tienda() {
   const colgadas = prendas.filter(cuelga), resto = prendas.filter((p) => !cuelga(p));
   return (
     <>
-      <Cabecera dibujo="remera" titulo="Tienda" bajada="La ropa de La Cucha, para entrenar y para todo lo demás. Tocá la tela, elegí la tuya y consultanos." />
+      <Cabecera dibujo="cucho-parado" titulo="Tienda" bajada="La ropa de La Cucha, para entrenar y para todo lo demás. Tocá la tela, elegí la tuya y consultanos." />
       {colgadas.length > 0 && <section className="sec cemento"><div className="caja">
         <div className="titulo-fila"><h2 className="t-xl">Agarralas, <b>no muerden.</b></h2><p className="t-lead max-w-md">Tirá de la tela con el dedo o con el mouse.</p></div>
         <Perchero prendas={colgadas} />
@@ -345,7 +345,7 @@ export function Tienda() {
 export function Contacto() {
   return (
     <>
-      <Cabecera dibujo="pata" titulo="Vení a probar" bajada="Respondé cuatro preguntas y seguimos por WhatsApp." />
+      <Cabecera dibujo="cucha-dedo" titulo="Vení a probar" bajada="Respondé cuatro preguntas y seguimos por WhatsApp." />
       <section className="sec papel"><div className="caja grid gap-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] lg:gap-20">
         <FormularioContacto />
         <aside className="directo">
@@ -367,7 +367,7 @@ export function Contacto() {
 }
 
 export function NoEncontrada() {
-  return <Cabecera larga dibujo="plato" titulo="Acá no hay nada para entrenar" bajada={<>La página que buscás no existe o cambió de lugar. <br /><br /><Boton href="/">Volver al inicio</Boton></>} />;
+  return <Cabecera larga dibujo="salto" titulo="Acá no hay nada para entrenar" bajada={<>La página que buscás no existe o cambió de lugar. <br /><br /><Boton href="/">Volver al inicio</Boton></>} />;
 }
 
 export { getDisciplina, getSede };
@@ -377,7 +377,7 @@ const pesos = (n: number) => `$${n.toLocaleString('es-AR')}`;
 export function Planes() {
   return (
     <>
-      <Cabecera dibujo="pesa" titulo="Elegí cuántos días venís" bajada="El plan es mensual. Pagando en efectivo tenés descuento." />
+      <Cabecera dibujo="barra" titulo="Elegí cuántos días venís" bajada="El plan es mensual. Pagando en efectivo tenés descuento." />
       <section className="papel sec"><div className="caja">
         <table className="valores-plan">
           <caption className="sr-only">Valores mensuales según las veces por semana</caption>
@@ -412,7 +412,7 @@ export function Planes() {
 export function MuralPerros() {
   return (
     <>
-      <Cabecera fondo="pared" dibujo="hueso" titulo="Traé a tu perro" bajada="La Cucha es pet friendly. Mirá el mural y colgá la foto del tuyo." />
+      <Cabecera fondo="pared" dibujo="pareja" titulo="Traé a tu perro" bajada="La Cucha es pet friendly. Mirá el mural y colgá la foto del tuyo." />
       <section className="tinta sec"><div className="caja"><Mural cargar /></div></section>
       <CierreCta />
     </>
