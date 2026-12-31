@@ -1,3 +1,4 @@
+// RESPALDO: ilustraciones de la primera versión. El sitio usa hoy las de data/ilustraciones.json.
 // Dibuja a Cucho y Cucha y guarda cada escena en public/ilustraciones (dos cuadros por escena: el trazo "respira").
 // Uso: node scripts/ilustraciones.mjs [--lamina archivo.png] [escena ...]   Necesita Playwright y sharp.
 import fs from 'node:fs';
@@ -132,4 +133,4 @@ if (lamina) {
   await pag.waitForTimeout(300); await pag.screenshot({ path: lamina, fullPage: true });
 }
 await nav.close();
-fs.writeFileSync(new URL('../data/ilustraciones.json', import.meta.url), JSON.stringify(Object.fromEntries(Object.entries(escenas).map(([n, [w, h]]) => [n, [w, h]]))) + '\n');
+fs.writeFileSync(new URL('../data/ilustraciones-anteriores.json', import.meta.url), JSON.stringify(Object.fromEntries(Object.entries(escenas).map(([n, [w, h]]) => [n, [w, h]]))) + '\n');

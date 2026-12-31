@@ -19,6 +19,12 @@ En Vercel: importar el proyecto (detecta Next.js solo). Para una versión de rev
 
 En GitHub Pages: `scripts/publicar.sh`. Genera el sitio estático y lo sube a la rama `gh-pages`. Los eventos y vencimientos se actualizan recién al volver a publicar.
 
+## UI kit
+
+`/kit` documenta logo, color, tipografía, personajes, componentes y voz con las piezas reales del sitio. No tiene links desde la web ni se indexa. Los textos y usos están en `components/kit/datos.ts`.
+
+- Los personajes en uso son `public/ilustraciones/<nombre>.webp`. Las ilustraciones anteriores (`<nombre>-1.webp` y `-2.webp`) quedan de respaldo y se ven en la sección "Antes y ahora".
+
 ## Panel de contenido (demo)
 
 `/admin` es una demo del panel para que el equipo cambie fotos, reels, capítulos, eventos, mural, profes, beneficios, tienda, precios, horarios y frases. No tiene links desde la web ni se indexa.
