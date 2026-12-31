@@ -1,0 +1,8 @@
+.accesos { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem; padding-block: 3rem 5rem; }
+.accesos ul { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; gap: .5rem; }
+.accesos li { display: grid; grid-template-columns: minmax(0, 1fr) auto; background: #fff; }
+.accesos a { display: grid; align-content: center; min-height: 4.25rem; padding: .7rem 1rem; transition: background .2s; } .accesos a:hover { background: var(--color-cemento); }
+.accesos strong { font-weight: 760; line-height: 1.25; } .accesos small { font-size: .9375rem; line-height: 1.3; }
+.accesos button { min-width: 6.25rem; padding-inline: .75rem; background: var(--color-tinta); color: #fff; font-size: 1rem; font-weight: 700; transition: background .2s, color .2s; } .accesos button:hover { background: var(--color-pared); color: var(--color-tinta); }
+.accesos :is(a, button):focus-visible { outline-offset: -5px; }
+@media (min-width: 64rem) { .accesos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3.5rem; } }
