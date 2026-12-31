@@ -12,7 +12,7 @@ import { sedes } from '@/data/locations';
 import { prendas, remeras } from '@/data/merch';
 import { mural, type PiezaMural } from '@/data/mural';
 import { planes, valores } from '@/data/planes';
-import { avisos } from '@/data/site';
+import { paginaLinks } from '@/data/site';
 import type { Beneficio, Episodio, Evento, Imagen, Prenda, Profe, Remera, SedeId, VideoCorto } from '@/data/types';
 import { archivo } from '@/lib/archivo';
 
@@ -26,7 +26,8 @@ export type Ocultable<T> = T & { oculto?: boolean };
 export interface Contenido {
   precios: { vigencia: string; filas: { dias: number; efectivo: number; lista: number }[] };
   sedes: Record<SedeId, { intro: string; turnos: Turno[] }>;
-  eventos: { lista: Evento[]; nuevo: boolean };
+  eventos: { lista: Evento[] };
+  links: typeof paginaLinks;
   portada: string[];
   fotos: Record<string, Imagen>;
   episodios: Episodio[];
@@ -59,7 +60,8 @@ const original: Contenido = structuredClone({
       return { dias, diasSchema, abierto: !!h, abre: h?.abre ?? '09:00', cierra: h?.cierra ?? '14:00' };
     }),
   }])) as Contenido['sedes'],
-  eventos: { lista: eventos, nuevo: avisos.talleresNuevo },
+  eventos: { lista: eventos },
+  links: paginaLinks,
   portada: frasesPortada.map((f) => renglones(f.renglones)),
   fotos: fotos as Record<string, Imagen>,
   episodios,
@@ -180,7 +182,7 @@ export function aplicar(c: Contenido) {
     s.intro = n.intro;
     s.horarios = n.turnos.filter((t) => t.abierto).map(({ dias, diasSchema, abre, cierra }) => ({ dias, diasSchema, abre, cierra }));
   }
-  avisos.talleresNuevo = c.eventos.nuevo;
+  Object.assign(paginaLinks, structuredClone(c.links));
   cambiar(eventos, c.eventos.lista.filter(eventoListo));
   for (const [k, f] of Object.entries(fotos)) Object.assign(f, { foco: undefined }, imagen(c.fotos[k] ?? original.fotos[k]));
   frasesPortada.forEach((f, i) => {

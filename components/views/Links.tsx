@@ -5,7 +5,7 @@ import { Logo } from '@/components/ui/Logo';
 import { Redes } from '@/components/ui/Redes';
 import { Dibujo } from '@/components/ui/Dibujo';
 import { ArrowRight, CalendarDays, Dumbbell, Headphones, Ubicacion, WhatsApp } from '@/components/ui/iconos';
-import { avisos, enlaces, site } from '@/data/site';
+import { paginaLinks, site } from '@/data/site';
 import { canal, urlLlegar } from '@/lib/contacto';
 import { getEpisodios, getSedes } from '@/lib/content';
 
@@ -15,31 +15,33 @@ function Fila({ href, titulo, tag, icono }: { href: string; titulo: string; tag?
 }
 
 /**
- * Reemplazo del Linktree: la página que va en la bio de Instagram. Sin menú ni pie.
+ * Página de links: la que va en la bio de Instagram. Sin menú ni pie.
  * Ordenada por importancia, y cada nivel pesa menos que el anterior: probar una clase, planes y talleres, sedes, Cuchame y el resto.
  */
 export function Links() {
   const sedes = getSedes();
   const ultimo = getEpisodios()[0];
+  const { intro, botones } = paginaLinks;
+  const turno = botones.find((b) => b.id === 'turnos' && !b.oculto);
+  const entrenar = botones.filter((b) => b.id !== 'turnos' && !b.oculto);
   return (
     <div className="links tinta">
       <header>
         <Logo variante="emblema-blanco" alto={92} decorativo />
         <h1 className="sr-only">{site.nombreLargo}</h1>
-        <p>Calistenia y fuerza en Villa Urquiza y Florida.</p>
+        {intro.trim() && <p>{intro}</p>}
       </header>
-      <a className="links-turno pared" href={enlaces.turnos} target="_blank" rel="noopener">
-        <span><strong>Clase de prueba</strong><small>Sacá turno desde acá</small></span>
+      {turno && <a className="links-turno pared" href={turno.url} target="_blank" rel="noopener">
+        <span><strong>{turno.texto}</strong>{turno.nota && <small>{turno.nota}</small>}</span>
         <Dibujo nombre="cucha-dedo" />
-      </a>
+      </a>}
       <a className="links-duda" href={canal(sedes[0], '¡Hola! Tengo una duda.').url} target="_blank" rel="noopener"><WhatsApp size={24} /><span>¿Tenés alguna duda? <strong>Escribinos</strong></span></a>
-      <section>
+      {entrenar.length > 0 && <section>
         <h2>Para entrenar</h2>
         <ul className="links-fuerte">
-          <Fila href={enlaces.planes} titulo="Planes mensuales" icono={<Dumbbell size={24} aria-hidden />} />
-          <Fila href={enlaces.talleres} titulo="Próximos talleres" tag={avisos.talleresNuevo ? 'Nuevo' : undefined} icono={<CalendarDays size={24} aria-hidden />} />
+          {entrenar.map((b) => { const Icono = b.id === 'planes' ? Dumbbell : CalendarDays; return <Fila key={b.id} href={b.url} titulo={b.texto} tag={b.nuevo ? 'Nuevo' : undefined} icono={<Icono size={24} aria-hidden />} />; })}
         </ul>
-      </section>
+      </section>}
       <section className="links-sedes">
         <h2>¿Cómo llego?</h2>
         {sedes.map((s) => (

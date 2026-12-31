@@ -33,7 +33,7 @@ export const niveles = [
 export const dibujos: { nombre: NombreDibujo; titulo: string; donde: string; objeto?: boolean }[] = [
   { nombre: 'pareja', titulo: 'Cucho y Cucha', donde: 'Encabezados de Nosotros, Sedes, Eventos y Mural.' },
   { nombre: 'cucho-dedo', titulo: 'Cucho señala', donde: 'Inicio, Entrenamiento, Beneficios, consulta enviada y fichas de profes.' },
-  { nombre: 'cucha-dedo', titulo: 'Cucha señala', donde: 'Contacto, Cuchame, preguntas de cada sede, historia y link tree.' },
+  { nombre: 'cucha-dedo', titulo: 'Cucha señala', donde: 'Contacto, Cuchame, preguntas de cada sede, historia y página de links.' },
   { nombre: 'cucho-parado', titulo: 'Cucho parado', donde: 'Encabezados de Profes y Tienda, y mural.' },
   { nombre: 'cucha-parada', titulo: 'Cucha parada', donde: 'Mural y Beneficios.' },
   { nombre: 'barra', titulo: 'Cucho con barra', donde: 'Acondicionamiento, Planes y Constancia.' },
@@ -57,7 +57,7 @@ export const reemplazos: { antes: keyof typeof anteriores; titulo: string; donde
   { antes: 'remera', titulo: 'Estrenando remera', donde: 'Tienda', ahora: ['cucho-parado'] },
   { antes: 'cuchame', titulo: 'Escuchando el podcast', donde: 'Cuchame', ahora: ['cucha-dedo'] },
   { antes: 'duda', titulo: 'Con una duda', donde: 'Preguntas de cada sede', ahora: ['cucha-dedo'] },
-  { antes: 'pata', titulo: 'Saludo', donde: 'Contacto, link tree y mural', ahora: ['cucha-dedo', 'cucha-parada'] },
+  { antes: 'pata', titulo: 'Saludo', donde: 'Contacto, página de links y mural', ahora: ['cucha-dedo', 'cucha-parada'] },
   { antes: 'excusa', titulo: 'Comiéndose la excusa', donde: 'Inicio', ahora: ['cucho-dedo'] },
   { antes: 'hueso', titulo: 'Con el hueso', donde: 'Beneficios y Mural', ahora: ['cucho-dedo', 'pareja'] },
   { antes: 'soga', titulo: 'Saltando la soga', donde: 'Entrenamiento y Movimiento', ahora: ['cucho-dedo', 'bandas'] },

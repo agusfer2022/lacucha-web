@@ -76,7 +76,6 @@ export function Eventos({ v, set }: Editor<'eventos'>) {
   return (
     <>
       <div className="botones"><button type="button" className="btn" onClick={() => agregar(false)}><Plus size={20} aria-hidden />Nuevo evento</button><button type="button" className="btn btn-linea" onClick={() => agregar(true)}>Cargar uno de ejemplo</button></div>
-      <div className="pn-caja"><Tilde label="Mostrar la etiqueta “Nuevo” en talleres, en el link tree" checked={v.nuevo} onChange={(nuevo) => set({ ...v, nuevo })} /></div>
       {!v.lista.length && <p className="pn-vacio">Todavía no hay eventos. Mientras tanto, la web dice “La próxima se está armando”.</p>}
       {v.lista.map((e) => {
         const [dia, hora] = [e.fecha.slice(0, 10), e.fecha.slice(11, 16)];
@@ -99,6 +98,30 @@ export function Eventos({ v, set }: Editor<'eventos'>) {
           </details>
         );
       })}
+    </>
+  );
+}
+
+/* ───────── Página de links ───────── */
+export function BotonesLinks({ v, set }: Editor<'links'>) {
+  return (
+    <>
+      <Campo label="Frase de arriba" value={v.intro} onChange={(intro) => set({ ...v, intro })} ayuda="Va debajo del logo." />
+      {v.botones.map((b, i) => {
+        const poner = (n: Partial<typeof b>) => set({ ...v, botones: v.botones.map((x, j) => (j === i ? { ...x, ...n } : x)) });
+        return (
+          <Caja key={b.id} titulo={['Botón principal', 'Segundo botón', 'Tercer botón'][i]}>
+            <Tilde label="Mostrar este botón" checked={!b.oculto} onChange={(si) => poner({ oculto: !si })} />
+            {!b.oculto && <>
+              <Campo label="Texto" value={b.texto} onChange={(texto) => poner({ texto })} error={!b.texto.trim() ? 'Falta el texto.' : undefined} />
+              {b.id === 'turnos' && <Campo label="Texto chico" value={b.nota ?? ''} onChange={(nota) => poner({ nota })} />}
+              <Campo label="Link que abre" type="url" value={b.url} onChange={(url) => poner({ url: url.trim() })} placeholder="https://" error={!b.url || linkMal(b.url) ? 'El link tiene que empezar con https://' : undefined} />
+              {b.id !== 'turnos' && <Tilde label="Etiqueta “Nuevo”" checked={b.nuevo} onChange={(nuevo) => poner({ nuevo })} />}
+            </>}
+          </Caja>
+        );
+      })}
+      <p className="pn-ayuda">Las direcciones, el último capítulo de Cuchame y las redes se toman solos del sitio web.</p>
     </>
   );
 }

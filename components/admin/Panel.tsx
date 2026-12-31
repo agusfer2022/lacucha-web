@@ -1,17 +1,18 @@
 'use client';
 import { useCallback, useEffect, useMemo, useRef, useState, type ComponentType } from 'react';
-import { ArrowLeft, Check, CircleCheck, TriangleAlert, X, CalendarDays, Clapperboard, Clock, Dog, Eye, Headphones, IdCard, Images, LogOut, Megaphone, Shirt, Tag, TicketPercent, Users } from 'lucide-react';
+import { ArrowLeft, Check, CircleCheck, TriangleAlert, X, CalendarDays, Clapperboard, Clock, Dog, Eye, Headphones, IdCard, Images, Link2, LogOut, Monitor, Megaphone, Shirt, Tag, TicketPercent, Users } from 'lucide-react';
 import { Logo } from '@/components/ui/Logo';
 import { problemas, resumen } from './cambios';
 import { Avisos, type Aviso } from './campos';
 import { hora } from './formato';
 import { LinkVista, Marco } from './Marco';
 import { Beneficios, Profes, Tienda } from './Fichas';
-import { Cuchame, Eventos, Fotos, Frases, Horarios, MuralMascotas, Precios, Reels, Usuarios } from './Secciones';
+import { BotonesLinks, Cuchame, Eventos, Fotos, Frases, Horarios, MuralMascotas, Precios, Reels, Usuarios } from './Secciones';
 import { canalPanel, cargarArchivos, guardarEstado, leerEstado, nuevoEstado, type Clave, type Contenido, type Estado, type Pendiente, type Rol } from './datos';
 
-interface Seccion { id: string; clave?: Clave; nombre: string; nota: string; titulo: string; explica: string; icono: ComponentType<{ size?: number; 'aria-hidden'?: boolean }>; pagina: string; soloAdmin?: boolean }
-const grupos: { nombre: string; secciones: Seccion[] }[] = [
+interface Seccion { id: string; clave?: Clave; nombre: string; completo?: string; nota: string; titulo: string; explica: string; icono: ComponentType<{ size?: number; 'aria-hidden'?: boolean }>; pagina: string; soloAdmin?: boolean }
+interface Grupo { nombre: string; secciones: Seccion[] }
+const delSitio: Grupo[] = [
   { nombre: 'Novedades', secciones: [
     { id: 'eventos', clave: 'eventos', nombre: 'Eventos', nota: 'Talleres, clínicas y encuentros', titulo: 'Eventos y talleres', explica: 'Salen en la página Eventos. Cuando pasa el día, van solos al archivo.', icono: CalendarDays, pagina: '/eventos' },
     { id: 'reels', clave: 'reels', nombre: 'Reels', nota: 'Subí videos o pegá links', titulo: 'Reels', explica: 'Salen en el carrusel de reels, en este mismo orden.', icono: Clapperboard, pagina: '/cuchame#reels' },
@@ -25,13 +26,24 @@ const grupos: { nombre: string; secciones: Seccion[] }[] = [
     { id: 'beneficios', clave: 'beneficios', nombre: 'Beneficios', nota: 'Marcas, descuentos y cupones', titulo: 'Beneficios para cuchistas', explica: 'Si les ponés vencimiento, se ocultan solos después de ese día.', icono: TicketPercent, pagina: '/beneficios' },
     { id: 'tienda', clave: 'tienda', nombre: 'Tienda', nota: 'Prendas, fotos y precios', titulo: 'Prendas de la tienda', explica: 'Salen en este mismo orden. Las que no tienen precio se consultan.', icono: Shirt, pagina: '/tienda', soloAdmin: true },
   ] },
-  { nombre: 'Aspecto y accesos', secciones: [
+  { nombre: 'Aspecto', secciones: [
     { id: 'fotos', clave: 'fotos', nombre: 'Fotos', nota: 'Cambiá cualquier foto de la web', titulo: 'Fotos de la web', explica: 'Tocá una foto para editarla. En la compu, también podés arrastrar la nueva encima.', icono: Images, pagina: '/' },
     { id: 'portada', clave: 'portada', nombre: 'Portada', nota: 'Las frases que rotan al entrar', titulo: 'Frases de la portada', explica: 'Rotan al abrir la web. Cada línea que escribas es un renglón.', icono: Megaphone, pagina: '/', soloAdmin: true },
-    { id: 'usuarios', nombre: 'Usuarios', nota: 'Quién entra y qué puede hacer', titulo: 'Usuarios del panel', explica: 'Estos cambios se aplican en el momento: no hace falta publicarlos.', icono: Users, pagina: '/', soloAdmin: true },
   ] },
 ];
-const secciones = grupos.flatMap((g) => g.secciones);
+/** Un solo panel para dos lugares: el sitio web y la página de links. Cada uno va con su nombre, para no confundirlos. */
+const bloques: { nombre: string; que: string; icono: Seccion['icono']; ver?: string; grupos: Grupo[] }[] = [
+  { nombre: 'Sitio web', que: 'La web completa, con todas sus páginas.', icono: Monitor, ver: '/', grupos: delSitio },
+  { nombre: 'Página de links', que: 'La lista de botones que se abre desde la bio de Instagram.', icono: Link2, ver: '/links', grupos: [{ nombre: '', secciones: [
+    { id: 'links', clave: 'links', nombre: 'Botones', completo: 'Página de links', nota: 'Textos, links y etiqueta “Nuevo”', titulo: 'Página de links', explica: 'Es la que se abre desde la bio de Instagram. Acá cambiás sus botones: el sitio web no se toca.', icono: Link2, pagina: '/links' },
+  ] }] },
+  { nombre: 'Panel', que: 'Las personas que pueden entrar acá.', icono: Users, grupos: [{ nombre: '', secciones: [
+    { id: 'usuarios', nombre: 'Usuarios', nota: 'Quién entra y qué puede hacer', titulo: 'Usuarios del panel', explica: 'Estos cambios se aplican en el momento: no hace falta publicarlos.', icono: Users, pagina: '/', soloAdmin: true },
+  ] }] },
+];
+const secciones = bloques.flatMap((b) => b.grupos.flatMap((g) => g.secciones));
+/** El nombre fuera de su bloque, donde "Botones" solo no alcanza. */
+const rotulo = (s: Seccion) => s.completo ?? s.nombre;
 const distinto = (a: unknown, b: unknown) => JSON.stringify(a) !== JSON.stringify(b);
 const nombreRol: Record<Rol, string> = { admin: 'Admin', equipo: 'Equipo' };
 /** Lo que se recuerda al ir y volver de la vista previa. */
@@ -134,15 +146,16 @@ export function Panel() {
   const mias = secciones.filter((s) => rol === 'admin' || !s.soloAdmin);
   const cambiadas = mias.filter((s) => s.clave && distinto(estado.borrador[s.clave], estado.publicado[s.clave]));
   const actual = mias.find((s) => s.id === id);
+  const visibles = bloques.map((b) => ({ ...b, grupos: b.grupos.map((g) => ({ ...g, secciones: g.secciones.filter((s) => mias.includes(s)) })).filter((g) => g.secciones.length) })).filter((b) => b.grupos.length);
   const { borrador } = estado;
   const de = <K extends Clave>(k: K) => ({ v: borrador[k], set: (v: Contenido[K] | ((a: Contenido[K]) => Contenido[K]), d?: string) => poner(k, v, d) });
 
   // Cada rol publica sólo sus secciones: lo que otra persona dejó a medias queda en borrador.
   const publicar = () => {
     const publicado = { ...estado.publicado, ...Object.fromEntries(cambiadas.map((s) => [s.clave!, borrador[s.clave!]])) } as Contenido;
-    const version = { id: Date.now().toString(36), fecha: new Date().toISOString(), quien: nombreRol[rol], que: cambiadas.map((s) => s.nombre), detalle: cambiadas.flatMap((s) => resumen(s.clave!, estado.publicado, borrador).map((l) => `${s.nombre}: ${l.replace(/^(Se|Cambian?|Vigentes) /, (x) => x.toLowerCase())}`)), contenido: publicado };
+    const version = { id: Date.now().toString(36), fecha: new Date().toISOString(), quien: nombreRol[rol], que: cambiadas.map(rotulo), detalle: cambiadas.flatMap((s) => resumen(s.clave!, estado.publicado, borrador).map((l) => `${rotulo(s)}: ${l.replace(/^(Se|Cambian?|Vigentes) /, (x) => x.toLowerCase())}`)), contenido: publicado };
     setEstado({ ...estado, publicado, historial: [version, ...estado.historial].slice(0, 15) });
-    setSalio({ que: cambiadas.map((s) => s.nombre), pagina: cambiadas.length === 1 ? cambiadas[0].pagina : '/', hora: hora(version.fecha) });
+    setSalio({ que: cambiadas.map(rotulo), pagina: cambiadas.length === 1 ? cambiadas[0].pagina : '/', hora: hora(version.fecha) });
   };
   const descartar = () => {
     const antes = borrador;
@@ -158,6 +171,7 @@ export function Panel() {
   const revision = cambiadas.map((s) => ({ s, lineas: resumen(s.clave!, estado.publicado, borrador), fallas: problemas(s.clave!, borrador) }));
   const frena = revision.some((r) => r.fallas.some((f) => f.frena));
   const cerrar = () => dialogo.current?.close();
+  const saltar = (bloque: string) => { const h = document.getElementById(`pn-${bloque}`); h?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }); h?.focus({ preventScroll: true }); };
 
   return (
     <Avisos.Provider value={avisos}>
@@ -170,17 +184,17 @@ export function Panel() {
       </header>
 
       <nav className="pn-lado" aria-label="Secciones del panel">
-        {grupos.map((g) => { const suyas = g.secciones.filter((s) => mias.includes(s)); return <div key={g.nombre}><p>{g.nombre}</p><ul>{suyas.map((s) => <li key={s.id}><button aria-current={s.id === id ? 'page' : undefined} onClick={() => abrir(s)}><s.icono size={20} aria-hidden /><span>{s.nombre}</span>{s.id === 'mural' && estado.pendientes.length > 0 && <b aria-label={`${estado.pendientes.length} para aprobar`}>{estado.pendientes.length}</b>}{cambiadas.includes(s) && <i title="Con cambios sin publicar"><span className="sr-only">Con cambios sin publicar</span></i>}</button></li>)}</ul></div>; })}
+        {visibles.map((b) => <section key={b.nombre} aria-label={b.nombre}><h2><b.icono size={18} aria-hidden />{b.nombre}</h2>{b.grupos.map((g) => <div key={g.nombre}>{g.nombre && <p>{g.nombre}</p>}<ul>{g.secciones.map((s) => <li key={s.id}><button aria-current={s.id === id ? 'page' : undefined} onClick={() => abrir(s)}><s.icono size={20} aria-hidden /><span>{s.nombre}</span>{s.id === 'mural' && estado.pendientes.length > 0 && <b aria-label={`${estado.pendientes.length} para aprobar`}>{estado.pendientes.length}</b>}{cambiadas.includes(s) && <i title="Con cambios sin publicar"><span className="sr-only">Con cambios sin publicar</span></i>}</button></li>)}</ul></div>)}</section>)}
       </nav>
 
       <div className="pn-centro">
         {!actual ? (
           <>
             <h1 ref={titulo} tabIndex={-1} className="t-l">¿Qué querés cambiar?</h1>
-            <p>Elegí una sección, hacé los cambios y tocá Publicar. Mientras tanto se guardan solos como borrador y nadie más los ve.</p>
-            {grupos.map((g) => <section key={g.nombre} className="pn-grupo"><h2>{g.nombre}</h2><ul className="pn-inicio">{g.secciones.filter((s) => mias.includes(s)).map((s) => (
+            <p>Desde acá manejás el <button className="pn-salto" onClick={() => saltar('Sitio web')}>sitio web</button> y la <button className="pn-salto" onClick={() => saltar('Página de links')}>página de links</button>, la de la bio de Instagram. Hacé los cambios y tocá Publicar: hasta entonces quedan como borrador y nadie más los ve.</p>
+            {visibles.map((b) => <section key={b.nombre} className="pn-bloque"><header><b.icono size={26} aria-hidden /><div><h2 id={`pn-${b.nombre}`} tabIndex={-1}>{b.nombre}</h2><p>{b.que}</p></div>{b.ver && <LinkVista pagina={b.ver}>Ver<span className="sr-only"> {b.nombre.toLowerCase()}</span></LinkVista>}</header>{b.grupos.map((g) => <div key={g.nombre} className="pn-grupo">{g.nombre && <h3>{g.nombre}</h3>}<ul className="pn-inicio">{g.secciones.map((s) => (
               <li key={s.id}><button onClick={() => abrir(s)}><s.icono size={26} aria-hidden /><strong>{s.nombre}</strong><small>{s.id === 'mural' && estado.pendientes.length ? `${estado.pendientes.length} ${estado.pendientes.length === 1 ? 'foto' : 'fotos'} para aprobar` : s.nota}</small>{cambiadas.includes(s) && <em>Sin publicar</em>}</button></li>
-            ))}</ul></section>)}
+            ))}</ul></div>)}</section>)}
             <h2 className="t-m">Últimas publicaciones</h2>
             <ul className="pn-historial">{estado.historial.map((h, n) => (
               <li key={h.id}><div><strong>{h.que.join(', ')}</strong><small>{h.quien}, {new Date(h.fecha).toLocaleString('es-AR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false })}</small>{!!h.detalle?.length && <small>{h.detalle.slice(0, 3).join('. ')}{h.detalle.length > 3 && ` y ${h.detalle.length - 3} cambios más`}</small>}</div>
@@ -197,6 +211,7 @@ export function Panel() {
             {id === 'reels' && <Reels {...de('reels')} />}
             {id === 'cuchame' && <Cuchame {...de('episodios')} />}
             {id === 'eventos' && <Eventos {...de('eventos')} />}
+            {id === 'links' && <BotonesLinks {...de('links')} />}
             {id === 'mural' && <MuralMascotas {...de('mural')} pendientes={estado.pendientes} resolver={resolver} />}
             {id === 'profes' && <Profes {...de('profes')} />}
             {id === 'beneficios' && <Beneficios {...de('beneficios')} />}
@@ -228,10 +243,10 @@ export function Panel() {
         ) : (
           <div><h2 id="pn-publicar" className="t-m">{frena ? 'Falta corregir algo' : '¿Publicamos estos cambios?'}</h2>
             <ul className="pn-revision">{revision.map(({ s, lineas, fallas }) => (
-              <li key={s.id}><strong>{s.nombre}</strong>
+              <li key={s.id}><strong>{rotulo(s)}</strong>
                 <ul>{lineas.slice(0, 6).map((l) => <li key={l}>{l}</li>)}{lineas.length > 6 && <li>Y {lineas.length - 6} cambios más</li>}</ul>
                 {fallas.map((f) => <p key={f.t} className={f.frena ? 'pn-error' : 'pn-ayuda'}><TriangleAlert size={17} aria-hidden /> {f.t}</p>)}
-                {fallas.length > 0 && <button className="link" onClick={() => { cerrar(); abrir(s); }}>{fallas.some((f) => f.frena) ? 'Corregir' : 'Revisar'} {s.nombre.toLowerCase()}</button>}</li>
+                {fallas.length > 0 && <button className="link" onClick={() => { cerrar(); abrir(s); }}>{fallas.some((f) => f.frena) ? 'Corregir' : 'Revisar'} {rotulo(s).toLowerCase()}</button>}</li>
             ))}</ul>
             <div className="botones"><button className="btn" disabled={frena} onClick={publicar}>Sí, publicar</button><button className="btn btn-linea" onClick={cerrar}>Todavía no</button></div></div>
         )}

@@ -4,6 +4,7 @@ import { useEffect, useState, type ComponentType } from 'react';
 import { ArrowLeft } from '@/components/ui/iconos';
 import { getDisciplina, getSede } from '@/lib/content';
 import { leerQuery } from '@/lib/query';
+import { lugar } from './Marco';
 import { aplicar, canalPanel, cargarArchivos, leerEstado } from './datos';
 
 type Paginas = typeof import('@/components/views') & typeof import('@/components/views/Links');
@@ -41,6 +42,7 @@ export function Vista() {
 
   const [pagina, ancla] = ruta.split('#');
   const lista = !!paginas;
+  useEffect(() => { if (window.parent !== window) window.parent.postMessage({ viendo: pagina }, location.origin); }, [pagina]);
   useEffect(() => {
     if (!lista) return;
     const el = ancla && document.getElementById(ancla);
@@ -55,7 +57,7 @@ export function Vista() {
   return (
     <>
       {s ? <paginas.SedeVista s={s} /> : d ? <paginas.DisciplinaVista d={d} /> : <Pagina key={pagina} />}
-      {suelta && <div className="vista-barra"><Link href="/admin"><ArrowLeft size={20} aria-hidden />Volver al panel</Link><span>Así queda el borrador</span></div>}
+      {suelta && <div className="vista-barra"><Link href="/admin"><ArrowLeft size={20} aria-hidden />Volver al panel</Link><span>{lugar(pagina)}: borrador</span></div>}
     </>
   );
 }

@@ -37,9 +37,18 @@ export function resumen(k: Clave, antes: Contenido, ahora: Contenido): string[] 
       return [n === 1 ? 'Cambia 1 foto' : `Cambian ${n} fotos`];
     }
     case 'portada': return ahora.portada.flatMap((t, i) => (t !== antes.portada[i] ? [`Frase ${i + 1}: ${t.replace(/\s*\n\s*/g, ' ').trim() || 'vacía, queda la original'}`] : []));
-    case 'eventos': return [
-      ...listas(antes.eventos.lista, ahora.eventos.lista, (e) => e.id, (e) => e.titulo || 'evento sin título'),
-      ...(antes.eventos.nuevo !== ahora.eventos.nuevo ? [`Etiqueta “Nuevo”: ${ahora.eventos.nuevo ? 'se muestra' : 'se oculta'}`] : []),
+    case 'eventos': return listas(antes.eventos.lista, ahora.eventos.lista, (e) => e.id, (e) => e.titulo || 'evento sin título');
+    case 'links': return [
+      ...(antes.links.intro !== ahora.links.intro ? ['Cambia la frase de arriba'] : []),
+      ...ahora.links.botones.flatMap((b, i) => {
+        const a = antes.links.botones[i], n = `Botón “${b.texto || a.texto}”`;
+        return [
+          (a.texto !== b.texto || a.nota !== b.nota) && `${n}: nuevo texto`,
+          a.url !== b.url && `${n}: nuevo link`,
+          a.nuevo !== b.nuevo && `${n}: ${b.nuevo ? 'con' : 'sin'} la etiqueta “Nuevo”`,
+          a.oculto !== b.oculto && `${n}: ${b.oculto ? 'se oculta' : 'se muestra'}`,
+        ].filter((x): x is string => !!x);
+      }),
     ];
     case 'episodios': return listas(antes.episodios, ahora.episodios, (e) => e.id, (e) => e.invitado || `capítulo #${e.numero}`);
     case 'reels': return listas(antes.reels, ahora.reels, (r) => r.id, (r) => r.titulo || 'reel sin título');
@@ -65,6 +74,10 @@ export function problemas(k: Clave, c: Contenido): Problema[] {
       ...c.eventos.lista.filter((e) => linkMal(e.inscripcion)).map((e) => ({ t: `El link para anotarse de “${e.titulo || 'evento sin título'}” no está completo.`, frena: true })),
       ...cuenta(c.eventos.lista.filter((e) => !eventoListo(e)).length, 'Hay un evento sin título o sin fecha: no se va a ver.', 'eventos no se van a ver: les falta el título o la fecha.'),
     ];
+    case 'links': return c.links.botones.filter((b) => !b.oculto).flatMap((b): Problema[] => [
+      ...(b.texto.trim() ? [] : [{ t: 'Hay un botón sin texto.', frena: true }]),
+      ...(!b.url || linkMal(b.url) ? [{ t: `El link de “${b.texto || 'el botón sin texto'}” no está completo.`, frena: true }] : []),
+    ]);
     case 'reels': return [
       ...c.reels.filter((r) => linkMal(r.url) || (!r.url && !r.video)).map((r) => ({ t: `El link de “${r.titulo || 'reel sin título'}” no está completo.`, frena: true })),
       ...cuenta(c.reels.filter((r) => !r.titulo.trim()).length, 'Hay un reel sin título.', 'reels no tienen título.'),

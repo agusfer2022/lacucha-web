@@ -7,9 +7,9 @@ const grupos: { titulo: string; nota: string; links: [string, string, string][] 
   { titulo: 'Para mostrar', nota: 'Se pueden compartir. No piden contraseña.', links: [
     ['La web', 'El sitio completo', `${WEB}/`],
     ['Tienda', 'Las prendas que cuelgan', `${WEB}/tienda/`],
-    ['Link tree', 'Para la biografía de Instagram', `${WEB}/links/`],
+    ['Página de links', 'La que va en la bio de Instagram', `${WEB}/links/`],
     ['Mural', 'Las mascotas de los cuchistas', `${WEB}/mural/`],
-    ['Panel de demo', 'Las 12 secciones. Tocá “Entrar como admin”', `${WEB}/admin/`],
+    ['Panel de demo', 'Sitio web y página de links. Tocá “Entrar como admin”', `${WEB}/admin/`],
     ['Precios en vivo', 'Se actualiza con lo que publica el panel real', `${WEB}/prueba/`],
     ['UI kit', 'Logo, colores, letra, personajes y piezas', `${WEB}/kit/`],
   ] },

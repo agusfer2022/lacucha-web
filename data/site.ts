@@ -36,5 +36,15 @@ export const nav: ItemNav[] = [
   { href: '/tienda', label: 'Tienda', nota: 'Ropa de La Cucha' },
 ];
 
-/** Etiqueta "Nuevo" del link tree. */
-export const avisos = { talleresNuevo: true, armarConjunto: false };
+/** Botones principales de /links, la página de links para la bio de Instagram. Se editan desde el panel. */
+export interface BotonLinks { id: 'turnos' | 'planes' | 'talleres'; texto: string; nota?: string; url: string; nuevo: boolean; oculto: boolean }
+export const paginaLinks: { intro: string; botones: BotonLinks[] } = {
+  intro: 'Calistenia y fuerza en Villa Urquiza y Florida.',
+  botones: [
+    { id: 'turnos', texto: 'Clase de prueba', nota: 'Sacá turno desde acá', url: enlaces.turnos, nuevo: false, oculto: false },
+    { id: 'planes', texto: 'Planes mensuales', url: enlaces.planes, nuevo: false, oculto: false },
+    { id: 'talleres', texto: 'Próximos talleres', url: enlaces.talleres, nuevo: true, oculto: false },
+  ],
+};
+
+export const avisos = { armarConjunto: false };
