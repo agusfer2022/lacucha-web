@@ -27,7 +27,7 @@ export function Links() {
   return (
     <div className="links tinta">
       <header>
-        <Logo variante="emblema-blanco" alto={92} decorativo />
+        <Logo variante="emblema-blanco" alto={120} decorativo />
         <h1 className="sr-only">{site.nombreLargo}</h1>
         {intro.trim() && <p>{intro}</p>}
       </header>

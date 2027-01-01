@@ -11,6 +11,7 @@ const grupos: { titulo: string; nota: string; links: [string, string, string][] 
     ['Mural', 'Las mascotas de los cuchistas', `${WEB}/mural/`],
     ['Panel de demo', 'Sitio web y página de links. Tocá “Entrar como admin”', `${WEB}/admin/`],
     ['Precios en vivo', 'Se actualiza con lo que publica el panel real', `${WEB}/prueba/`],
+    ['Manual de marca', 'Construcción, usos y colores del logo', `${WEB}/marca/`],
     ['UI kit', 'Logo, colores, letra, personajes y piezas', `${WEB}/kit/`],
   ] },
   { titulo: 'Para administrar', nota: 'Piden tu usuario y contraseña.', links: [

@@ -19,6 +19,10 @@ En Vercel: importar el proyecto (detecta Next.js solo). Para una versión de rev
 
 En GitHub Pages: `scripts/publicar.sh`. Genera el sitio estático y lo sube a la rama `gh-pages`. Los eventos y vencimientos se actualizan recién al volver a publicar.
 
+## Manual de marca
+
+`/marca` documenta el logo: versiones, construcción, área, usos y colores. Las medidas salen de los SVG oficiales. Lo que dice "Propuesta" o figura en "Falta confirmar" espera el manual original.
+
 ## UI kit
 
 `/kit` documenta logo, color, tipografía, personajes, componentes y voz con las piezas reales del sitio. No tiene links desde la web ni se indexa. Los textos y usos están en `components/kit/datos.ts`.

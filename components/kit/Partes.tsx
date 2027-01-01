@@ -2,8 +2,8 @@
 import { useState } from 'react';
 
 /** Índice del kit. Baja con código y no con "#", para que también ande en la copia que navega con "#". */
-export function Indice({ items }: { items: [string, string][] }) {
-  return <nav className="kit-indice" aria-label="Secciones del kit"><ul>{items.map(([id, t]) => <li key={id}><button type="button" onClick={() => { const s = document.getElementById(id); s?.scrollIntoView(); s?.focus({ preventScroll: true }); }}>{t}</button></li>)}</ul></nav>;
+export function Indice({ items, className = 'kit-indice' }: { items: [string, string][]; className?: string }) {
+  return <nav className={className} aria-label="Secciones de esta página"><ul>{items.map(([id, t]) => <li key={id}><button type="button" onClick={() => { const s = document.getElementById(id); s?.scrollIntoView(); s?.focus({ preventScroll: true }); }}>{t}</button></li>)}</ul></nav>;
 }
 
 /** El código del color. Al tocarlo se copia. */
