@@ -2,4 +2,4 @@
 :HL["/lacucha-web/_next/static/media/archivo-s.p.2oj2kfsmwdoku.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/lacucha-web/logos/isotipo-blanco.svg","image"]
 1:[["children",{"s":"__PAGE__","h":128}]]
-0:{"b":"hBHuasn0152AQSTqtWuzf","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"1UH_LZIkew7JhZiRyDK29","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
